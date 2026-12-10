@@ -393,6 +393,33 @@ class Repository(
         _state.update { it.copy(enrichDone = 0, enrichTotal = 0) }
     }
 
+    /** Busca TMDB na hora para um título ainda sem informações (tela de detalhes). */
+    suspend fun ensureInfo(t: Title): Title? = withContext(Dispatchers.IO) {
+        if (t.info != null || t.adult) return@withContext null
+        val key = prefs.tmdbKey.trim().takeIf { it.isNotBlank() } ?: return@withContext null
+        val r = raw ?: return@withContext null
+        val ids = t.variants.map { it.streamId }.toSet()
+        val raws: List<Triple<String, Int?, Int?>> = if (t.kind == Kind.MOVIE)
+            r.vod.filter { it.id in ids }.map { Triple(it.name, it.tmdbId, null) }
+        else r.series.filter { it.id in ids }.map { Triple(it.name, it.tmdbId, it.year) }
+        if (raws.isEmpty()) return@withContext null
+        val tm = TmdbApi(key)
+        val first = raws.first()
+        val p0 = TitleParser.parse(first.first)
+        val info = try {
+            (first.second?.let { tm.details(t.kind, it) }) ?: tm.find(t.kind, p0.title, p0.year ?: first.third)
+        } catch (_: Exception) { return@withContext null }
+        if (info.id == 0) return@withContext null
+        raws.forEach { (name, tid, y) ->
+            val p = TitleParser.parse(name)
+            tmdb[cacheKey(t.kind, tid, p.norm, p.year ?: y)] = info
+        }
+        saveTmdbCache()
+        rebuild()
+        val st = _state.value
+        (if (t.kind == Kind.MOVIE) st.movies else st.series).firstOrNull { x -> x.variants.any { it.streamId in ids } }
+    }
+
     // ---------- Dataset oficial do IMDb (notas de todos os títulos) ----------
     private suspend fun loadImdbDataset() = withContext(Dispatchers.IO) {
         if (imdbRatings.isEmpty() && imdbFile.exists()) readImdbFile()

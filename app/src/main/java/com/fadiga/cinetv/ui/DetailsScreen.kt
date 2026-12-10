@@ -52,8 +52,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @Composable
-fun DetailsScreen(t: Title, state: RepoState, watch: WatchData, onOpen: (Title) -> Unit) {
+fun DetailsScreen(t0: Title, state: RepoState, watch: WatchData, onOpen: (Title) -> Unit) {
     val app = CineApp.instance
+    // se o título ainda não tem dados do TMDB, busca na hora
+    val t by produceState(t0, t0.key) { app.repo.ensureInfo(t0)?.let { value = it } }
     val ctx = LocalContext.current
     val omdb by produceState<OmdbInfo?>(t.omdb, t.key) { value = app.repo.omdbFor(t) ?: t.omdb }
     val similar = remember(t.key, state.stamp) {

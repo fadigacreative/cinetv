@@ -1,0 +1,222 @@
+package com.fadiga.cinetv.ui
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.KeyEvent
+import android.view.WindowManager
+import android.widget.Toast
+import androidx.annotation.OptIn
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.okhttp.OkHttpDataSource
+import androidx.media3.exoplayer.DefaultLoadControl
+import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.extractor.DefaultExtractorsFactory
+import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
+import androidx.media3.ui.PlayerView
+import com.fadiga.cinetv.CineApp
+import com.fadiga.cinetv.data.Http
+import com.fadiga.cinetv.data.PLAYER_UA
+import com.fadiga.cinetv.data.Progress
+
+/** Um item da fila de reprodução. */
+data class PlayItem(
+    val url: String,
+    val title: String,
+    val progressId: String? = null,
+    val kind: String = "movie",
+    val titleStream: Int = 0,
+    val streamId: String = "",
+    val ext: String? = null,
+)
+
+object Playback {
+    private var pending: List<PlayItem> = emptyList()
+
+    fun play(ctx: Context, items: List<PlayItem>, index: Int = 0, live: Boolean = false, startMs: Long = 0) {
+        if (items.isEmpty()) return
+        val app = CineApp.instance
+        if (app.prefs.externalPlayer && !live) {
+            openExternal(ctx, items[index])
+            return
+        }
+        pending = items
+        app.repo.playerOpen.set(true)
+        ctx.startActivity(
+            Intent(ctx, PlayerActivity::class.java)
+                .putExtra("index", index).putExtra("live", live).putExtra("startMs", startMs),
+        )
+    }
+
+    fun openExternal(ctx: Context, item: PlayItem) {
+        val i = Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse(item.url), "video/*")
+            .putExtra("title", item.title)
+        try {
+            CineApp.instance.repo.playerOpen.set(true)
+            ctx.startActivity(Intent.createChooser(i, "Abrir com"))
+        } catch (e: Exception) {
+            Toast.makeText(ctx, "Nenhum player externo instalado", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    fun take(): List<PlayItem> = pending
+}
+
+@OptIn(UnstableApi::class)
+class PlayerActivity : Activity() {
+    private lateinit var player: ExoPlayer
+    private lateinit var view: PlayerView
+    private var items: List<PlayItem> = emptyList()
+    private var live = false
+    private var retries = 0
+    private val handler = Handler(Looper.getMainLooper())
+    private val saver = object : Runnable {
+        override fun run() {
+            saveProgress()
+            handler.postDelayed(this, 15_000)
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        items = Playback.take()
+        if (items.isEmpty()) { finish(); return }
+        live = intent.getBooleanExtra("live", false)
+        val index = intent.getIntExtra("index", 0).coerceIn(0, items.size - 1)
+        val startMs = intent.getLongExtra("startMs", 0)
+
+        val dataSource = OkHttpDataSource.Factory(Http.client).setUserAgent(PLAYER_UA)
+        val extractors = DefaultExtractorsFactory()
+            .setTsExtractorFlags(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES)
+            .setConstantBitrateSeekingEnabled(true)
+        val loadControl = DefaultLoadControl.Builder()
+            .setBufferDurationsMs(30_000, 120_000, 2_500, 5_000)
+            .setPrioritizeTimeOverSizeThresholds(true)
+            .build()
+        val renderers = DefaultRenderersFactory(this)
+            .setEnableDecoderFallback(true)
+            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+
+        player = ExoPlayer.Builder(this, renderers)
+            .setMediaSourceFactory(DefaultMediaSourceFactory(dataSource, extractors))
+            .setLoadControl(loadControl)
+            .build()
+
+        view = PlayerView(this).apply {
+            this.player = this@PlayerActivity.player
+            keepScreenOn = true
+            controllerShowTimeoutMs = 4000
+            setShowNextButton(!live && items.size > 1)
+            setShowPreviousButton(false)
+            setShowSubtitleButton(true)
+        }
+        setContentView(view)
+
+        player.addListener(object : Player.Listener {
+            override fun onPlayerError(error: PlaybackException) {
+                if (error.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW) {
+                    player.seekToDefaultPosition(); player.prepare(); return
+                }
+                if (retries++ < 3) {
+                    val pos = player.currentPosition
+                    handler.postDelayed({
+                        if (!live) player.seekTo(pos)
+                        player.prepare(); player.play()
+                    }, 1500L * retries)
+                } else {
+                    Toast.makeText(this@PlayerActivity, "Não foi possível reproduzir: ${error.errorCodeName}", Toast.LENGTH_LONG).show()
+                }
+            }
+
+            override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                retries = 0
+                mediaItem?.mediaMetadata?.title?.let {
+                    if (live || reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) toast(it.toString())
+                }
+            }
+
+            override fun onPlaybackStateChanged(state: Int) {
+                if (state == Player.STATE_READY) retries = 0
+            }
+        })
+
+        val media = items.map {
+            MediaItem.Builder().setUri(it.url).setMediaId(it.url)
+                .setMediaMetadata(MediaMetadata.Builder().setTitle(it.title).build()).build()
+        }
+        player.setMediaItems(media, index, if (live) C.TIME_UNSET else startMs)
+        player.repeatMode = Player.REPEAT_MODE_OFF
+        player.playWhenReady = true
+        player.prepare()
+        if (live) toast(items[index].title)
+        handler.postDelayed(saver, 15_000)
+    }
+
+    private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_SHORT).show()
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (live && event.action == KeyEvent.ACTION_DOWN && !view.isControllerFullyVisible) {
+            when (event.keyCode) {
+                KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_CHANNEL_UP -> { zap(-1); return true }
+                KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> { zap(1); return true }
+            }
+        }
+        return view.dispatchKeyEvent(event) || super.dispatchKeyEvent(event)
+    }
+
+    private fun zap(dir: Int) {
+        val n = items.size
+        if (n <= 1) return
+        val next = ((player.currentMediaItemIndex + dir) % n + n) % n
+        player.seekTo(next, C.TIME_UNSET)
+        player.prepare()
+        player.play()
+    }
+
+    private fun saveProgress() {
+        if (live || !::player.isInitialized) return
+        val idx = player.currentMediaItemIndex
+        val it = items.getOrNull(idx) ?: return
+        val pid = it.progressId ?: return
+        val dur = player.duration
+        if (dur <= 0 || dur == C.TIME_UNSET) return
+        CineApp.instance.watch.saveProgress(
+            Progress(
+                id = pid, kind = it.kind, titleStream = it.titleStream, streamId = it.streamId, ext = it.ext,
+                label = it.title, pos = player.currentPosition, dur = dur, at = System.currentTimeMillis(),
+            ),
+        )
+    }
+
+    override fun onPause() {
+        super.onPause()
+        saveProgress()
+        if (::player.isInitialized) player.pause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::player.isInitialized) player.play()
+    }
+
+    override fun onDestroy() {
+        handler.removeCallbacksAndMessages(null)
+        if (::player.isInitialized) {
+            saveProgress()
+            player.release()
+        }
+        super.onDestroy()
+    }
+}

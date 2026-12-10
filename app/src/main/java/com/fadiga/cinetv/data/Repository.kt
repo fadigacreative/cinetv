@@ -89,9 +89,17 @@ class Repository(
             try {
                 _state.update { it.copy(loading = !it.hasData, error = null, message = "Carregando…") }
                 // a lista salva aparece primeiro; as informações do TMDB entram logo depois
-                if (raw == null) raw = readCatalogCache()
-                if (raw != null && !_state.value.hasData) rebuild()
+                val t0 = System.currentTimeMillis()
+                val times = StringBuilder()
+                fun mark(label: String, from: Long) { times.append("$label ${(System.currentTimeMillis() - from) / 100 / 10.0}s  ") }
+                if (raw == null) {
+                    _state.update { it.copy(message = "Lendo a lista salva…") }
+                    raw = readCatalogCache()
+                    mark("leitura", t0)
+                }
+                if (raw != null && !_state.value.hasData) { val t = System.currentTimeMillis(); rebuild(); mark("montagem", t) }
                 if (!tmdbLoaded) { loadTmdbCache(); if (raw != null) rebuild() }
+                if (!_state.value.hasData) _state.update { it.copy(message = "Conectando ao servidor…") }
                 val a = try {
                     connect()
                 } catch (e: Exception) {
@@ -103,11 +111,16 @@ class Repository(
                 val stale = raw == null || force ||
                     System.currentTimeMillis() - (raw?.fetchedAt ?: 0) > 6 * 3600_000L
                 if (stale && _state.value.error == null) {
-                    _state.update { it.copy(message = "Baixando a lista…") }
+                    _state.update { it.copy(message = if (it.hasData) "Atualizando a lista…" else "Baixando a lista do servidor…") }
+                    val t = System.currentTimeMillis()
                     raw = a.fetchAll()
-                    writeCatalogCache(raw!!)
+                    mark("download", t)
+                    val t2 = System.currentTimeMillis()
                     rebuild()
+                    mark("organização", t2)
+                    writeCatalogCache(raw!!)
                 }
+                runCatching { File(ctx.filesDir, "load_times.txt").writeText(times.toString()) }
                 _state.update { it.copy(loading = false, message = "") }
                 enrich()
                 loadImdbDataset()

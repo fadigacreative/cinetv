@@ -125,6 +125,8 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
         if (!firstRun) item {
             key(refresh) {
                 Column(Modifier.padding(top = 24.dp).widthIn(max = 1100.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    val load = remember { CineApp.instance.filesDir.resolve("load_times.txt").takeIf { it.exists() }?.readText() }
+                    if (!load.isNullOrBlank()) Text("Último carregamento: $load", color = Muted, fontSize = 13.sp)
                     val crash = remember { CineApp.instance.filesDir.resolve("last_crash.txt").takeIf { it.exists() }?.readText() }
                     if (crash != null) {
                         Section("Último erro do app")

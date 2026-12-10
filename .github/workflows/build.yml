@@ -21,8 +21,16 @@ jobs:
       - name: Build
         env:
           CINETV_KS_PASS: ${{ secrets.CINETV_KS_PASS }}
+          CINETV_SIGN_KEY: ${{ secrets.CINETV_SIGN_KEY }}
         run: |
           chmod +x gradlew
+          if [ -n "$CINETV_SIGN_KEY" ]; then
+            # chave nova: guardada cifrada no repositório, a senha fica só nos segredos do GitHub
+            printf '%s' "$CINETV_SIGN_KEY" > /tmp/k
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in app/cinetv-v2.jks.enc -out app/cinetv-v2.jks -pass file:/tmp/k
+            rm -f /tmp/k
+            export CINETV_KS_FILE=cinetv-v2.jks CINETV_KS_PASS="$CINETV_SIGN_KEY"
+          fi
           if [ -z "$CINETV_KS_PASS" ]; then export CINETV_KS_PASS=cinetv-local; fi
           ./gradlew assembleRelease --stacktrace
           cp app/build/outputs/apk/release/app-release.apk cinetv.apk

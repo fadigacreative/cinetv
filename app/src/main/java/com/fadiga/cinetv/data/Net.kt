@@ -49,6 +49,16 @@ object Http {
             }
         }
 
+    /** Baixa e entrega o corpo como fluxo, sem montar a resposta inteira na memória. */
+    suspend fun <T> stream(url: String, read: (java.io.InputStream) -> T): T =
+        withContext(Dispatchers.IO) {
+            val b = Request.Builder().url(url).header("User-Agent", PLAYER_UA)
+            client.newCall(b.build()).execute().use { r ->
+                if (!r.isSuccessful) throw HttpException(r.code, "HTTP ${r.code}")
+                read(r.body!!.byteStream().buffered(1 shl 16))
+            }
+        }
+
     suspend fun postJson(url: String, json: String, headers: Map<String, String> = emptyMap()): String =
         withContext(Dispatchers.IO) {
             val b = Request.Builder().url(url)
@@ -77,8 +87,11 @@ fun JsonObject.l(key: String): Long? = s(key)?.trim()?.toDoubleOrNull()?.toLong(
 fun JsonObject.d(key: String): Double? = s(key)?.trim()?.replace(',', '.')?.toDoubleOrNull()
 
 /** minúsculas, sem acentos, só letras/números separados por espaço */
+private val marks = Regex("\\p{Mn}+")
+private val nonAlnum = Regex("[^a-z0-9]+")
+
 fun norm(s: String): String {
-    val n = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
-        .replace(Regex("\\p{Mn}+"), "")
-    return n.replace("&", " e ").replace(Regex("[^a-z0-9]+"), " ").trim()
+    // expressões pré-compiladas: esta função roda centenas de milhares de vezes ao montar o catálogo
+    val n = marks.replace(Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD), "")
+    return nonAlnum.replace(n.replace("&", " e "), " ").trim()
 }

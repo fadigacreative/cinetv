@@ -5,6 +5,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.decodeToSequence
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -32,6 +33,28 @@ class XtreamApi(server: String, val user: String, val pass: String) {
         return AppJson.parseToJsonElement(body.ifBlank { "[]" })
     }
 
+    /**
+     * Listas grandes (milhares de itens): lidas item a item direto da rede.
+     * Bem mais rápido e leve que montar o texto inteiro e depois a árvore JSON, sobretudo em TVs simples.
+     */
+    @OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
+    private suspend fun <T : Any> streamList(action: String, map: (JsonObject) -> T?): List<T> =
+        Http.stream(base + "&action=$action") { input ->
+            val out = ArrayList<T>(4096)
+            try {
+                AppJson.decodeToSequence(input, kotlinx.serialization.json.JsonElement.serializer(), kotlinx.serialization.json.DecodeSequenceMode.ARRAY_WRAPPED)
+                    .forEach { e -> (e as? JsonObject)?.let(map)?.let(out::add) }
+            } catch (e: kotlinx.serialization.SerializationException) {
+                // resposta que não é uma lista (ex.: {} vazio): trata como vazia
+                if (out.isEmpty()) return@stream out
+                throw e
+            } catch (e: IllegalArgumentException) {
+                if (out.isEmpty()) return@stream out
+                throw e
+            }
+            out
+        }
+
     /** Retorna mensagem de erro ou null se ok. */
     suspend fun auth(): String? {
         val o = call(null).obj() ?: return "Resposta inválida do servidor"
@@ -54,11 +77,10 @@ class XtreamApi(server: String, val user: String, val pass: String) {
         val sc = async { cats("get_series_categories") }
         val lc = async { cats("get_live_categories") }
         val vod = async {
-            call("get_vod_streams").arr()?.mapNotNull { e ->
-                val o = e.obj() ?: return@mapNotNull null
+            streamList("get_vod_streams") { o ->
                 VodRaw(
-                    id = o.i("stream_id") ?: return@mapNotNull null,
-                    name = o.s("name") ?: return@mapNotNull null,
+                    id = o.i("stream_id") ?: return@streamList null,
+                    name = o.s("name") ?: return@streamList null,
                     icon = o.s("stream_icon"),
                     catId = o.s("category_id"),
                     ext = o.s("container_extension"),
@@ -66,15 +88,14 @@ class XtreamApi(server: String, val user: String, val pass: String) {
                     tmdbId = (o.i("tmdb") ?: o.i("tmdb_id"))?.takeIf { it > 0 },
                     rating = o.d("rating"),
                 )
-            } ?: emptyList()
+            }
         }
         val series = async {
-            call("get_series").arr()?.mapNotNull { e ->
-                val o = e.obj() ?: return@mapNotNull null
+            streamList("get_series") { o ->
                 val date = o.s("releaseDate") ?: o.s("release_date") ?: o.s("year")
                 SeriesRaw(
-                    id = o.i("series_id") ?: return@mapNotNull null,
-                    name = o.s("name") ?: return@mapNotNull null,
+                    id = o.i("series_id") ?: return@streamList null,
+                    name = o.s("name") ?: return@streamList null,
                     cover = o.s("cover"),
                     catId = o.s("category_id"),
                     added = o.l("last_modified") ?: 0,
@@ -84,20 +105,19 @@ class XtreamApi(server: String, val user: String, val pass: String) {
                     genre = o.s("genre"),
                     year = date?.take(4)?.toIntOrNull(),
                 )
-            } ?: emptyList()
+            }
         }
         val live = async {
-            call("get_live_streams").arr()?.mapNotNull { e ->
-                val o = e.obj() ?: return@mapNotNull null
+            streamList("get_live_streams") { o ->
                 LiveRaw(
-                    id = o.i("stream_id") ?: return@mapNotNull null,
-                    name = o.s("name") ?: return@mapNotNull null,
+                    id = o.i("stream_id") ?: return@streamList null,
+                    name = o.s("name") ?: return@streamList null,
                     icon = o.s("stream_icon"),
                     catId = o.s("category_id"),
                     epgId = o.s("epg_channel_id"),
                     num = o.i("num") ?: 0,
                 )
-            } ?: emptyList()
+            }
         }
         CatalogCache(
             fetchedAt = System.currentTimeMillis(),

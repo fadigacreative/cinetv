@@ -24,7 +24,8 @@ android {
     signingConfigs {
         create("release") {
             // Chave fixa para que as atualizações instalem por cima da versão anterior.
-            storeFile = file("cinetv.jks")
+            // CI: com o segredo CINETV_SIGN_KEY, usa a chave nova (decifrada no build); sem ele, a antiga
+            storeFile = file(System.getenv("CINETV_KS_FILE") ?: "cinetv.jks")
             storePassword = System.getenv("CINETV_KS_PASS") ?: "cinetv-local"
             keyAlias = "cinetv"
             keyPassword = System.getenv("CINETV_KS_PASS") ?: "cinetv-local"

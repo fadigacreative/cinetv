@@ -38,7 +38,15 @@ class XtreamApi(server: String, val user: String, val pass: String) {
      * Bem mais rápido e leve que montar o texto inteiro e depois a árvore JSON, sobretudo em TVs simples.
      */
     @OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
-    private suspend fun <T : Any> streamList(action: String, map: (JsonObject) -> T?): List<T> =
+    private suspend fun <T : Any> streamList(action: String, map: (JsonObject) -> T?): List<T> {
+        val fast = runCatching { streamListFast(action, map) }.getOrNull()
+        if (!fast.isNullOrEmpty()) return fast
+        // reserva: leitura antiga (resposta inteira), caso o servidor responda num formato inesperado
+        return call(action).arr()?.mapNotNull { e -> e.obj()?.let(map) } ?: emptyList()
+    }
+
+    @OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
+    private suspend fun <T : Any> streamListFast(action: String, map: (JsonObject) -> T?): List<T> =
         Http.stream(base + "&action=$action") { input ->
             val out = ArrayList<T>(4096)
             try {

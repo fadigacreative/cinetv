@@ -159,8 +159,8 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
 
     Row(Modifier.fillMaxSize()) {
         LazyColumn(
-            Modifier.width(250.dp).fillMaxHeight(),
-            contentPadding = PaddingValues(start = 20.dp, end = 4.dp, top = 24.dp, bottom = 24.dp),
+            Modifier.width(230.dp).fillMaxHeight(),
+            contentPadding = PaddingValues(start = 20.dp, end = 4.dp, top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             item {
@@ -228,15 +228,15 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                         OPEN -> "Canais abertos"; OTHER -> "Outras regiões"; FAVS -> "Favoritos"; ALL -> "Todos os canais"
                         ADULT -> "Adultos"; else -> allCats.firstOrNull { it.first.id == cat }?.first?.name ?: ""
                     },
-                    color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
+                    color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
                 )
-                Text("   ${list.size} canais", color = Muted, fontSize = 15.sp)
+                Text("   ${list.size} canais", color = Muted, fontSize = 13.sp)
                 Spacer(Modifier.weight(1f))
                 Text(
                     if (cat.startsWith("__"))
                         "Segure OK num canal para qualidade e favoritos"
                     else "Segure OK na categoria, à esquerda, para ocultá-la",
-                    color = Muted, fontSize = 13.sp,
+                    color = Muted, fontSize = 12.sp,
                 )
             }
             if (list.isEmpty()) {
@@ -322,22 +322,22 @@ private fun NowPanel(c: Channel?, now: Long, previewOn: Boolean) {
     val entries = id?.let { EpgCache.data[it] }.orEmpty()
     val cur = entries.firstOrNull { it.start <= now && it.end > now }
     val nxt = entries.firstOrNull { it.start >= (cur?.end ?: now) }
-    Row(Modifier.fillMaxWidth().height(156.dp).padding(top = 22.dp), verticalAlignment = Alignment.Top) {
+    Row(Modifier.fillMaxWidth().height(124.dp).padding(top = 8.dp), verticalAlignment = Alignment.Top) {
         Column(Modifier.weight(1f)) {
             if (c == null) return@Column
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(c.name, fontSize = 15.sp, color = Muted, maxLines = 1)
+                Text(c.name, fontSize = 13.sp, color = Muted, maxLines = 1)
                 c.variants.mapNotNull { it.quality }.distinct().forEach { q ->
                     Tag(q, Modifier.padding(start = 8.dp), color = if (q == "4K") Accent else Color(0xFF3A4255))
                 }
             }
             Text(
-                cur?.title ?: "Sem programação disponível", fontSize = 26.sp, fontWeight = FontWeight.Bold,
+                cur?.title ?: "Sem programação disponível", fontSize = 22.sp, fontWeight = FontWeight.Bold,
                 color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             if (cur != null) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
-                    Text("${hhmm.format(Date(cur.start))} – ${hhmm.format(Date(cur.end))}", fontSize = 15.sp, color = Color(0xFFD5DAE5))
+                    Text("${hhmm.format(Date(cur.start))} – ${hhmm.format(Date(cur.end))}", fontSize = 13.sp, color = Color(0xFFD5DAE5))
                     Spacer(Modifier.width(12.dp))
                     val f = ((now - cur.start).toFloat() / (cur.end - cur.start).coerceAtLeast(1)).coerceIn(0f, 1f)
                     Box(Modifier.width(160.dp).height(4.dp).background(Color.White.copy(alpha = 0.15f), RoundedCornerShape(2.dp))) {
@@ -345,11 +345,11 @@ private fun NowPanel(c: Channel?, now: Long, previewOn: Boolean) {
                     }
                     nxt?.let {
                         Spacer(Modifier.width(16.dp))
-                        Text("A seguir: ${hhmm.format(Date(it.start))} ${it.title}", fontSize = 15.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text("A seguir: ${hhmm.format(Date(it.start))} ${it.title}", fontSize = 13.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
                 cur.desc?.let {
-                    Text(it, fontSize = 15.sp, color = Color(0xFFC9CFDB), maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 21.sp, modifier = Modifier.padding(top = 6.dp))
+                    Text(it, fontSize = 13.sp, color = Color(0xFFC9CFDB), maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 18.sp, modifier = Modifier.padding(top = 6.dp))
                 }
             }
         }
@@ -400,7 +400,7 @@ private fun GuideRow(
     Surface(
         onClick = onClick,
         onLongClick = onLongClick,
-        modifier = modifier.fillMaxWidth().height(62.dp).restoreFocus("live:${c.key}")
+        modifier = modifier.fillMaxWidth().height(54.dp).restoreFocus("live:${c.key}")
             .onFocusChanged { if (it.isFocused) onFocus() },
         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
         colors = ClickableSurfaceDefaults.colors(
@@ -420,7 +420,7 @@ private fun GuideRow(
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(c.name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                        Text(c.name, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                         if (c.variants.any { it.quality == "4K" }) Tag("4K", Modifier.padding(start = 6.dp))
                     }
                     val sub = listOfNotNull(if (showNetwork) OpenTv.network(c.name) else null, if (isFav) "Favorito" else null).joinToString(" · ")
@@ -444,7 +444,7 @@ private fun GuideRow(
                             .padding(horizontal = 8.dp),
                         contentAlignment = Alignment.CenterStart,
                     ) {
-                        Text(e.title, fontSize = 14.sp, color = if (live) Color.White else Color(0xFFC9CFDB), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(e.title, fontSize = 13.sp, color = if (live) Color.White else Color(0xFFC9CFDB), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
                 val nx = w * ((now - winStart).toFloat() / winLen)

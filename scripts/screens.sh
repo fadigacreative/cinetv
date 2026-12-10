@@ -20,7 +20,7 @@ key $DOWN; key $RIGHT; key $RIGHT; shot 03-inicio-ia-foco 3
 key $OK; sleep 4; shot 04-detalhes-pela-home 2
 key $BACK; shot 05-voltou-foco-restaurado 3
 key $LEFT; key $LEFT; key $LEFT; key $LEFT; shot 06-menu-lateral 2
-key $BACK; shot 06b-voltar-vai-pro-topo 2
+key $RIGHT; key $BACK; shot 06b-voltar-vai-pro-topo 2
 key $RIGHT; key $RIGHT; key $RIGHT; shot 06c-barra-superior 1
 key $OK; sleep 4; shot 06d-aba-tv-ao-vivo 3
 

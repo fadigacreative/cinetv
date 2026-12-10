@@ -346,7 +346,8 @@ private fun featured(state: RepoState, kind: Kind?, minR: Double): List<Title> {
         Kind.MOVIE -> state.movies
         Kind.SERIES -> state.series
         null -> state.movies + state.series
-    }.filter { !it.adult && it.backdrop != null && (it.passesMinRating(minR) || it.info == null) }
+    }.filter { !it.adult && (it.passesMinRating(minR) || it.info == null) }
+        .let { all -> all.filter { it.backdrop != null }.ifEmpty { all } }
     val launches = CatalogLogic.launches(pool).sortedByDescending { it.popularity }.take(3)
     val trending = pool.sortedByDescending { it.popularity }.take(8)
     return (launches + trending).distinctBy { it.key }.take(7)
@@ -383,9 +384,9 @@ fun ContinueRow(items: List<Progress>, byStream: Map<String, Title>, compact: Bo
                         ) {
                             Box(Modifier.fillMaxSize().background(posterGradient(t?.displayName ?: p.label))) {
                                 Text(
-                                    t?.displayName ?: p.label, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                                    t?.displayName ?: p.label, color = Color.White, fontSize = if (compact) 14.sp else 20.sp, fontWeight = FontWeight.Bold,
                                     maxLines = 2, overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.align(Alignment.BottomStart).padding(start = 14.dp, end = 14.dp, bottom = 16.dp),
+                                    modifier = Modifier.align(Alignment.BottomStart).padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
                                 )
                                 val img = t?.backdrop ?: t?.poster
                                 if (img != null) AsyncImage(model = img, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())

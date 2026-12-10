@@ -31,7 +31,7 @@ jobs:
             rm -f /tmp/k
             export CINETV_KS_FILE=cinetv-v2.jks CINETV_KS_PASS="$CINETV_SIGN_KEY"
           fi
-          if [ -z "$CINETV_KS_PASS" ]; then export CINETV_KS_PASS=cinetv-local; fi
+          if [ -z "$CINETV_SIGN_KEY" ]; then echo "Falta o segredo CINETV_SIGN_KEY"; exit 1; fi
           ./gradlew assembleRelease --stacktrace
           cp app/build/outputs/apk/release/app-release.apk cinetv.apk
       - uses: actions/upload-artifact@v4

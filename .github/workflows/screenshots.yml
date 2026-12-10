@@ -3,7 +3,7 @@ name: Prints (emulador de TV)
 on:
   workflow_dispatch: {}
   push:
-    branches: [main, ui-ia]
+    branches: [main]
 
 permissions:
   contents: write

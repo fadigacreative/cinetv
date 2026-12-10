@@ -1,5 +1,7 @@
 package com.fadiga.cinetv.ui
 
+import kotlinx.coroutines.launch
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.size
@@ -69,6 +71,7 @@ fun DetailsScreen(t0: Title, state: RepoState, watch: WatchData, onOpen: (Title)
     // se o título ainda não tem dados do TMDB, busca na hora
     val t by produceState(t0, t0.key) { app.repo.ensureInfo(t0)?.let { value = it } }
     val ctx = LocalContext.current
+    val io = androidx.compose.runtime.rememberCoroutineScope()
     val omdb by produceState<OmdbInfo?>(t.omdb, t.key) { value = app.repo.omdbFor(t) ?: t.omdb }
     val similar = remember(t.key, state.stamp) {
         CatalogLogic.similar(t, if (t.kind == Kind.MOVIE) state.movies else state.series)
@@ -176,6 +179,15 @@ fun DetailsScreen(t0: Title, state: RepoState, watch: WatchData, onOpen: (Title)
                                         modifier = Modifier.focusRequester(fr).restoreFocus("play"),
                                     )
                                 }
+                            }
+                            if (t.info?.id?.let { it > 0 } == true && app.prefs.tmdbKey.isNotBlank()) item {
+                                TvButton("Trailer", small = true, icon = Icons.Filled.PlayArrow, onClick = {
+                                    io.launch {
+                                        val k = app.repo.trailer(t)
+                                        if (k == null) android.widget.Toast.makeText(ctx, "Trailer não encontrado", android.widget.Toast.LENGTH_SHORT).show()
+                                        else Actions.openTrailer(ctx, k)
+                                    }
+                                }, modifier = Modifier.restoreFocus("trailer"))
                             }
                             item {
                                 TvButton(

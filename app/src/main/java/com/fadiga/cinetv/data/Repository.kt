@@ -478,6 +478,18 @@ class Repository(
         _state.update { it.copy(enrichDone = 0, enrichTotal = 0) }
     }
 
+    private val trailers = ConcurrentHashMap<String, String>()
+
+    /** Trailer do título no YouTube (consulta o TMDB só quando pedido). */
+    suspend fun trailer(t: Title): String? = withContext(Dispatchers.IO) {
+        trailers[t.key]?.let { return@withContext it.ifBlank { null } }
+        val key = prefs.tmdbKey.trim().takeIf { it.isNotBlank() } ?: return@withContext null
+        val id = t.info?.id?.takeIf { it > 0 } ?: return@withContext null
+        val k = runCatching { TmdbApi(key).trailer(t.kind, id) }.getOrNull()
+        trailers[t.key] = k ?: ""
+        k
+    }
+
     /** Busca TMDB na hora para um título ainda sem informações (tela de detalhes). */
     suspend fun ensureInfo(t: Title): Title? = withContext(Dispatchers.IO) {
         if (t.info != null || t.adult) return@withContext null

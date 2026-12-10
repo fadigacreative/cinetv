@@ -76,4 +76,14 @@ object Actions {
             .maxByOrNull { it.at } ?: return null
         return if (p.dur > 0) p.pos.toFloat() / p.dur else null
     }
+
+    /** Abre o trailer no app do YouTube da TV; sem ele, no navegador. */
+    fun openTrailer(ctx: Context, key: String) {
+        val app = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("vnd.youtube:$key"))
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        val web = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://www.youtube.com/watch?v=$key"))
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        runCatching { ctx.startActivity(app) }.recoverCatching { ctx.startActivity(web) }
+            .onFailure { android.widget.Toast.makeText(ctx, "Instale o YouTube para ver o trailer", android.widget.Toast.LENGTH_SHORT).show() }
+    }
 }

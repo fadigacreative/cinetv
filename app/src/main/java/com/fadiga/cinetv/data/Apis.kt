@@ -201,6 +201,19 @@ class TmdbApi(private val key: String) {
 
     suspend fun test() { get("/configuration", "") }
 
+    /** Chave do trailer no YouTube (prefere dublado/legendado em português, depois inglês). */
+    suspend fun trailer(kind: Kind, id: Int): String? {
+        val path = (if (kind == Kind.MOVIE) "/movie/" else "/tv/") + id + "/videos"
+        for (lang in listOf("pt-BR", "en-US")) {
+            val list = get(path, "language=$lang")?.get("results").arr() ?: continue
+            val vids = list.mapNotNull { it.obj() }.filter { it.s("site") == "YouTube" && it.s("key") != null }
+            val pick = vids.firstOrNull { it.s("type") == "Trailer" && it.s("official") == "true" }
+                ?: vids.firstOrNull { it.s("type") == "Trailer" } ?: vids.firstOrNull { it.s("type") == "Teaser" }
+            if (pick != null) return pick.s("key")
+        }
+        return null
+    }
+
     suspend fun find(kind: Kind, title: String, year: Int?): TmdbInfo {
         val type = if (kind == Kind.MOVIE) "movie" else "tv"
         val yearParam = if (kind == Kind.MOVIE) "year" else "first_air_date_year"

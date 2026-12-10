@@ -1,9 +1,8 @@
 name: Prints (emulador de TV)
 
+# só manual (não roda mais a cada publicação)
 on:
   workflow_dispatch: {}
-  push:
-    branches: [main]
 
 permissions:
   contents: write

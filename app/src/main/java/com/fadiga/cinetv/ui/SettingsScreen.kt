@@ -35,6 +35,9 @@ import com.fadiga.cinetv.BuildConfig
 import com.fadiga.cinetv.CineApp
 import com.fadiga.cinetv.data.Region
 import com.fadiga.cinetv.data.TmdbApi
+import com.fadiga.cinetv.data.Updater
+import androidx.compose.ui.Alignment
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -177,6 +180,30 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                         if (prefs.pinHash.isBlank()) askNewPin = true else askOldPin = true
                     })
                     Text("Canais, filmes e séries adultos ficam escondidos e só aparecem na seção 🔒 com PIN. O bloqueio volta ao sair do app.", color = Muted, fontSize = 12.sp)
+
+                    Section("Atualização")
+                    val upd by Updater.status.collectAsStateWithLifecycle()
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        val a = upd
+                        if (a is Updater.Status.Available) {
+                            TvButton("Instalar versão ${a.version}", small = true, selected = true, onClick = {
+                                scope.launch { Updater.downloadAndInstall(ctx, a.url) }
+                            })
+                        } else {
+                            TvButton("Verificar atualização", small = true, onClick = { scope.launch { Updater.check() } })
+                        }
+                        Text(
+                            when (a) {
+                                Updater.Status.Checking -> "Verificando…"
+                                Updater.Status.UpToDate -> "Você está na versão mais recente ✔"
+                                is Updater.Status.Downloading -> "Baixando… ${a.percent}%"
+                                is Updater.Status.Error -> a.message
+                                is Updater.Status.Available -> "Nova versão disponível"
+                                else -> ""
+                            },
+                            color = Muted, fontSize = 13.sp,
+                        )
+                    }
 
                     Spacer(Modifier.height(16.dp))
                     Text("CineTV ${BuildConfig.VERSION_NAME}", color = Muted, fontSize = 12.sp)

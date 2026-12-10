@@ -30,7 +30,15 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
 import com.fadiga.cinetv.CineApp
+import com.fadiga.cinetv.BuildConfig
 import com.fadiga.cinetv.data.Kind
+import com.fadiga.cinetv.data.Updater
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.window.Dialog
+import kotlinx.coroutines.launch
 import com.fadiga.cinetv.data.Title
 
 /** Parâmetros do modo demonstração (prints automáticos). */
@@ -95,6 +103,14 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
 
     fun open(t: Title) { stack.add(Screen.Details(t)) }
 
+    // atualização automática
+    val update by Updater.status.collectAsStateWithLifecycle()
+    var showUpdate by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { if (!demo) Updater.check() }
+    LaunchedEffect(update) {
+        if (update is Updater.Status.Available && !Updater.dismissed) showUpdate = true
+    }
+
     BackHandler {
         when {
             stack.size > 1 -> stack.removeAt(stack.lastIndex)
@@ -124,6 +140,48 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
                 }
                 state.error?.let { err ->
                     if (tab != Tab.SETTINGS) ErrorBanner(err, Modifier.align(Alignment.BottomCenter))
+                }
+            }
+        }
+    }
+    if (showUpdate && update !is Updater.Status.Checking && update !is Updater.Status.UpToDate) {
+        UpdateDialog(update, onClose = { showUpdate = false })
+    }
+}
+
+@Composable
+private fun UpdateDialog(status: Updater.Status, onClose: () -> Unit) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val fr = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { fr.requestFocus() } }
+    Dialog(onDismissRequest = onClose) {
+        Column(
+            Modifier.background(Panel, RoundedCornerShape(16.dp)).padding(32.dp).width(520.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text("Atualização do CineTV", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            when (status) {
+                is Updater.Status.Available -> {
+                    Text("A versão ${status.version} está disponível (você usa a ${BuildConfig.VERSION_NAME}).", color = Color(0xFFD5DAE5))
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        TvButton("Atualizar agora", modifier = Modifier.focusRequester(fr), onClick = {
+                            scope.launch { Updater.downloadAndInstall(ctx, status.url) }
+                        })
+                        TvButton("Depois", onClick = { Updater.dismissed = true; onClose() })
+                    }
+                }
+                is Updater.Status.Downloading -> Text("Baixando… ${status.percent}%", color = Color(0xFFD5DAE5))
+                is Updater.Status.Error -> {
+                    Text(status.message, color = Gold)
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        TvButton("Tentar de novo", modifier = Modifier.focusRequester(fr), onClick = { scope.launch { Updater.check() } })
+                        TvButton("Fechar", onClick = { Updater.dismissed = true; onClose() })
+                    }
+                }
+                else -> {
+                    Text("Abrindo o instalador…", color = Color(0xFFD5DAE5))
+                    TvButton("Fechar", modifier = Modifier.focusRequester(fr), onClick = onClose)
                 }
             }
         }

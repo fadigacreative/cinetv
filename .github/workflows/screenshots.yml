@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   screenshots:
     runs-on: ubuntu-latest
@@ -43,3 +46,11 @@ jobs:
         with:
           name: prints
           path: shots/
+      - name: Publicar prints no branch "prints"
+        if: always()
+        run: |
+          cd shots
+          git init -q -b prints
+          git config user.name "cinetv-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A && git commit -qm "prints ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prints

@@ -24,6 +24,8 @@ jobs:
           CINETV_SIGN_KEY: ${{ secrets.CINETV_SIGN_KEY }}
         run: |
           chmod +x gradlew
+          # ignora espaços/quebras de linha coladas junto com o segredo
+          CINETV_SIGN_KEY=$(printf '%s' "$CINETV_SIGN_KEY" | tr -d '[:space:]')
           if [ -n "$CINETV_SIGN_KEY" ]; then
             # chave nova: guardada cifrada no repositório, a senha fica só nos segredos do GitHub
             printf '%s' "$CINETV_SIGN_KEY" > /tmp/k

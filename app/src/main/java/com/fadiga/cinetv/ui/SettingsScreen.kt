@@ -127,8 +127,8 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                 Column(Modifier.padding(top = 24.dp).widthIn(max = 1100.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Section("Serviços de informações")
                     Text(
-                        "TMDB (capas, gêneros, temas): ${if (prefs.tmdbKey.isNotBlank()) "ativo" else "sem chave"}    " +
-                            "OMDb (Rotten/Metacritic): ${if (prefs.omdbKey.isNotBlank()) "ativo" else "sem chave"}    " +
+                        "TMDB (capas, gêneros, temas): ${if (prefs.tmdbKey.isNotBlank()) "ativo" else "sem chave"}\n" +
+                            "OMDb (Rotten/Metacritic): ${if (prefs.omdbKey.isNotBlank()) "ativo" else "sem chave"}\n" +
                             "IA Gemini: ${if (prefs.geminiKey.isNotBlank()) "ativa" else "sem chave"}",
                         color = Color(0xFFD5DAE5), fontSize = 16.sp,
                     )

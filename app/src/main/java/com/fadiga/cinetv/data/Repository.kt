@@ -237,6 +237,7 @@ class Repository(
             val series = buildTitles(Kind.SERIES, r.series.map {
                 RawItem(it.id, it.name, it.cover, it.catId, null, it.added, it.tmdbId, it.rating, it.plot, it.genre, it.year)
             }, serCatName)
+            CatalogLogic.launchCatIds = (r.vodCats + r.seriesCats).filter { CatalogLogic.isLaunchCategory(it.name) }.map { it.id }.toSet()
             val adultLive = r.liveCats.filter { Adult.isAdult(it.name) }.map { it.id }.toSet()
             val channels = buildChannels(r.live, adultLive)
             _state.update {

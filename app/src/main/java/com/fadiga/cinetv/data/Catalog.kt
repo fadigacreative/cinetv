@@ -90,9 +90,17 @@ object CatalogLogic {
         return out
     }
 
+    /** ids de categorias do provedor que são de lançamentos/cinema */
+    var launchCatIds: Set<String> = emptySet()
+
     fun launches(titles: List<Title>) = titles.filter {
         val y = it.displayYear ?: 0
-        y >= Title.CURRENT_YEAR - 1
+        y >= Title.CURRENT_YEAR - 1 || it.catIds.any { c -> c in launchCatIds }
+    }
+
+    fun isLaunchCategory(name: String): Boolean {
+        val n = norm(name)
+        return listOf("lancamento", "estreia", "cinema", "novidade").any { n.contains(it) }
     }
 
     /** filtro + ordenação padrão de cada seção (a ordenação escolhida pelo usuário pode sobrepor) */
@@ -152,12 +160,14 @@ object CatalogLogic {
             val name = norm(t.displayName)
             val alt = norm(t.name) + " " + norm(t.info?.originalTitle ?: "")
             val people = norm((t.info?.cast ?: emptyList()).joinToString(" ") + " " + (t.info?.director ?: ""))
+            val tags = norm((t.themes + t.genres).joinToString(" "))
             val s = when {
                 name == n -> 100.0
                 name.startsWith(n) -> 60.0
                 words.all { name.contains(it) } -> 40.0
                 words.all { alt.contains(it) } -> 30.0
                 words.all { people.contains(it) } -> 20.0
+                words.all { tags.contains(it) } -> 5.0
                 else -> return@mapNotNull null
             }
             t to s + t.relevance

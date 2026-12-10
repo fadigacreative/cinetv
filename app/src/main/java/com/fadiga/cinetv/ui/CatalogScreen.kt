@@ -105,10 +105,11 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Title
 
         // ---- filtros + grade ----
         Column(Modifier.weight(1f).padding(start = 20.dp, end = 32.dp)) {
-            Row(
+            androidx.compose.foundation.lazy.LazyRow(
                 Modifier.padding(vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
+                contentPadding = PaddingValues(horizontal = 4.dp),
+            ) { item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TvButton("Ordem: ${filters.sort.label}", small = true, onClick = {
                     filters = filters.copy(sort = Sort.entries[(filters.sort.ordinal + 1) % Sort.entries.size])
                 })
@@ -138,7 +139,7 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Title
                     "Década: " + decadeLabel(filters.decade), small = true, selected = filters.decade != null,
                     onClick = { filters = filters.copy(decade = DECADES[(DECADES.indexOf(filters.decade) + 1) % DECADES.size]) },
                 )
-                if (filters != Filters()) TvButton("Limpar", small = true, onClick = { filters = Filters() })
+                } } ; if (filters != Filters()) item { TvButton("Limpar", small = true, onClick = { filters = Filters() }) }
             }
             Row(Modifier.padding(bottom = 4.dp)) {
                 Text(section.label, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.White)

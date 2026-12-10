@@ -122,7 +122,12 @@ private fun ContinueRow(items: List<Progress>, byStream: Map<String, Title>, onF
                         scale = CardDefaults.scale(focusedScale = 1.06f),
                         shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
                     ) {
-                        Box(Modifier.fillMaxSize().background(Panel)) {
+                        Box(Modifier.fillMaxSize().background(posterGradient(t?.displayName ?: p.label))) {
+                            Text(
+                                t?.displayName ?: p.label, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                                maxLines = 2, overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.align(Alignment.BottomStart).padding(start = 14.dp, end = 14.dp, bottom = 16.dp),
+                            )
                             val img = t?.backdrop ?: t?.poster
                             if (img != null) AsyncImage(model = img, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                             Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(5.dp).background(Color.Black.copy(alpha = 0.6f))) {

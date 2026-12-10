@@ -73,7 +73,7 @@ fun DetailsScreen(t: Title, state: RepoState, watch: WatchData, onOpen: (Title) 
         LazyColumn(contentPadding = PaddingValues(bottom = 48.dp)) {
             item {
                 Row(Modifier.padding(start = 48.dp, top = 40.dp, end = 48.dp)) {
-                    Box(Modifier.width(200.dp).aspectRatio(2f / 3f).background(Panel, RoundedCornerShape(12.dp))) {
+                    Box(Modifier.width(200.dp).aspectRatio(2f / 3f).background(posterGradient(t.displayName), RoundedCornerShape(12.dp))) {
                         if (t.poster != null) AsyncImage(
                             model = t.poster, contentDescription = null, contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize(),

@@ -99,6 +99,11 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
     var hidden by remember { mutableStateOf(app.prefs.hiddenLiveCats) }
     var showHidden by remember { mutableStateOf(false) }
     var showIntl by remember { mutableStateOf(false) }
+    var showCats by remember { mutableStateOf(false) }
+    var catsHadFocus by remember { mutableStateOf(false) }
+    val catsFr = remember { androidx.compose.ui.focus.FocusRequester() }
+    LaunchedEffect(showCats) { if (showCats) { delay(60); runCatching { catsFr.requestFocus() } } }
+    androidx.activity.compose.BackHandler(enabled = showCats) { showCats = false }
     var localGlobo by remember { mutableStateOf(app.prefs.localGlobo) }
     LaunchedEffect(cat) { lastLiveCat = cat }
 
@@ -119,9 +124,9 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
     val intlChannels = remember(visible, intlCats) { visible.filter { !it.adult && isIntl(it) && !is24h(it) } }
     val openChannels = remember(state.stamp, localGlobo) { OpenTv.pick(state.channels, region, localGlobo) }
     val otherRegions = remember(state.stamp) { state.channels.filter { !it.adult && !mine(it) } }
-    // principais: abertos + pagos mais assistidos, priorizando a versão 4K
+    // grade completa, como numa operadora: abertos, depois os pagos mais assistidos, depois o resto
     val mainChannels = remember(shown, openChannels) {
-        (openChannels + LiveGroups.premium(shown)).distinctBy { it.key }
+        (openChannels + LiveGroups.premium(shown) + shown.filter { OpenTv.network(it.name) == null }).distinctBy { it.key }
     }
     val allCats = remember(visible, state.liveCats) {
         val count = visible.filter { !it.adult }.flatMap { it.catIds }.groupingBy { it }.eachCount()
@@ -158,8 +163,9 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
     val previewOn = app.prefs.livePreview
 
     Row(Modifier.fillMaxSize()) {
-        LazyColumn(
-            Modifier.width(230.dp).fillMaxHeight(),
+        if (showCats) LazyColumn(
+            Modifier.width(230.dp).fillMaxHeight()
+                .onFocusChanged { if (it.hasFocus) catsHadFocus = true else if (catsHadFocus) { catsHadFocus = false; showCats = false } },
             contentPadding = PaddingValues(start = 20.dp, end = 4.dp, top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
@@ -167,19 +173,19 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                 SideItem(
                     if (onlyMyRegion) "Região: ${Region.states[region] ?: "minha"}" else "Região: todas",
                     null, onlyMyRegion, onClick = { onlyMyRegion = !onlyMyRegion },
+                    modifier = Modifier.focusRequester(catsFr),
                 )
                 Spacer(Modifier.size(8.dp))
             }
-            item { SideItem("Principais", mainChannels.size, cat == MAIN, onClick = { cat = MAIN }) }
+            item { SideItem("Grade de canais", mainChannels.size, cat == MAIN, onClick = { cat = MAIN; showCats = false }) }
             item { SideItem("Canais abertos", openChannels.size, cat == OPEN, onClick = { cat = OPEN }) }
             item { SideItem("Favoritos", watch.favs.count { it.startsWith("live:") }, cat == FAVS, onClick = { cat = FAVS }) }
-            item { SideItem("Todos os canais", shown.size, cat == ALL, onClick = { cat = ALL }) }
             item {
                 Text("CATEGORIAS", fontSize = 12.sp, color = Muted, fontWeight = FontWeight.Bold, letterSpacing = 1.sp,
                     modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 4.dp))
             }
             cats.forEach { (c, n) ->
-                item(key = c.id) { SideItem(c.name, n, cat == c.id, onClick = { cat = c.id }, onLongClick = { toggleHidden(c.id) }) }
+                item(key = c.id) { SideItem(c.name, n, cat == c.id, onClick = { cat = c.id; showCats = false }, onLongClick = { toggleHidden(c.id) }) }
             }
             if (h24Channels.isNotEmpty()) item {
                 SideItem("Canais 24 horas", h24Channels.size, cat == H24, onClick = { cat = H24 })
@@ -217,20 +223,26 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
             }
         }
 
-        Column(Modifier.weight(1f).padding(start = 16.dp, end = 40.dp)) {
+        Column(Modifier.weight(1f).padding(start = if (showCats) 16.dp else 40.dp, end = 40.dp)) {
             // ---- canal focado: programa atual e prévia opcional ----
             NowPanel(focusedCh ?: list.firstOrNull(), now, previewOn)
 
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp, bottom = 4.dp)) {
                 Text(
                     when (cat) {
-                        MAIN -> "Principais"; H24 -> "Canais 24 horas"; INTL -> "Internacionais"
+                        MAIN -> "Grade de canais"; H24 -> "Canais 24 horas"; INTL -> "Internacionais"
                         OPEN -> "Canais abertos"; OTHER -> "Outras regiões"; FAVS -> "Favoritos"; ALL -> "Todos os canais"
                         ADULT -> "Adultos"; else -> allCats.firstOrNull { it.first.id == cat }?.first?.name ?: ""
                     },
                     color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
                 )
                 Text("   ${list.size} canais", color = Muted, fontSize = 13.sp)
+                Spacer(Modifier.width(16.dp))
+                TvButton("Categorias", small = true, onClick = { showCats = true })
+                if (cat != MAIN) {
+                    Spacer(Modifier.width(8.dp))
+                    TvButton("Voltar à grade", small = true, onClick = { cat = MAIN })
+                }
                 Spacer(Modifier.weight(1f))
                 Text(
                     if (cat.startsWith("__"))
@@ -250,7 +262,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                 LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = PaddingValues(top = 2.dp, bottom = 40.dp)) {
                     itemsIndexed(list, key = { _, c -> c.key }) { i, c ->
                         GuideRow(
-                            c, isFav = "live:${c.key}" in watch.favs, showNetwork = cat == OPEN || cat == MAIN,
+                            c, number = i + 1, isFav = "live:${c.key}" in watch.favs, showNetwork = cat == OPEN || cat == MAIN,
                             winStart = winStart, winLen = winLen, now = now,
                             onClick = { Actions.playChannels(ctx, list, i) },
                             onLongClick = { chooser = list to i },
@@ -293,7 +305,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
     }
 }
 
-private const val CHANNEL_CELL = 230
+private const val CHANNEL_CELL = 250
 
 /** Cache da programação: carregada sob demanda, poucas consultas ao mesmo tempo. */
 private object EpgCache {
@@ -383,6 +395,7 @@ private fun TimeHeader(winStart: Long, winLen: Long, now: Long) {
 @Composable
 private fun GuideRow(
     c: Channel,
+    number: Int,
     isFav: Boolean,
     showNetwork: Boolean,
     winStart: Long,
@@ -414,6 +427,7 @@ private fun GuideRow(
     ) {
         Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.width(CHANNEL_CELL.dp).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("$number", fontSize = 13.sp, color = Muted, modifier = Modifier.width(30.dp))
                 Box(Modifier.size(width = 56.dp, height = 36.dp).background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(6.dp))) {
                     if (c.icon != null) AsyncImage(model = c.icon, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(3.dp))
                 }

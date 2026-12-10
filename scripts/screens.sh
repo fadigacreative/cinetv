@@ -44,7 +44,6 @@ key $DOWN; key $DOWN; key $DOWN; shot 14b-episodios 2
 launch --es tab MYLIST; sleep 6; shot 15-minha-lista 2
 launch --es tab LIVE; sleep 8; shot 16-tv-ao-vivo-guia 3
 key $RIGHT; key $DOWN; key $DOWN; shot 16b-tv-ao-vivo-foco 3
-key $LEFT; for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do key $DOWN; done; shot 16c-tv-ao-vivo-secoes 2
 launch --es tab SEARCH --es query "alien"; sleep 6; shot 17-busca 2
 launch --es tab MOVIES --es section "Adultos"; sleep 6; shot 18-pin-adultos 2
 launch --es tab SETTINGS; sleep 6; shot 19-ajustes 2

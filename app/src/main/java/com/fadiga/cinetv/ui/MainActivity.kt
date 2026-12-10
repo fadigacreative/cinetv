@@ -106,6 +106,12 @@ private val topTabs = Tab.entries.filter { it.top }
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // tela cheia: sem relógio, Wi-Fi e bateria por cima (projetor/TV)
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView).apply {
+            hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
         val app = CineApp.instance
         val demo = intent.getBooleanExtra("demo", false)
         if (demo) {

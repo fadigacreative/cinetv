@@ -25,8 +25,10 @@ key $RIGHT; key $RIGHT; key $RIGHT; shot 06c-barra-superior 1
 key $OK; sleep 4; shot 06d-aba-tv-ao-vivo 3
 
 launch --es tab MOVIES; sleep 6; shot 07-filmes 2
-key $LEFT; shot 08-filmes-secoes 2
-key $DOWN; key $DOWN; key $OK; key $RIGHT; shot 08b-filmes-secao-escolhida 2
+key $DOWN; shot 08-filmes-fileiras 2
+key $DOWN; key $DOWN; key $RIGHT; shot 08b-filmes-fileiras-desce 2
+launch --es tab SERIES; sleep 6; shot 08c-series 2
+launch --es tab MOVIES --es section "Tudo"; sleep 6; key $LEFT; shot 08d-grade-secoes 2
 launch --es tab MOVIES --es section "Lançamentos"; sleep 6; shot 09-filmes-lancamentos 2
 launch --es tab MOVIES --es section "'Viagem no tempo'"; sleep 6; shot 10-filmes-viagem-no-tempo 2
 key $UP; shot 10b-filtros-foco 1

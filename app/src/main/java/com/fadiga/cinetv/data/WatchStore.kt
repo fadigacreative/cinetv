@@ -30,6 +30,8 @@ data class WatchData(
     val favs: Set<String> = emptySet(),
     /** streamIds de títulos assistidos (mais recente primeiro) */
     val history: List<String> = emptyList(),
+    /** ids de progresso concluídos ("ep:<id>", "movie:<id>") */
+    val watched: Set<String> = emptySet(),
 )
 
 class WatchStore(ctx: Context) {
@@ -52,7 +54,8 @@ class WatchStore(ctx: Context) {
         val finished = p.dur > 0 && p.pos > p.dur * 0.93
         val prog = if (finished || p.pos < 20_000) d.progress - p.id else d.progress + (p.id to p)
         val hKey = "${p.kind}:${p.titleStream}"
-        d.copy(progress = prog, history = (listOf(hKey) + (d.history - hKey)).take(50))
+        val watched = if (finished) (d.watched + p.id).let { if (it.size > 3000) it.drop(500).toSet() else it } else d.watched
+        d.copy(progress = prog, history = (listOf(hKey) + (d.history - hKey)).take(50), watched = watched)
     }
 
     fun progressOf(id: String): Progress? = _data.value.progress[id]

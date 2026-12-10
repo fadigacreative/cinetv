@@ -1,6 +1,26 @@
 package com.fadiga.cinetv.ui
 
 import android.os.Bundle
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.tv.material3.ClickableSurfaceDefaults
+import androidx.tv.material3.Icon
+import androidx.tv.material3.Surface
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -56,8 +76,22 @@ sealed class Screen {
 }
 
 enum class Tab(val label: String) {
-    HOME("Início"), MOVIES("Filmes"), SERIES("Séries"), LIVE("TV ao vivo"), SEARCH("Buscar"), SETTINGS("Ajustes")
+    SEARCH("Buscar"), HOME("Início"), MOVIES("Filmes"), SERIES("Séries"), LIVE("TV ao vivo"),
+    MYLIST("Minha lista"), SETTINGS("Ajustes");
+
+    val icon: ImageVector
+        get() = when (this) {
+            SEARCH -> Icons.Filled.Search
+            HOME -> Icons.Filled.Home
+            MOVIES -> CineIcons.Movie
+            SERIES -> CineIcons.Tv
+            LIVE -> CineIcons.LiveTv
+            MYLIST -> CineIcons.Bookmark
+            SETTINGS -> Icons.Filled.Settings
+        }
 }
+
+val RailWidth = 76.dp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -94,14 +128,27 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
     var tab by remember { mutableStateOf(DemoHooks.tab ?: Tab.HOME) }
     val state by app.repo.state.collectAsStateWithLifecycle()
     val watch by app.watch.data.collectAsStateWithLifecycle()
+    val holder = rememberSaveableStateHolder()
+    val railFr = remember { Tab.entries.associateWith { FocusRequester() } }
+    var railFocused by remember { mutableStateOf(false) }
+
+    fun scopeOf(s: Screen): String = when (s) {
+        is Screen.Details -> "details:${s.title.key}"
+        else -> tab.name
+    }
+    fun open(t: Title) { stack.add(Screen.Details(t)) }
+    fun pop() {
+        val top = stack.removeAt(stack.lastIndex)
+        if (top is Screen.Details) holder.removeState("details:${top.title.key}:${stack.size + 1}")
+        FocusMemory.pending = scopeOf(stack.last())
+    }
+
     LaunchedEffect(state.stamp) {
         val name = DemoHooks.open ?: return@LaunchedEffect
         val t = (state.movies + state.series).firstOrNull { it.name == name || it.displayName == name } ?: return@LaunchedEffect
         DemoHooks.open = null
         stack.add(Screen.Details(t))
     }
-
-    fun open(t: Title) { stack.add(Screen.Details(t)) }
 
     // atualização automática
     val update by Updater.status.collectAsStateWithLifecycle()
@@ -113,8 +160,12 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
 
     BackHandler {
         when {
-            stack.size > 1 -> stack.removeAt(stack.lastIndex)
-            stack.last() == Screen.Main && tab != Tab.HOME -> tab = Tab.HOME
+            stack.size > 1 -> pop()
+            stack.last() == Screen.Main && !railFocused -> runCatching { railFr.getValue(tab).requestFocus() }
+            stack.last() == Screen.Main && tab != Tab.HOME -> {
+                tab = Tab.HOME
+                runCatching { railFr.getValue(Tab.HOME).requestFocus() }
+            }
             else -> onExit()
         }
     }
@@ -123,29 +174,117 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
         Screen.Setup -> SettingsScreen(firstRun = true, onDone = {
             stack.clear(); stack.add(Screen.Main); app.repo.start(force = true)
         })
-        is Screen.Details -> DetailsScreen(s.title, state, watch, onOpen = ::open)
-        Screen.Main -> Column(Modifier.fillMaxSize()) {
-            TopBar(tab, state.enrichDone, state.enrichTotal, state.message) { tab = it }
-            Box(Modifier.weight(1f)) {
-                when {
-                    state.loading && !state.hasData && tab != Tab.SETTINGS -> Loading(state.message.ifBlank { "Carregando…" })
-                    else -> when (tab) {
-                        Tab.HOME -> HomeScreen(state, watch, onOpen = ::open)
-                        Tab.MOVIES -> CatalogScreen(Kind.MOVIE, state, watch, onOpen = ::open)
-                        Tab.SERIES -> CatalogScreen(Kind.SERIES, state, watch, onOpen = ::open)
-                        Tab.LIVE -> LiveScreen(state, watch)
-                        Tab.SEARCH -> SearchScreen(state, onOpen = ::open)
-                        Tab.SETTINGS -> SettingsScreen(firstRun = false, onDone = { app.repo.start(force = true); tab = Tab.HOME })
+        is Screen.Details -> CompositionLocalProvider(LocalFocusScope provides "details:${s.title.key}") {
+            holder.SaveableStateProvider("details:${s.title.key}:${stack.size}") {
+                DetailsScreen(s.title, state, watch, onOpen = ::open)
+            }
+        }
+        Screen.Main -> Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().padding(start = RailWidth)) {
+                CompositionLocalProvider(LocalFocusScope provides tab.name) {
+                    holder.SaveableStateProvider("tab:${tab.name}") {
+                        when {
+                            state.loading && !state.hasData && tab != Tab.SETTINGS -> Loading(state.message.ifBlank { "Carregando…" })
+                            else -> when (tab) {
+                                Tab.HOME -> HomeScreen(state, watch, onOpen = ::open)
+                                Tab.MOVIES -> CatalogScreen(Kind.MOVIE, state, watch, onOpen = ::open)
+                                Tab.SERIES -> CatalogScreen(Kind.SERIES, state, watch, onOpen = ::open)
+                                Tab.LIVE -> LiveScreen(state, watch)
+                                Tab.MYLIST -> MyListScreen(state, watch, onOpen = ::open)
+                                Tab.SEARCH -> SearchScreen(state, onOpen = ::open)
+                                Tab.SETTINGS -> SettingsScreen(firstRun = false, onDone = { app.repo.start(force = true); tab = Tab.HOME })
+                            }
+                        }
                     }
                 }
                 state.error?.let { err ->
                     if (tab != Tab.SETTINGS) ErrorBanner(err, Modifier.align(Alignment.BottomCenter))
                 }
             }
+            val status = when {
+                state.enrichTotal > 0 -> "Organizando catálogo ${state.enrichDone * 100 / state.enrichTotal}%"
+                else -> state.message
+            }
+            NavRail(tab, status, railFr, onTab = { tab = it }, onFocus = { railFocused = it })
         }
     }
     if (showUpdate && update !is Updater.Status.Checking && update !is Updater.Status.UpToDate) {
         UpdateDialog(update, onClose = { showUpdate = false })
+    }
+}
+
+/**
+ * Coluna lateral: recolhida mostra só os ícones; com foco, abre por cima do conteúdo com os nomes.
+ * Selecionar troca a aba; a seta para a direita volta ao conteúdo.
+ */
+@Composable
+private fun NavRail(
+    tab: Tab,
+    status: String,
+    requesters: Map<Tab, FocusRequester>,
+    onTab: (Tab) -> Unit,
+    onFocus: (Boolean) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val width by animateDpAsState(if (expanded) 260.dp else RailWidth, tween(160), label = "rail")
+    val bg = if (expanded) Brush.horizontalGradient(0f to Bg, 0.82f to Bg.copy(alpha = 0.97f), 1f to Bg.copy(alpha = 0.85f))
+    else Brush.horizontalGradient(listOf(Bg, Bg.copy(alpha = 0.6f)))
+    Box(
+        Modifier.fillMaxHeight().width(width).background(bg)
+            .onFocusChanged { expanded = it.hasFocus; onFocus(it.hasFocus) }
+            .focusGroup(),
+    ) {
+        Column(Modifier.fillMaxSize().padding(vertical = 26.dp, horizontal = 14.dp)) {
+            Row(Modifier.height(36.dp).padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (expanded) {
+                    Text("Cine", fontSize = 24.sp, fontWeight = FontWeight.Black, color = Color.White)
+                    Text("TV", fontSize = 24.sp, fontWeight = FontWeight.Black, color = Accent)
+                } else {
+                    Text("C", fontSize = 24.sp, fontWeight = FontWeight.Black, color = Accent)
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            Tab.entries.filter { it != Tab.SETTINGS }.forEach { t ->
+                RailItem(t, t == tab, expanded, requesters.getValue(t)) { onTab(t) }
+            }
+            Spacer(Modifier.weight(1f))
+            RailItem(Tab.SETTINGS, tab == Tab.SETTINGS, expanded, requesters.getValue(Tab.SETTINGS)) { onTab(Tab.SETTINGS) }
+            if (expanded && status.isNotBlank()) {
+                Text(status, fontSize = 13.sp, color = Muted, maxLines = 2, modifier = Modifier.padding(start = 12.dp, top = 10.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun RailItem(t: Tab, selected: Boolean, expanded: Boolean, fr: FocusRequester, onClick: () -> Unit) {
+    Box(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+        Surface(
+            onClick = onClick,
+            modifier = Modifier.fillMaxWidth().height(46.dp).focusRequester(fr),
+            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(12.dp)),
+            colors = ClickableSurfaceDefaults.colors(
+                containerColor = Color.Transparent,
+                contentColor = if (selected) Color.White else Muted,
+                focusedContainerColor = Color.White,
+                focusedContentColor = Color.Black,
+            ),
+            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+        ) {
+            Row(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(t.icon, contentDescription = t.label, modifier = Modifier.size(24.dp))
+                if (expanded) {
+                    Spacer(Modifier.width(16.dp))
+                    Text(t.label, fontSize = 18.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
+                }
+            }
+        }
+        if (selected) {
+            Box(
+                Modifier.align(Alignment.CenterStart).offset(x = (-9).dp).width(3.dp).height(20.dp)
+                    .background(Accent, RoundedCornerShape(2.dp)),
+            )
+        }
     }
 }
 
@@ -185,27 +324,6 @@ private fun UpdateDialog(status: Updater.Status, onClose: () -> Unit) {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun TopBar(tab: Tab, done: Int, total: Int, message: String, onTab: (Tab) -> Unit) {
-    Row(
-        Modifier.padding(start = 48.dp, end = 48.dp, top = 18.dp, bottom = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text("Cine", fontSize = 24.sp, fontWeight = FontWeight.Black, color = Color.White)
-        Text("TV", fontSize = 24.sp, fontWeight = FontWeight.Black, color = Accent)
-        Spacer(Modifier.width(24.dp))
-        Tab.entries.forEach { t -> TvButton(t.label, onClick = { onTab(t) }, selected = t == tab, small = true) }
-        Spacer(Modifier.weight(1f))
-        val status = when {
-            total > 0 -> "Organizando catálogo ${done * 100 / total}%"
-            message.isNotBlank() -> message
-            else -> ""
-        }
-        if (status.isNotBlank()) Text(status, fontSize = 12.sp, color = Muted)
     }
 }
 

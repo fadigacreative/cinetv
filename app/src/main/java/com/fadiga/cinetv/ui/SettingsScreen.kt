@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
@@ -65,7 +67,7 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
             scope.launch {
                 server1 = prefs.server1; server2 = prefs.server2; user = prefs.user; pass = prefs.pass
                 refresh++
-                status = "Recebido do celular ✔"
+                status = "Recebido do celular."
             }
         }
         phoneUrl = runCatching { srv.start() }.getOrNull()
@@ -78,7 +80,7 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
         prefs.activeServer = ""
     }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 48.dp, vertical = 16.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 48.dp, vertical = 28.dp)) {
         item {
             if (firstRun) {
                 Text("Bem-vindo ao CineTV", fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Color.White)
@@ -86,7 +88,7 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                 Spacer(Modifier.height(16.dp))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(40.dp)) {
-                Column(Modifier.width(560.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.weight(1f).widthIn(max = 620.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Section("Conta da lista")
                     Field("Servidor (URL)", server1) { server1 = it }
                     Field("Servidor reserva (URL 2)", server2) { server2 = it }
@@ -98,13 +100,13 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                             status = "Testando login…"
                             scope.launch {
                                 val err = app.repo.testLogin()
-                                if (err == null) { status = "Conectado ✔"; onDone() } else status = err
+                                if (err == null) { status = "Conectado."; onDone() } else status = err
                             }
                         })
                     }
-                    if (status.isNotBlank()) Text(status, color = if (status.contains("✔")) Color(0xFF2ECC71) else Gold, fontSize = 14.sp)
+                    if (status.isNotBlank()) Text(status, color = if (status.startsWith("Conectado") || status.startsWith("Recebido") || status.endsWith("ok.")) Color(0xFF2ECC71) else Gold, fontSize = 14.sp)
                 }
-                Column(Modifier.width(320.dp)) {
+                Column(Modifier.widthIn(min = 260.dp, max = 340.dp)) {
                     Section("Configurar pelo celular")
                     val url = phoneUrl
                     if (url != null) {
@@ -122,19 +124,19 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
 
         if (!firstRun) item {
             key(refresh) {
-                Column(Modifier.padding(top = 24.dp).width(940.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.padding(top = 24.dp).widthIn(max = 1100.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Section("Serviços de informações")
                     Text(
-                        "TMDB (capas, gêneros, temas): ${if (prefs.tmdbKey.isNotBlank()) "ativo ✔" else "sem chave"}    " +
-                            "OMDb (Rotten/Metacritic): ${if (prefs.omdbKey.isNotBlank()) "ativo ✔" else "sem chave"}    " +
-                            "IA Gemini: ${if (prefs.geminiKey.isNotBlank()) "ativa ✔" else "sem chave"}",
-                        color = Color(0xFFD5DAE5), fontSize = 14.sp,
+                        "TMDB (capas, gêneros, temas): ${if (prefs.tmdbKey.isNotBlank()) "ativo" else "sem chave"}    " +
+                            "OMDb (Rotten/Metacritic): ${if (prefs.omdbKey.isNotBlank()) "ativo" else "sem chave"}    " +
+                            "IA Gemini: ${if (prefs.geminiKey.isNotBlank()) "ativa" else "sem chave"}",
+                        color = Color(0xFFD5DAE5), fontSize = 16.sp,
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         TvButton("Testar TMDB", small = true, onClick = {
                             scope.launch {
                                 status = try {
-                                    withContext(Dispatchers.IO) { TmdbApi(prefs.tmdbKey).test() }; "TMDB ok ✔"
+                                    withContext(Dispatchers.IO) { TmdbApi(prefs.tmdbKey).test() }; "TMDB ok."
                                 } catch (e: Exception) { "TMDB: ${e.message}" }
                             }
                         })
@@ -152,7 +154,12 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                             prefs.liveFormat = if (prefs.liveFormat == "ts") "m3u8" else "ts"; refresh++
                         })
                     }
-                    Text("Se os canais travarem, experimente trocar o formato para HLS.", color = Muted, fontSize = 12.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        TvButton("Prévia do canal no guia: ${if (prefs.livePreview) "ligada" else "desligada"}", small = true, selected = prefs.livePreview, onClick = {
+                            prefs.livePreview = !prefs.livePreview; refresh++
+                        })
+                    }
+                    Text("Se os canais travarem, experimente trocar o formato para HLS. A prévia usa mais internet; em aparelhos simples, deixe desligada.", color = Muted, fontSize = 14.sp)
 
                     Section("Reprodução")
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -167,7 +174,7 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                             prefs.externalPlayer = !prefs.externalPlayer; refresh++
                         })
                     }
-                    Text("4K costuma travar mais quando o servidor ou o Wi-Fi está lento: FHD é o padrão mais estável.", color = Muted, fontSize = 12.sp)
+                    Text("4K costuma travar mais quando o servidor ou o Wi-Fi está lento: FHD é o padrão mais estável.", color = Muted, fontSize = 14.sp)
 
                     Section("Início")
                     TvButton("Esconder no Início títulos com nota abaixo de ${fmtRating(prefs.homeMinRating.toDouble())}", small = true, onClick = {
@@ -179,7 +186,7 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                     TvButton(if (prefs.pinHash.isBlank()) "Criar PIN" else "Trocar PIN", small = true, onClick = {
                         if (prefs.pinHash.isBlank()) askNewPin = true else askOldPin = true
                     })
-                    Text("Canais, filmes e séries adultos ficam escondidos e só aparecem na seção 🔒 com PIN. O bloqueio volta ao sair do app.", color = Muted, fontSize = 12.sp)
+                    Text("Canais, filmes e séries adultos ficam escondidos e só aparecem na seção Adultos, com PIN. O bloqueio volta ao sair do app.", color = Muted, fontSize = 14.sp)
 
                     Section("Atualização")
                     val upd by Updater.status.collectAsStateWithLifecycle()
@@ -195,7 +202,7 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                         Text(
                             when (a) {
                                 Updater.Status.Checking -> "Verificando…"
-                                Updater.Status.UpToDate -> "Você está na versão mais recente ✔"
+                                Updater.Status.UpToDate -> "Você está na versão mais recente."
                                 is Updater.Status.Downloading -> "Baixando… ${a.percent}%"
                                 is Updater.Status.Error -> a.message
                                 is Updater.Status.Available -> "Nova versão disponível"
@@ -206,7 +213,7 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                     }
 
                     Spacer(Modifier.height(16.dp))
-                    Text("CineTV ${BuildConfig.VERSION_NAME}", color = Muted, fontSize = 12.sp)
+                    Text("CineTV ${BuildConfig.VERSION_NAME}", color = Muted, fontSize = 14.sp)
                 }
             }
         }
@@ -221,7 +228,7 @@ private fun key(k: Any, content: @Composable () -> Unit) = androidx.compose.runt
 
 @Composable
 private fun Section(text: String) {
-    Text(text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = Color.White, modifier = Modifier.padding(top = 10.dp))
+    Text(text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = Color.White, modifier = Modifier.padding(top = 14.dp))
 }
 
 @Composable
@@ -238,6 +245,6 @@ private fun Field(label: String, value: String, password: Boolean = false, onCha
             focusedBorderColor = Accent, unfocusedBorderColor = Color(0xFF3A4255),
             focusedLabelColor = Accent, unfocusedLabelColor = Muted, cursorColor = Accent,
         ),
-        modifier = Modifier.width(560.dp),
+        modifier = Modifier.fillMaxWidth(),
     )
 }

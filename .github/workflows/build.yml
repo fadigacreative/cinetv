@@ -21,9 +21,6 @@ jobs:
       - name: Build
         env:
           CINETV_KS_PASS: ${{ secrets.CINETV_KS_PASS }}
-          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
         run: |
           chmod +x gradlew
           if [ -z "$CINETV_KS_PASS" ]; then export CINETV_KS_PASS=cinetv-local; fi

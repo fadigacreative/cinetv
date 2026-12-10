@@ -83,6 +83,7 @@ fun TvButton(
     selected: Boolean = false,
     onLongClick: (() -> Unit)? = null,
     small: Boolean = false,
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
 ) {
     Surface(
         onClick = onClick,
@@ -97,13 +98,16 @@ fun TvButton(
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.05f),
     ) {
-        Text(
-            text,
-            modifier = Modifier.padding(horizontal = if (small) 14.dp else 20.dp, vertical = if (small) 6.dp else 10.dp),
-            fontSize = if (small) 13.sp else 15.sp,
-            fontWeight = FontWeight.Medium,
-            maxLines = 1,
-        )
+        Row(
+            Modifier.padding(horizontal = if (small) 16.dp else 22.dp, vertical = if (small) 7.dp else 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (icon != null) {
+                androidx.tv.material3.Icon(icon, contentDescription = null, modifier = Modifier.size(if (small) 18.dp else 22.dp))
+                Spacer(Modifier.width(8.dp))
+            }
+            Text(text, fontSize = if (small) 15.sp else 17.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+        }
     }
 }
 
@@ -132,9 +136,9 @@ fun SideItem(
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.02f),
     ) {
-        Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(text, modifier = Modifier.weight(1f), fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (count != null && count >= 0) Text("$count", fontSize = 12.sp, color = Muted)
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(text, modifier = Modifier.weight(1f), fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (count != null && count >= 0) Text("$count", fontSize = 13.sp, color = androidx.tv.material3.LocalContentColor.current.copy(alpha = 0.6f))
         }
     }
 }
@@ -168,13 +172,15 @@ fun PosterCard(
     width: Dp = 140.dp,
     progress: Float? = null,
     onFocus: (() -> Unit)? = null,
+    focusId: String? = null,
 ) {
-    Column(modifier.width(width)) {
+    Column(if (width == Dp.Unspecified) modifier.fillMaxWidth() else modifier.width(width)) {
         Card(
             onClick = onClick,
             modifier = Modifier.fillMaxWidth().aspectRatio(2f / 3f)
+                .then(if (focusId != null) Modifier.restoreFocus(focusId) else Modifier)
                 .onFocusChanged { if (it.isFocused) onFocus?.invoke() },
-            scale = CardDefaults.scale(focusedScale = 1.08f),
+            scale = CardDefaults.scale(focusedScale = 1.06f),
             border = CardDefaults.border(
                 focusedBorder = Border(BorderStroke(3.dp, Color.White), shape = RoundedCornerShape(10.dp)),
             ),
@@ -221,19 +227,43 @@ fun TitleRow(
     progressOf: ((Title) -> Float?)? = null,
     subtitle: String? = null,
     tag: String? = null,
+    cardWidth: Dp = 140.dp,
 ) {
     if (items.isEmpty()) return
-    Column(Modifier.padding(bottom = 22.dp)) {
+    Column(Modifier.padding(bottom = 18.dp)) {
         RowHeader(title, subtitle, tag)
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 48.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            items(items, key = { it.key }) { t ->
-                PosterCard(t, onClick = { onClick(t) }, onFocus = { onFocus(t) }, progress = progressOf?.invoke(t))
+        HorizontalRow {
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 48.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                items(items, key = { it.key }) { t ->
+                    PosterCard(
+                        t, onClick = { onClick(t) }, onFocus = { onFocus(t) }, progress = progressOf?.invoke(t),
+                        width = cardWidth, focusId = "$title:${t.key}",
+                    )
+                }
             }
         }
     }
+}
+
+/** Aplica a rolagem horizontal suave com folga (ver [RowSpec]). */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+fun HorizontalRow(content: @Composable () -> Unit) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides RowSpec, content = content,
+    )
+}
+
+/** Lista vertical em que a fileira focada sobe para o topo. */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+fun TopPivot(content: @Composable () -> Unit) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides TopPivotSpec, content = content,
+    )
 }
 
 /** Cabeçalho de fileira: título, selo discreto (ex.: IA) e subtítulo opcional. */
@@ -264,9 +294,9 @@ fun AiTag(text: String = "IA") {
     ) { Text(text, color = AccentSoft, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.8.sp) }
 }
 
-/** Gradiente para texto sobre imagem de fundo. */
-val heroScrim = Brush.horizontalGradient(listOf(Bg, Bg.copy(alpha = 0.85f), Color.Transparent))
-val bottomScrim = Brush.verticalGradient(listOf(Color.Transparent, Bg))
+/** Gradientes para texto sobre imagem de fundo. */
+val heroScrim = Brush.horizontalGradient(0f to Bg, 0.35f to Bg.copy(alpha = 0.82f), 0.7f to Bg.copy(alpha = 0.15f), 1f to Color.Transparent)
+val bottomScrim = Brush.verticalGradient(0f to Color.Transparent, 0.55f to Color.Transparent, 1f to Bg)
 
 @Composable
 fun Backdrop(url: String?, modifier: Modifier = Modifier) {
@@ -274,7 +304,7 @@ fun Backdrop(url: String?, modifier: Modifier = Modifier) {
     Box(modifier) {
         AsyncImage(
             model = url, contentDescription = null, contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(), alpha = 0.55f,
+            modifier = Modifier.fillMaxSize(), alpha = 0.9f,
         )
         Box(Modifier.fillMaxSize().background(heroScrim))
         Box(Modifier.fillMaxSize().background(bottomScrim))

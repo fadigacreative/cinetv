@@ -69,7 +69,7 @@ fun SearchScreen(state: RepoState, onOpen: (Title) -> Unit) {
     }
 
     Column(Modifier.fillMaxSize().padding(horizontal = 48.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 28.dp, bottom = 8.dp)) {
             OutlinedTextField(
                 value = q,
                 onValueChange = { q = it; lastQuery = it; ai = null; lastAi = null; aiError = null },
@@ -118,12 +118,14 @@ fun SearchScreen(state: RepoState, onOpen: (Title) -> Unit) {
         }
         Spacer(Modifier.height(6.dp))
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(150.dp),
+            columns = GridCells.Adaptive(132.dp),
             contentPadding = PaddingValues(top = 10.dp, bottom = 40.dp, start = 6.dp, end = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(18.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            horizontalArrangement = Arrangement.spacedBy(20.dp),
+            verticalArrangement = Arrangement.spacedBy(22.dp),
         ) {
-            items(results, key = { it.key }) { t -> PosterCard(t, onClick = { onOpen(t) }, width = 150.dp) }
+            items(results, key = { it.key }) { t ->
+                PosterCard(t, onClick = { onOpen(t) }, width = androidx.compose.ui.unit.Dp.Unspecified, focusId = "s:${t.key}")
+            }
         }
     }
 }

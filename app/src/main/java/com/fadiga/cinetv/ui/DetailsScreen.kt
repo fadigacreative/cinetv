@@ -1,6 +1,18 @@
 package com.fadiga.cinetv.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.draw.clip
+import androidx.tv.material3.Icon
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -61,37 +73,52 @@ fun DetailsScreen(t0: Title, state: RepoState, watch: WatchData, onOpen: (Title)
     val similar = remember(t.key, state.stamp) {
         CatalogLogic.similar(t, if (t.kind == Kind.MOVIE) state.movies else state.series)
     }
-    var variantIdx by remember(t.key) {
+    var variantIdx by rememberSaveable(t.key) {
         mutableStateOf(t.variants.indexOf(CatalogLogic.preferredVariant(t, app.prefs)).coerceAtLeast(0))
     }
-    val variant = t.variants[variantIdx]
+    val variant = t.variants[variantIdx.coerceIn(0, t.variants.size - 1)]
     val favKey = (if (t.kind == Kind.MOVIE) "movie:" else "series:") + t.variants.first().streamId
     val isFav = favKey in watch.favs || t.variants.any { (if (t.kind == Kind.MOVIE) "movie:" else "series:") + it.streamId in watch.favs }
     val fr = remember { FocusRequester() }
-    LaunchedEffect(t.key) { runCatching { fr.requestFocus() } }
+    val scope = LocalFocusScope.current
+    LaunchedEffect(t0.key) {
+        if (FocusMemory.pending != scope) { delay(60); runCatching { fr.requestFocus() } }
+    }
+
+    // séries: episódios carregados aqui para o botão "Continuar" e a lista
+    val episodes by produceState<List<Episode>?>(null, t.kind, variant.streamId) {
+        value = if (t.kind == Kind.SERIES) app.repo.episodes(variant.streamId) else emptyList()
+    }
+    val eps = episodes
+    var seasonSel by rememberSaveable(variant.streamId) { mutableStateOf<Int?>(null) }
+    val next = remember(eps, watch) { eps?.let { nextEpisode(it, watch) } }
+    val season = seasonSel ?: next?.let { eps?.getOrNull(it.first)?.season } ?: eps?.firstOrNull()?.season
 
     Box(Modifier.fillMaxSize()) {
-        Backdrop(t.backdrop ?: t.poster, Modifier.fillMaxWidth().fillMaxHeight(0.8f).align(Alignment.TopEnd))
+        Backdrop(t.backdrop ?: t.poster, Modifier.fillMaxWidth().fillMaxHeight(0.85f).align(Alignment.TopEnd))
         LazyColumn(contentPadding = PaddingValues(bottom = 48.dp)) {
-            item {
+            item(key = "header") {
                 Row(Modifier.padding(start = 48.dp, top = 40.dp, end = 48.dp)) {
-                    Box(Modifier.width(200.dp).aspectRatio(2f / 3f).background(posterGradient(t.displayName), RoundedCornerShape(12.dp))) {
+                    Box(
+                        Modifier.width(190.dp).aspectRatio(2f / 3f).clip(RoundedCornerShape(12.dp))
+                            .background(posterGradient(t.displayName)),
+                    ) {
                         if (t.poster != null) AsyncImage(
                             model = t.poster, contentDescription = null, contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
-                    Spacer(Modifier.width(32.dp))
-                    Column(Modifier.width(720.dp)) {
-                        Text(t.displayName, fontSize = 34.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Spacer(Modifier.width(36.dp))
+                    Column(Modifier.weight(1f).widthIn(max = 980.dp)) {
+                        Text(t.displayName, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 42.sp)
                         t.info?.originalTitle?.takeIf { it.isNotBlank() && it != t.displayName }?.let {
-                            Text(it, fontSize = 15.sp, color = Muted)
+                            Text(it, fontSize = 16.sp, color = Muted)
                         }
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(12.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             RatingsLine(t, omdb)
                         }
-                        Spacer(Modifier.height(8.dp))
+                        Spacer(Modifier.height(10.dp))
                         Text(
                             listOfNotNull(
                                 t.displayYear?.toString(),
@@ -99,65 +126,199 @@ fun DetailsScreen(t0: Title, state: RepoState, watch: WatchData, onOpen: (Title)
                                 omdb?.rated,
                                 t.genres.joinToString(", ").ifBlank { null },
                             ).joinToString("  ·  "),
-                            color = Color(0xFFD5DAE5), fontSize = 15.sp,
+                            color = Color(0xFFD5DAE5), fontSize = 16.sp,
                         )
                         if (t.themes.isNotEmpty()) {
                             Spacer(Modifier.height(6.dp))
-                            Text(t.themes.joinToString("  •  "), color = Accent, fontSize = 13.sp)
+                            Text(t.themes.joinToString("  ·  "), color = AccentSoft, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         Spacer(Modifier.height(12.dp))
-                        Text(t.overview.ifBlank { "Sem sinopse." }, color = Color(0xFFE6E9F0), fontSize = 15.sp, maxLines = 6, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            t.overview.ifBlank { "Sinopse não disponível." }, color = Color(0xFFE6E9F0), fontSize = 17.sp, lineHeight = 25.sp,
+                            maxLines = 5, overflow = TextOverflow.Ellipsis,
+                        )
                         Spacer(Modifier.height(10.dp))
-                        t.info?.director?.let { Text("Direção: $it", color = Muted, fontSize = 13.sp) }
-                        t.info?.cast?.takeIf { it.isNotEmpty() }?.let { Text("Elenco: ${it.take(6).joinToString(", ")}", color = Muted, fontSize = 13.sp, maxLines = 2) }
-                        omdb?.awards?.let { Text("🏆 $it", color = Gold, fontSize = 13.sp, maxLines = 2) }
-                        Spacer(Modifier.height(18.dp))
+                        t.info?.director?.let { Text("Direção: $it", color = Muted, fontSize = 15.sp) }
+                        t.info?.cast?.takeIf { it.isNotEmpty() }?.let { Text("Elenco: ${it.take(6).joinToString(", ")}", color = Muted, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        omdb?.awards?.let { Text("Prêmios: $it", color = Gold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        Spacer(Modifier.height(20.dp))
 
                         // ---- ações ----
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(vertical = 4.dp)) {
                             if (t.kind == Kind.MOVIE) {
                                 val prog = watch.progress["movie:${variant.streamId}"]
                                 if (prog != null) {
+                                    item {
+                                        TvButton(
+                                            "Continuar de ${fmtTime(prog.pos)}", icon = Icons.Filled.PlayArrow,
+                                            onClick = { Actions.playMovie(ctx, t, variant, resume = true) },
+                                            modifier = Modifier.focusRequester(fr).restoreFocus("play"),
+                                        )
+                                    }
+                                    item { TvButton("Do início", icon = Icons.Filled.Refresh, onClick = { Actions.playMovie(ctx, t, variant, resume = false) }, modifier = Modifier.restoreFocus("restart")) }
+                                } else item {
                                     TvButton(
-                                        "▶ Continuar de ${fmtTime(prog.pos)}",
-                                        onClick = { Actions.playMovie(ctx, t, variant, resume = true) },
-                                        modifier = Modifier.focusRequester(fr),
+                                        "Assistir", icon = Icons.Filled.PlayArrow,
+                                        onClick = { Actions.playMovie(ctx, t, variant, resume = false) },
+                                        modifier = Modifier.focusRequester(fr).restoreFocus("play"),
                                     )
-                                    TvButton("Do início", onClick = { Actions.playMovie(ctx, t, variant, resume = false) })
-                                } else {
-                                    TvButton("▶ Assistir", onClick = { Actions.playMovie(ctx, t, variant, resume = false) }, modifier = Modifier.focusRequester(fr))
                                 }
-                                TvButton("Player externo", onClick = {
-                                    val api = app.repo.api ?: return@TvButton
-                                    Playback.openExternal(ctx, PlayItem(api.movieUrl(variant.streamId, variant.ext), t.displayName))
-                                })
+                                item {
+                                    TvButton("Player externo", onClick = {
+                                        val api = app.repo.api ?: return@TvButton
+                                        Playback.openExternal(ctx, PlayItem(api.movieUrl(variant.streamId, variant.ext), t.displayName))
+                                    }, modifier = Modifier.restoreFocus("external"))
+                                }
+                            } else if (eps != null && eps.isNotEmpty() && next != null) {
+                                val (idx, resume) = next
+                                val e = eps[idx]
+                                val watchedAny = eps.any { "ep:${it.id}" in watch.watched || watch.progress.containsKey("ep:${it.id}") }
+                                item {
+                                    TvButton(
+                                        when {
+                                            resume -> "Continuar T${e.season}E${e.num}"
+                                            watchedAny -> "Próximo: T${e.season}E${e.num}"
+                                            else -> "Assistir T${e.season}E${e.num}"
+                                        },
+                                        icon = Icons.Filled.PlayArrow,
+                                        onClick = { Actions.playEpisodes(ctx, t, variant.streamId, eps, idx, resume = resume) },
+                                        modifier = Modifier.focusRequester(fr).restoreFocus("play"),
+                                    )
+                                }
                             }
-                            TvButton(
-                                if (isFav) "★ Favorito" else "☆ Favoritar",
-                                selected = isFav,
-                                onClick = { app.watch.toggleFav(favKey) },
-                                modifier = if (t.kind == Kind.SERIES) Modifier.focusRequester(fr) else Modifier,
-                            )
+                            item {
+                                TvButton(
+                                    if (isFav) "Na minha lista" else "Minha lista",
+                                    icon = if (isFav) Icons.Filled.Check else Icons.Filled.Add,
+                                    selected = isFav,
+                                    onClick = { app.watch.toggleFav(favKey) },
+                                    modifier = Modifier.restoreFocus("fav").then(
+                                        if (t.kind == Kind.SERIES && (eps == null || eps.isEmpty())) Modifier.focusRequester(fr) else Modifier,
+                                    ),
+                                )
+                            }
                         }
                         if (t.variants.size > 1) {
-                            Spacer(Modifier.height(12.dp))
-                            Text("Versões disponíveis", color = Muted, fontSize = 13.sp)
+                            Spacer(Modifier.height(14.dp))
+                            Text("Versões disponíveis", color = Muted, fontSize = 15.sp)
                             Spacer(Modifier.height(6.dp))
-                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(vertical = 4.dp)) {
                                 items(t.variants.size) { i ->
-                                    TvButton(t.variants[i].label, small = true, selected = i == variantIdx, onClick = { variantIdx = i })
+                                    TvButton(
+                                        t.variants[i].label, small = true, selected = i == variantIdx,
+                                        icon = if (i == variantIdx) Icons.Filled.Check else null,
+                                        onClick = { variantIdx = i }, modifier = Modifier.restoreFocus("v$i"),
+                                    )
                                 }
                             }
                         }
                     }
                 }
             }
-            if (t.kind == Kind.SERIES) item {
-                EpisodesSection(t, variant.streamId, watch)
+            if (t.kind == Kind.SERIES) {
+                when {
+                    eps == null -> item(key = "eps-loading") { Text("Carregando episódios…", color = Muted, fontSize = 16.sp, modifier = Modifier.padding(start = 48.dp, top = 28.dp)) }
+                    eps.isEmpty() -> item(key = "eps-empty") { Text("Nenhum episódio encontrado.", color = Muted, fontSize = 16.sp, modifier = Modifier.padding(start = 48.dp, top = 28.dp)) }
+                    else -> {
+                        val seasons = eps.map { it.season }.distinct().sorted()
+                        item(key = "seasons") {
+                            Column(Modifier.padding(top = 28.dp)) {
+                                Text("Episódios", fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = Color.White, modifier = Modifier.padding(start = 48.dp, bottom = 6.dp))
+                                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 48.dp, vertical = 6.dp)) {
+                                    items(seasons) { s ->
+                                        val n = eps.count { it.season == s }
+                                        TvButton(
+                                            "Temporada $s · $n", small = true, selected = s == season,
+                                            onClick = { seasonSel = s }, modifier = Modifier.restoreFocus("season:$s"),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        val list = eps.filter { it.season == season }
+                        items(list, key = { "ep:" + it.id }) { e ->
+                            EpisodeRow(t, e, watch) {
+                                val idx = eps.indexOf(e)
+                                Actions.playEpisodes(ctx, t, variant.streamId, eps, idx, resume = watch.progress.containsKey("ep:${e.id}"))
+                            }
+                        }
+                    }
+                }
             }
-            item {
-                Spacer(Modifier.height(24.dp))
-                TitleRow(if (t.info?.collection != null) "Da mesma saga e parecidos" else "Parecidos", similar, onClick = onOpen)
+            item(key = "similar") {
+                Spacer(Modifier.height(28.dp))
+                TitleRow(if (t.info?.collection != null) "Da mesma saga e parecidos" else "Parecidos", similar, onClick = onOpen, cardWidth = 128.dp)
+            }
+        }
+    }
+}
+
+/** Próximo episódio: o que está em andamento, senão o seguinte ao último concluído. */
+private fun nextEpisode(eps: List<Episode>, watch: WatchData): Pair<Int, Boolean> {
+    val inProgress = eps.indices.filter { watch.progress.containsKey("ep:${eps[it].id}") }
+        .maxByOrNull { watch.progress["ep:${eps[it].id}"]!!.at }
+    if (inProgress != null) return inProgress to true
+    val last = eps.indexOfLast { "ep:${it.id}" in watch.watched }
+    return if (last >= 0 && last + 1 < eps.size) (last + 1) to false else 0 to false
+}
+
+/** Nome do episódio sem o prefixo "Série - S01E02 - ". */
+private fun episodeName(e: Episode): String {
+    val n = e.title.substringAfterLast(" - ").trim()
+    return if (n.isBlank() || Regex("""(?i)^s\d+\s*e\d+$""").matches(n)) "Episódio ${e.num}" else n
+}
+
+@Composable
+private fun EpisodeRow(series: Title, e: Episode, watch: WatchData, onClick: () -> Unit) {
+    val p = watch.progress["ep:${e.id}"]
+    val done = "ep:${e.id}" in watch.watched
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.padding(horizontal = 36.dp, vertical = 3.dp).widthIn(max = 1300.dp).fillMaxWidth()
+            .restoreFocus("ep:${e.id}"),
+        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(12.dp)),
+        colors = ClickableSurfaceDefaults.colors(
+            containerColor = Color.Transparent, contentColor = Color.White,
+            focusedContainerColor = Panel, focusedContentColor = Color.White,
+        ),
+        border = ClickableSurfaceDefaults.border(
+            focusedBorder = androidx.tv.material3.Border(BorderStroke(2.dp, Color.White), shape = RoundedCornerShape(12.dp)),
+        ),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.01f),
+    ) {
+        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.width(200.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(8.dp))
+                    .background(posterGradient(series.displayName + e.season)),
+            ) {
+                val img = e.image ?: series.backdrop
+                if (img != null) AsyncImage(model = img, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                if (done) Box(
+                    Modifier.align(Alignment.TopEnd).padding(6.dp).size(26.dp).background(Color.Black.copy(alpha = 0.7f), RoundedCornerShape(50)),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Icons.Filled.Check, contentDescription = "Assistido", tint = Color.White, modifier = Modifier.size(18.dp)) }
+                if (p != null && p.dur > 0) {
+                    Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(4.dp).background(Color.Black.copy(alpha = 0.6f))) {
+                        Box(Modifier.fillMaxWidth((p.pos.toFloat() / p.dur).coerceIn(0f, 1f)).height(4.dp).background(Accent))
+                    }
+                }
+            }
+            Spacer(Modifier.width(20.dp))
+            Column(Modifier.weight(1f)) {
+                Text("${e.num}. ${episodeName(e)}", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                val meta = listOfNotNull(
+                    e.durationSecs?.takeIf { it > 0 }?.let { "${it / 60} min" },
+                    when {
+                        p != null && p.dur > 0 -> "Faltam ${fmtRemaining(p.dur - p.pos)}"
+                        done -> "Assistido"
+                        else -> null
+                    },
+                ).joinToString("  ·  ")
+                if (meta.isNotBlank()) Text(meta, fontSize = 14.sp, color = Muted)
+                e.plot?.takeIf { it.isNotBlank() }?.let {
+                    Spacer(Modifier.height(4.dp))
+                    Text(it, fontSize = 15.sp, color = Color(0xFFC9CFDB), maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 21.sp)
+                }
             }
         }
     }
@@ -169,10 +330,10 @@ private fun RatingsLine(t: Title, omdb: OmdbInfo?) {
     if (imdb != null) {
         Pill("IMDb ${fmtRating(imdb)}", Color(0xFFF5C518), Color.Black)
         val votes = omdb?.imdbVotes ?: t.omdb?.imdbVotes ?: 0
-        if (votes > 0) Text(fmtVotes(votes) + " votos", color = Muted, fontSize = 12.sp)
+        if (votes > 0) Text(fmtVotes(votes) + " votos", color = Muted, fontSize = 14.sp)
     }
     t.info?.takeIf { it.votes > 0 }?.let { Pill("TMDB ${fmtRating(it.vote)}", Color(0xFF01B4E4), Color.Black) }
-    (omdb?.rotten ?: t.omdb?.rotten)?.let { Pill("🍅 $it%", if (it >= 60) Color(0xFFFA320A) else Color(0xFF6B8E23), Color.White) }
+    (omdb?.rotten ?: t.omdb?.rotten)?.let { Pill("Rotten Tomatoes $it%", if (it >= 60) Color(0xFFFA320A) else Color(0xFF6B8E23), Color.White) }
     (omdb?.metacritic ?: t.omdb?.metacritic)?.let { Pill("Metacritic $it", Color(0xFF66CC33), Color.Black) }
     t.bestQuality?.let { Tag(it) }
 }
@@ -180,7 +341,7 @@ private fun RatingsLine(t: Title, omdb: OmdbInfo?) {
 @Composable
 private fun Pill(text: String, bg: Color, fg: Color) {
     Text(
-        text, color = fg, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+        text, color = fg, fontSize = 14.sp, fontWeight = FontWeight.Bold,
         modifier = Modifier.background(bg, RoundedCornerShape(6.dp)).padding(horizontal = 8.dp, vertical = 3.dp),
     )
 }
@@ -196,70 +357,3 @@ fun fmtVotes(v: Int) = when {
     else -> "$v"
 }
 
-@Composable
-private fun EpisodesSection(series: Title, seriesStream: Int, watch: WatchData) {
-    val app = CineApp.instance
-    val ctx = LocalContext.current
-    val episodes by produceState<List<Episode>?>(null, seriesStream) {
-        value = try {
-            withContext(Dispatchers.IO) { app.repo.api?.seriesEpisodes(seriesStream) } ?: emptyList()
-        } catch (e: Exception) {
-            emptyList()
-        }
-    }
-    val eps = episodes
-    Column(Modifier.padding(start = 48.dp, end = 48.dp, top = 24.dp)) {
-        if (eps == null) { Text("Carregando episódios…", color = Muted); return@Column }
-        if (eps.isEmpty()) { Text("Nenhum episódio encontrado.", color = Muted); return@Column }
-        val seasons = eps.map { it.season }.distinct().sorted()
-        // começa na temporada do último episódio assistido
-        val lastSeen = eps.filter { watch.progress.containsKey("ep:${it.id}") }
-            .maxByOrNull { watch.progress["ep:${it.id}"]!!.at }
-        var season by remember(seriesStream) { mutableStateOf(lastSeen?.season ?: seasons.first()) }
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(seasons) { s ->
-                TvButton("Temporada $s", small = true, selected = s == season, onClick = { season = s })
-            }
-        }
-        Spacer(Modifier.height(12.dp))
-        val list = eps.filter { it.season == season }
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(vertical = 8.dp)) {
-            items(list, key = { it.id }) { e ->
-                val p = watch.progress["ep:${e.id}"]
-                Column(Modifier.width(260.dp)) {
-                    Surface(
-                        onClick = {
-                            val idx = eps.indexOf(e)
-                            Actions.playEpisodes(ctx, series, seriesStream, eps, idx, resume = p != null)
-                        },
-                        modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f),
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
-                        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.06f),
-                        colors = ClickableSurfaceDefaults.colors(containerColor = Panel, focusedContainerColor = Panel),
-                        border = ClickableSurfaceDefaults.border(
-                            focusedBorder = androidx.tv.material3.Border(androidx.compose.foundation.BorderStroke(3.dp, Color.White), shape = RoundedCornerShape(10.dp)),
-                        ),
-                    ) {
-                        Box(Modifier.fillMaxSize()) {
-                            val img = e.image ?: series.backdrop
-                            if (img != null) AsyncImage(model = img, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                            Text(
-                                "E${e.num}", color = Color.White, fontWeight = FontWeight.Bold,
-                                modifier = Modifier.align(Alignment.TopStart).padding(8.dp)
-                                    .background(Color.Black.copy(alpha = 0.7f), RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
-                            )
-                            if (p != null && p.dur > 0) {
-                                Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(4.dp).background(Color.Black.copy(alpha = 0.6f))) {
-                                    Box(Modifier.fillMaxWidth((p.pos.toFloat() / p.dur).coerceIn(0f, 1f)).height(4.dp).background(Accent))
-                                }
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(6.dp))
-                    Text(e.title, fontSize = 13.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    e.plot?.let { Text(it, fontSize = 11.sp, color = Muted, maxLines = 2, overflow = TextOverflow.Ellipsis) }
-                }
-            }
-        }
-    }
-}

@@ -3,7 +3,7 @@ name: Prints (emulador de TV)
 on:
   workflow_dispatch: {}
   push:
-    branches: [main]
+    branches: [main, ui-review]
 
 permissions:
   contents: write
@@ -21,9 +21,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
         env:
-          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CINETV_KS_PASS: cinetv-local
         run: chmod +x gradlew && ./gradlew assembleRelease
       - name: Habilitar KVM

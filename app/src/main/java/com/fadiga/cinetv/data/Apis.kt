@@ -132,13 +132,14 @@ class XtreamApi(server: String, val user: String, val pass: String) {
         }.sortedWith(compareBy({ it.season }, { it.num }))
     }
 
-    suspend fun shortEpg(streamId: Int): List<EpgEntry> {
-        val o = call("get_short_epg", "&stream_id=$streamId&limit=3").obj() ?: return emptyList()
+    suspend fun shortEpg(streamId: Int, limit: Int = 3): List<EpgEntry> {
+        val o = call("get_short_epg", "&stream_id=$streamId&limit=$limit").obj() ?: return emptyList()
         return o["epg_listings"].arr()?.mapNotNull { e ->
             val x = e.obj() ?: return@mapNotNull null
             val t = x.s("title") ?: return@mapNotNull null
             val title = runCatching { String(Base64.decode(t, Base64.DEFAULT)) }.getOrDefault(t)
-            EpgEntry(title, (x.l("start_timestamp") ?: 0) * 1000, (x.l("stop_timestamp") ?: 0) * 1000)
+            val desc = x.s("description")?.let { d -> runCatching { String(Base64.decode(d, Base64.DEFAULT)) }.getOrDefault(d) }
+            EpgEntry(title, (x.l("start_timestamp") ?: 0) * 1000, (x.l("stop_timestamp") ?: 0) * 1000, desc?.trim()?.takeIf { it.isNotBlank() })
         } ?: emptyList()
     }
 

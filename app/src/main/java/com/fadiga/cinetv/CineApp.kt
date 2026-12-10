@@ -28,8 +28,14 @@ class CineApp : Application(), ImageLoaderFactory {
     override fun newImageLoader(): ImageLoader =
         ImageLoader.Builder(this)
             .okHttpClient(Http.client)
-            .crossfade(true)
+            .crossfade(150)
             .respectCacheHeaders(false)
+            // menos memória por imagem: importante em TVs e projetores simples
+            .allowRgb565(true)
+            .memoryCache { coil.memory.MemoryCache.Builder(this).maxSizePercent(0.2).build() }
+            .diskCache {
+                coil.disk.DiskCache.Builder().directory(cacheDir.resolve("images")).maxSizeBytes(250L * 1024 * 1024).build()
+            }
             .build()
 
     companion object {

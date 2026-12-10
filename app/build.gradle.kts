@@ -17,10 +17,8 @@ android {
         targetSdk = 35
         versionCode = buildNumber
         versionName = "1.0.$buildNumber"
-        // Chaves opcionais vindas dos secrets do GitHub (nunca ficam no código).
-        buildConfigField("String", "TMDB_KEY", "\"${System.getenv("TMDB_API_KEY") ?: ""}\"")
-        buildConfigField("String", "OMDB_KEY", "\"${System.getenv("OMDB_API_KEY") ?: ""}\"")
-        buildConfigField("String", "GEMINI_KEY", "\"${System.getenv("GEMINI_API_KEY") ?: ""}\"")
+        // Nenhuma chave de API é embutida no APK (ele é público): as chaves ficam só no aparelho,
+        // criptografadas, e são enviadas pelo celular (QR em Ajustes).
     }
 
     signingConfigs {
@@ -60,6 +58,7 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.tv:tv-material:1.0.0")
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.core:core-ktx:1.15.0")

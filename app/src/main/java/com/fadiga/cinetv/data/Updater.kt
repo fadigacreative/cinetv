@@ -45,15 +45,23 @@ object Updater {
             val code = tag.substringAfterLast('.').toIntOrNull() ?: 0
             val url = o["assets"].arr()?.mapNotNull { it.obj() }
                 ?.firstOrNull { (it.s("name") ?: "").endsWith(".apk") }?.s("browser_download_url")
-            if (code > BuildConfig.VERSION_CODE && url != null) Status.Available(tag.removePrefix("v"), url)
+            if (code > BuildConfig.VERSION_CODE && url != null && trusted(url)) Status.Available(tag.removePrefix("v"), url)
             else Status.UpToDate
         } catch (e: Exception) {
             Status.Error("Não foi possível verificar: ${e.message}")
         }
     }
 
+    /** Só baixa APK publicado nas releases deste repositório, por HTTPS. */
+    private fun trusted(url: String): Boolean {
+        val u = runCatching { Uri.parse(url) }.getOrNull() ?: return false
+        return u.scheme == "https" && u.host == "github.com" &&
+            (u.path ?: "").startsWith("/fadigacreative/cinetv/releases/download/")
+    }
+
     /** Baixa o APK e abre o instalador do Android. */
     suspend fun downloadAndInstall(ctx: Context, url: String) {
+        if (!trusted(url)) { _status.value = Status.Error("Endereço de atualização não confiável."); return }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !ctx.packageManager.canRequestPackageInstalls()) {
             // primeira vez: o Android pede para liberar "instalar apps desconhecidos" para o CineTV
             ctx.startActivity(

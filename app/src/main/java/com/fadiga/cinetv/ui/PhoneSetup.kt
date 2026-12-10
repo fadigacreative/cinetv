@@ -31,6 +31,8 @@ class PhoneSetupServer(private val prefs: Prefs, private val onSaved: () -> Unit
     private var server: ServerSocket? = null
     var port = 0
         private set
+    /** token aleatório no endereço do QR: outros aparelhos da rede não conseguem alterar a configuração */
+    private val token = java.util.UUID.randomUUID().toString().replace("-", "").take(10)
 
     fun start(): String? {
         val ip = localIp() ?: return null
@@ -43,7 +45,7 @@ class PhoneSetupServer(private val prefs: Prefs, private val onSaved: () -> Unit
                 thread(isDaemon = true) { runCatching { handle(c) }; runCatching { c.close() } }
             }
         }
-        return "http://$ip:$port/"
+        return "http://$ip:$port/$token"
     }
 
     fun stop() { runCatching { server?.close() } }
@@ -58,12 +60,20 @@ class PhoneSetupServer(private val prefs: Prefs, private val onSaved: () -> Unit
             if (l.isEmpty()) break
             if (l.startsWith("Content-Length:", true)) contentLength = l.substringAfter(':').trim().toIntOrNull() ?: 0
         }
+        val path = requestLine.split(' ').getOrNull(1).orEmpty()
+        if (path.trimStart('/').substringBefore('?') != token) {
+            val body = "Acesso negado. Leia o QR code mostrado na TV.".toByteArray(Charsets.UTF_8)
+            val out = c.getOutputStream()
+            out.write("HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: ${body.size}\r\nConnection: close\r\n\r\n".toByteArray())
+            out.write(body); out.flush()
+            return
+        }
         var saved = false
         if (requestLine.startsWith("POST")) {
-            val buf = CharArray(contentLength)
+            val buf = CharArray(contentLength.coerceIn(0, 16_384))
             var read = 0
-            while (read < contentLength) {
-                val n = input.read(buf, read, contentLength - read)
+            while (read < buf.size) {
+                val n = input.read(buf, read, buf.size - read)
                 if (n < 0) break
                 read += n
             }

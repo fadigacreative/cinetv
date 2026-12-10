@@ -203,4 +203,4 @@ data class Episode(
     val durationSecs: Int?,
 )
 
-data class EpgEntry(val title: String, val start: Long, val end: Long)
+data class EpgEntry(val title: String, val start: Long, val end: Long, val desc: String? = null)

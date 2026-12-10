@@ -162,4 +162,42 @@ object DemoData {
             collection = m.col, imdbId = if (m.imdb != null) "tt9$i" else null, fetchedAt = System.currentTimeMillis(),
         )
     }
+
+    /** Episódios de exemplo (2 temporadas) para os prints. */
+    fun episodes(seriesId: Int): List<Episode> {
+        val idx = seriesId - 5000
+        val name = series.getOrNull(idx)?.name ?: "Série"
+        val names = listOf("Piloto", "O começo", "Passado e Presente", "Duplo jogo", "Verdades", "O fim do ciclo", "Recomeço", "Sem volta")
+        return (1..2).flatMap { s ->
+            (1..8).map { e ->
+                val id = if (name == "Dark" && s == 1 && e == 3) "demo-dark" else "demo-$seriesId-$s-$e"
+                Episode(
+                    id = id, season = s, num = e, title = "$name - S0${s}E0$e - ${names[e - 1]}", ext = "mp4",
+                    plot = "Episódio $e da temporada $s de $name. Novas pistas mudam o rumo da história e os personagens precisam decidir em quem confiar.",
+                    image = null, durationSecs = (42 + (e * 3) % 15) * 60,
+                )
+            }
+        }
+    }
+
+    /** Programação de exemplo: blocos de 30 a 90 min a partir da hora atual. */
+    fun epg(streamId: Int): List<EpgEntry> {
+        val shows = listOf(
+            "Jornal da Manhã", "Mais Você", "Encontro", "Jornal Hoje", "Sessão da Tarde", "Novela das Seis",
+            "Telejornal Local", "Novela das Sete", "Jornal Nacional", "Futebol ao vivo", "Filme da Noite", "Programa de Auditório",
+            "Documentário", "Desenho animado", "Esporte Espetacular", "Reportagem especial",
+        )
+        val now = System.currentTimeMillis()
+        val slot = 30 * 60_000L
+        var t = now - (now % slot) - slot * ((streamId % 3))
+        val out = mutableListOf<EpgEntry>()
+        var i = streamId
+        while (t < now + 4 * 3_600_000L) {
+            val len = slot * (1 + (i % 3))
+            val title = shows[(i * 7) % shows.size]
+            out += EpgEntry(title, t, t + len, "$title: programação de exemplo para demonstração do guia.")
+            t += len; i++
+        }
+        return out
+    }
 }

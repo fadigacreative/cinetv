@@ -117,7 +117,28 @@ class Repository(
     }
 
     /** Modo demonstração: catálogo de exemplo, sem servidor. */
+    /** modo demonstração (prints automáticos) */
+    var demo = false
+        private set
+    private val episodeCache = ConcurrentHashMap<Int, List<Episode>>()
+
+    /** Episódios de uma série (com cache enquanto o app está aberto). */
+    suspend fun episodes(seriesId: Int): List<Episode> = withContext(Dispatchers.IO) {
+        episodeCache[seriesId]?.let { return@withContext it }
+        val list = if (demo) DemoData.episodes(seriesId)
+        else try { api?.seriesEpisodes(seriesId) ?: emptyList() } catch (_: Exception) { return@withContext emptyList() }
+        if (list.isNotEmpty()) episodeCache[seriesId] = list
+        list
+    }
+
+    /** Programação de um canal (EPG curto do servidor). */
+    suspend fun epg(streamId: Int): List<EpgEntry> = withContext(Dispatchers.IO) {
+        if (demo) DemoData.epg(streamId)
+        else try { api?.shortEpg(streamId, 8) ?: emptyList() } catch (_: Exception) { emptyList() }
+    }
+
     fun startDemo() {
+        demo = true
         job?.cancel()
         job = scope.launch(Dispatchers.Default) {
             val (cat, infos) = DemoData.catalog()

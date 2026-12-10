@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +33,14 @@ import com.fadiga.cinetv.CineApp
 import com.fadiga.cinetv.data.Kind
 import com.fadiga.cinetv.data.Title
 
+/** Parâmetros do modo demonstração (prints automáticos). */
+object DemoHooks {
+    var tab: Tab? = null
+    var section: String? = null
+    var open: String? = null
+    var query: String? = null
+}
+
 sealed class Screen {
     data object Setup : Screen()
     data object Main : Screen()
@@ -46,8 +55,15 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val app = CineApp.instance
-        if (app.prefs.configured) app.repo.start()
-        setContent { CineTheme { App(onExit = { finish() }) } }
+        val demo = intent.getBooleanExtra("demo", false)
+        if (demo) {
+            app.repo.startDemo()
+            DemoHooks.tab = intent.getStringExtra("tab")?.let { t -> Tab.entries.firstOrNull { it.name == t } }
+            DemoHooks.section = intent.getStringExtra("section")
+            DemoHooks.open = intent.getStringExtra("open")
+            DemoHooks.query = intent.getStringExtra("query")
+        } else if (app.prefs.configured) app.repo.start()
+        setContent { CineTheme { App(onExit = { finish() }, demo = demo) } }
     }
 
     override fun onResume() {
@@ -64,12 +80,18 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun App(onExit: () -> Unit) {
+fun App(onExit: () -> Unit, demo: Boolean = false) {
     val app = CineApp.instance
-    val stack = remember { mutableStateListOf<Screen>(if (app.prefs.configured) Screen.Main else Screen.Setup) }
-    var tab by remember { mutableStateOf(Tab.HOME) }
+    val stack = remember { mutableStateListOf<Screen>(if (app.prefs.configured || demo) Screen.Main else Screen.Setup) }
+    var tab by remember { mutableStateOf(DemoHooks.tab ?: Tab.HOME) }
     val state by app.repo.state.collectAsStateWithLifecycle()
     val watch by app.watch.data.collectAsStateWithLifecycle()
+    LaunchedEffect(state.stamp) {
+        val name = DemoHooks.open ?: return@LaunchedEffect
+        val t = (state.movies + state.series).firstOrNull { it.name == name || it.displayName == name } ?: return@LaunchedEffect
+        DemoHooks.open = null
+        stack.add(Screen.Details(t))
+    }
 
     fun open(t: Title) { stack.add(Screen.Details(t)) }
 

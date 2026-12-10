@@ -116,6 +116,37 @@ class Repository(
         }
     }
 
+    /** Modo demonstração: catálogo de exemplo, sem servidor. */
+    fun startDemo() {
+        job?.cancel()
+        job = scope.launch(Dispatchers.Default) {
+            val (cat, infos) = DemoData.catalog()
+            val useReal = prefs.tmdbKey.isNotBlank()
+            if (!tmdbLoaded) loadTmdbCache()
+            raw = if (useReal) cat.copy(
+                vod = cat.vod.map { it.copy(tmdbId = null) },
+                series = cat.series.map { it.copy(tmdbId = null) },
+            ) else cat
+            if (!useReal) { tmdb.putAll(infos); omdb.putAll(DemoData.omdb()) }
+            if (watch.data.value.progress.isEmpty()) {
+                val inter = cat.vod.first { it.name.startsWith("Interestelar") }
+                watch.saveProgress(Progress("movie:${inter.id}", "movie", inter.id, "${inter.id}", "mp4", "Interestelar", 52 * 60_000L, 169 * 60_000L, System.currentTimeMillis()))
+                val dark = cat.series.first { it.name == "Dark" }
+                watch.saveProgress(Progress("ep:demo-dark", "series", dark.id, "demo-dark", "mp4", "Dark · T1E3 Passado e Presente", 21 * 60_000L, 50 * 60_000L, System.currentTimeMillis() - 1000))
+            }
+            rebuild()
+            fun picks() = _state.value.movies.filter {
+                it.name in setOf("Contato", "Ex Machina", "Distrito 9", "A Chegada", "Gravidade", "No Limite do Amanhã", "Matrix")
+            }
+            _state.update { it.copy(loading = false, message = "", aiPicks = picks()) }
+            if (useReal) {
+                enrich()
+                loadImdbDataset()
+                _state.update { it.copy(aiPicks = picks()) }
+            }
+        }
+    }
+
     private suspend fun connect(): XtreamApi {
         val servers = listOf(prefs.activeServer, prefs.server1, prefs.server2)
             .map { normalizeServer(it) }.filter { it.isNotBlank() }.distinct()

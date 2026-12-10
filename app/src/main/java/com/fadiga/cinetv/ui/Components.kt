@@ -175,12 +175,14 @@ fun PosterCard(
             ),
             shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
         ) {
-            Box(Modifier.fillMaxSize().background(Panel)) {
-                Text(
-                    t.displayName,
-                    modifier = Modifier.align(Alignment.Center).padding(10.dp),
-                    textAlign = TextAlign.Center, color = Muted, fontSize = 14.sp,
-                )
+            Box(Modifier.fillMaxSize().background(posterGradient(t.displayName))) {
+                Column(Modifier.align(Alignment.BottomStart).padding(12.dp)) {
+                    Text(
+                        t.displayName, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold,
+                        maxLines = 4, overflow = TextOverflow.Ellipsis, lineHeight = 19.sp,
+                    )
+                    t.displayYear?.let { Text("$it", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp) }
+                }
                 if (t.poster != null) {
                     AsyncImage(
                         model = t.poster, contentDescription = t.displayName,
@@ -256,4 +258,17 @@ fun Loading(text: String) {
             Text(text, color = Muted, fontSize = 16.sp)
         }
     }
+}
+
+private val posterPalette = listOf(
+    Color(0xFF7C5CFF) to Color(0xFF1B1F3B), Color(0xFFE5484D) to Color(0xFF2A1215),
+    Color(0xFF12A594) to Color(0xFF0C2420), Color(0xFFF76B15) to Color(0xFF2B1608),
+    Color(0xFF3E63DD) to Color(0xFF111A35), Color(0xFFD6409F) to Color(0xFF2A0F22),
+    Color(0xFF46A758) to Color(0xFF0F2214), Color(0xFFFFB224) to Color(0xFF2B2108),
+)
+
+/** Capa gerada quando o título não tem imagem. */
+fun posterGradient(name: String): Brush {
+    val (a, b) = posterPalette[(name.hashCode() and 0x7fffffff) % posterPalette.size]
+    return Brush.linearGradient(listOf(a.copy(alpha = 0.85f), b))
 }

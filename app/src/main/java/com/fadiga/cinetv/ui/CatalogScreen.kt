@@ -56,6 +56,10 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Title
     LaunchedEffect(section, filters) { savedSection[kind] = section; savedFilters[kind] = filters }
 
     val sections = remember(state.stamp, kind) { CatalogLogic.sections(titles, cats) }
+    LaunchedEffect(sections) {
+        val want = DemoHooks.section ?: return@LaunchedEffect
+        sections.firstOrNull { it.first.label == want }?.let { section = it.first; DemoHooks.section = null }
+    }
     val shown = remember(state.stamp, section, filters, watch, state.adultUnlocked) {
         if (section == Section.AdultSec && !state.adultUnlocked) emptyList()
         else {

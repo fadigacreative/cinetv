@@ -42,7 +42,7 @@ private var lastAi: Pair<String, List<Title>>? = null
 fun SearchScreen(state: RepoState, onOpen: (Title) -> Unit) {
     val repo = CineApp.instance.repo
     val scope = rememberCoroutineScope()
-    var q by remember { mutableStateOf(lastQuery) }
+    var q by remember { mutableStateOf(DemoHooks.query?.also { DemoHooks.query = null } ?: lastQuery) }
     var ai by remember { mutableStateOf(lastAi) }
     var aiLoading by remember { mutableStateOf(false) }
     var aiError by remember { mutableStateOf<String?>(null) }

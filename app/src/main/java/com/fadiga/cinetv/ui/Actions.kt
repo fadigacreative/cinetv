@@ -58,10 +58,10 @@ object Actions {
         val app = CineApp.instance
         val api = api(ctx) ?: return
         val fmt = app.prefs.liveFormat
-        val pref = app.prefs.preferredQuality
+        // na TV ao vivo a melhor qualidade (4K) vem sempre primeiro
         val items = channels.mapIndexed { i, c ->
             val v = if (i == index && variantIndex != null) c.variants[variantIndex]
-            else c.variants.minByOrNull { if (it.quality == pref) -1 else com.fadiga.cinetv.data.Title.qualityRank(it.quality) }!!
+            else c.variants.minByOrNull { com.fadiga.cinetv.data.LiveGroups.rank(it.quality) }!!
             PlayItem(api.liveUrl(v.streamId, fmt), c.name)
         }
         if (app.prefs.externalPlayer) Playback.openExternal(ctx, items[index])

@@ -175,3 +175,35 @@ object OpenTv {
         }
     }
 }
+
+/** Organização da TV ao vivo: canais principais, internacionais e 24 horas. */
+object LiveGroups {
+    private val foreign = Regex("""\b(canada|italia|italy|latino|latinos|latam|latin|paraguai|paraguay|portugal|portugues|portuguesa|espanha|spain|espanol|usa|eua|estados unidos|uk|reino unido|argentina|mexico|chile|uruguai|colombia|peru|bolivia|venezuela|equador|franca|france|frances|alemanha|germany|africa|angola|mocambique|arab|arabe|india|turquia|russia|holanda|polonia|internacional|internacionais|international|world)\b""")
+    private val h24 = Regex("""\b24\s*(h|hs|hrs|horas)\b|\b24/7\b|\b24 7\b""")
+
+    /** Ordem de prioridade dos canais pagos mais assistidos. */
+    private val premium = listOf(
+        "hbo", "max", "telecine", "warner", "tnt", "space", "universal", "sony", "axn", "megapix", "paramount",
+        "cinemax", "amc", "star channel", "globonews", "cnn brasil", "sportv", "espn", "premiere", "combate",
+        "discovery", "national geographic", "nat geo", "history", "multishow", "gnt", "viva", "cartoon", "disney",
+    ).map { Regex("""\b${Regex.escape(it)}\b""") }
+
+    fun isForeignCat(name: String) = foreign.containsMatchIn(norm(name))
+    fun is24hCat(name: String) = h24.containsMatchIn(norm(name))
+    fun is24hName(name: String) = h24.containsMatchIn(norm(name))
+    fun isForeignName(name: String) = foreign.containsMatchIn(norm(name))
+
+    /** Canais pagos principais, na ordem de prioridade; a melhor qualidade já vem primeiro em cada canal. */
+    fun premium(channels: List<Channel>): List<Channel> {
+        val withRank = channels.mapNotNull { c ->
+            val n = norm(c.name)
+            val r = premium.indexOfFirst { it.containsMatchIn(n) }
+            if (r < 0) null else Triple(c, r, n)
+        }
+        return withRank.sortedWith(compareBy({ it.second }, { if (it.first.variants.any { v -> v.quality == "4K" }) 0 else 1 }, { it.third }))
+            .map { it.first }
+    }
+
+    /** Ordem de qualidade na TV ao vivo: 4K primeiro. */
+    fun rank(q: String?): Int = when (q) { "4K" -> 0; "FHD" -> 1; "HD" -> 2; "SD" -> 3; else -> 4 }
+}

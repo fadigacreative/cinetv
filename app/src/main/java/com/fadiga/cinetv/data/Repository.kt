@@ -382,7 +382,7 @@ class Repository(
                 catIds = list.mapNotNull { it.first.catId }.toSet(),
                 variants = list.mapIndexed { i, (c, p) ->
                     LiveVariant(c.id, p.quality, p.quality ?: "Opção ${i + 1}", c.epgId)
-                }.sortedBy { Title.qualityRank(it.quality) },
+                }.sortedBy { LiveGroups.rank(it.quality) },
                 adult = gk.startsWith("a:"),
                 region = Region.detect(c0.name),
                 num = list.minOf { it.first.num },

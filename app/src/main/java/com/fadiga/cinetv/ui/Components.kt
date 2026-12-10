@@ -271,17 +271,17 @@ fun TopPivot(content: @Composable () -> Unit) {
 
 /** Cabeçalho de fileira: título, selo discreto (ex.: IA) e subtítulo opcional. */
 @Composable
-fun RowHeader(title: String, subtitle: String? = null, tag: String? = null) {
-    Column(Modifier.padding(start = 48.dp, end = 48.dp, bottom = 6.dp)) {
+fun RowHeader(title: String, subtitle: String? = null, tag: String? = null, small: Boolean = false) {
+    Column(Modifier.padding(start = 48.dp, end = 48.dp, bottom = if (small) 2.dp else 6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(title, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+            Text(title, fontSize = if (small) 17.sp else 20.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
             if (tag != null) {
                 Spacer(Modifier.width(10.dp))
                 AiTag(tag)
             }
         }
         if (!subtitle.isNullOrBlank()) {
-            Text(subtitle, fontSize = 14.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text(subtitle, fontSize = if (small) 13.sp else 14.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 2.dp))
         }
     }

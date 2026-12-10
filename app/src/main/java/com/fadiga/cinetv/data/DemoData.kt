@@ -96,16 +96,18 @@ object DemoData {
         M("Força de Mulher", 2017, listOf(18), 8.0, 400, 25.0, emptyList(), "NOVELAS TURCAS", lang = "tr"),
     )
 
-    private val liveCats = listOf("ABERTOS", "ESPORTES", "FILMES E SÉRIES", "NOTÍCIAS", "INFANTIL", "DOCUMENTÁRIOS", "REGIONAIS", "ADULTOS +18")
+    private val liveCats = listOf("ABERTOS", "ESPORTES", "FILMES E SÉRIES", "NOTÍCIAS", "INFANTIL", "DOCUMENTÁRIOS", "REGIONAIS", "ADULTOS +18", "CANAIS CANADÁ", "CANAIS ITÁLIA", "LATINO", "24 HORAS")
     private val live = listOf(
         "GLOBO SP FHD" to 0, "GLOBO SP HD" to 0, "GLOBO RJ HD" to 0, "SBT SP FHD" to 0, "SBT RJ HD" to 0,
         "RECORD SP FHD" to 0, "RECORD RJ" to 0, "BAND SP FHD" to 0, "BAND MG" to 0, "REDETV FHD" to 0, "TV CULTURA HD" to 0,
         "ESPN FHD" to 1, "ESPN 4K" to 1, "SPORTV FHD" to 1, "SPORTV 2 FHD" to 1, "PREMIERE CLUBES FHD" to 1,
-        "HBO FHD" to 2, "HBO 2 HD" to 2, "TELECINE PREMIUM FHD" to 2, "TELECINE ACTION FHD" to 2, "WARNER CHANNEL HD" to 2,
+        "HBO FHD" to 2, "HBO 4K" to 2, "HBO 2 HD" to 2, "TELECINE PIPOCA 4K" to 2, "TELECINE PREMIUM FHD" to 2, "TELECINE ACTION FHD" to 2, "WARNER CHANNEL HD" to 2,
         "GLOBONEWS FHD" to 3, "CNN BRASIL FHD" to 3, "CARTOON NETWORK HD" to 4, "DISNEY CHANNEL HD" to 4,
         "DISCOVERY CHANNEL FHD" to 5, "NATIONAL GEOGRAPHIC HD" to 5, "EPTV CAMPINAS HD" to 6, "RBS TV PORTO ALEGRE" to 6,
         "TV BAHIA SALVADOR HD" to 6, "GLOBO NORDESTE HD" to 6,
         "GLOBO CENTRO OESTE HD" to 6, "EPTV RIBEIRAO PRETO HD" to 6, "TV GAZETA HD" to 0, "TV BRASIL HD" to 0, "VENUS XXX" to 7, "PRIVATE HOT" to 7,
+        "CBC TORONTO" to 8, "CTV CANADA" to 8, "RAI 1" to 9, "CANALE 5" to 9, "TELEMUNDO" to 10,
+        "24H SIMPSONS" to 11, "24H TODO MUNDO ODEIA O CHRIS" to 11, "24H CHAVES" to 11,
     )
 
     fun catalog(): Pair<CatalogCache, Map<String, TmdbInfo>> {

@@ -91,9 +91,15 @@ enum class Tab(val label: String) {
             MYLIST -> CineIcons.Bookmark
             SETTINGS -> Icons.Filled.Settings
         }
+
+    /** Abas da barra superior (as demais ficam no menu lateral). */
+    val top: Boolean get() = this == HOME || this == MOVIES || this == SERIES || this == LIVE
 }
 
-val RailWidth = 76.dp
+val RailWidth = 64.dp
+val TopBarHeight = 64.dp
+private val railTabs = listOf(Tab.SEARCH, Tab.HOME, Tab.MYLIST, Tab.SETTINGS)
+private val topTabs = Tab.entries.filter { it.top }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -132,8 +138,14 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
     val watch by app.watch.data.collectAsStateWithLifecycle()
     val holder = rememberSaveableStateHolder()
     val railFr = remember { Tab.entries.associateWith { FocusRequester() } }
+    val topFr = remember { Tab.entries.associateWith { FocusRequester() } }
     val railState = remember { mutableStateOf(false) }
     var railFocused by railState
+    var sideFocused by remember { mutableStateOf(false) }
+    var topFocused by remember { mutableStateOf(false) }
+    fun focusMenu(t: Tab) {
+        runCatching { if (t.top) topFr.getValue(t).requestFocus() else railFr.getValue(t).requestFocus() }
+    }
 
     fun scopeOf(s: Screen): String = when (s) {
         is Screen.Details -> "details:${s.title.key}"
@@ -164,10 +176,10 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
     BackHandler {
         when {
             stack.size > 1 -> pop()
-            stack.last() == Screen.Main && !railFocused -> runCatching { railFr.getValue(tab).requestFocus() }
+            stack.last() == Screen.Main && !railFocused -> focusMenu(tab)
             stack.last() == Screen.Main && tab != Tab.HOME -> {
                 tab = Tab.HOME
-                runCatching { railFr.getValue(Tab.HOME).requestFocus() }
+                focusMenu(Tab.HOME)
             }
             else -> onExit()
         }
@@ -183,7 +195,7 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
             }
         }
         Screen.Main -> Box(Modifier.fillMaxSize()) {
-            Box(Modifier.fillMaxSize().padding(start = RailWidth)) {
+            Box(Modifier.fillMaxSize().padding(start = RailWidth, top = if (tab == Tab.HOME) 0.dp else TopBarHeight)) {
                 CompositionLocalProvider(LocalFocusScope provides tab.name, LocalRailFocused provides railState) {
                     holder.SaveableStateProvider("tab:${tab.name}") {
                         when {
@@ -208,7 +220,8 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
                 state.enrichTotal > 0 -> "Organizando catálogo ${state.enrichDone * 100 / state.enrichTotal}%"
                 else -> state.message
             }
-            NavRail(tab, status, railFr, onTab = { tab = it }, onFocus = { railFocused = it })
+            TopTabs(tab, topFr, Modifier.padding(start = RailWidth), onTab = { tab = it }, onFocus = { topFocused = it; railFocused = it || sideFocused })
+            NavRail(tab, status, railFr, onTab = { tab = it }, onFocus = { sideFocused = it; railFocused = it || topFocused })
         }
     }
     if (showUpdate && update !is Updater.Status.Checking && update !is Updater.Status.UpToDate) {
@@ -230,17 +243,17 @@ private fun NavRail(
     onFocus: (Boolean) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val width by animateDpAsState(if (expanded) 260.dp else RailWidth, tween(160), label = "rail")
+    val width by animateDpAsState(if (expanded) 240.dp else RailWidth, tween(160), label = "rail")
     val bg = if (expanded) Brush.horizontalGradient(0f to Bg, 0.9f to Bg, 1f to Bg.copy(alpha = 0f))
     else Brush.horizontalGradient(listOf(Bg, Bg.copy(alpha = 0.6f)))
     Box(
         Modifier.fillMaxHeight().width(width).background(bg)
             .onFocusChanged { expanded = it.hasFocus; onFocus(it.hasFocus) }
             // entrar no menu cai sempre na aba atual
-            .focusProperties { enter = { requesters.getValue(tab) } }
+            .focusProperties { enter = { requesters.getValue(if (tab in railTabs) tab else Tab.HOME) } }
             .focusGroup(),
     ) {
-        Column(Modifier.fillMaxSize().padding(vertical = 26.dp, horizontal = 14.dp)) {
+        Column(Modifier.fillMaxSize().padding(vertical = 22.dp, horizontal = 10.dp)) {
             Row(Modifier.height(36.dp).padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (expanded) {
                     Text("Cine", fontSize = 24.sp, fontWeight = FontWeight.Black, color = Color.White)
@@ -250,7 +263,7 @@ private fun NavRail(
                 }
             }
             Spacer(Modifier.weight(1f))
-            Tab.entries.filter { it != Tab.SETTINGS }.forEach { t ->
+            railTabs.filter { it != Tab.SETTINGS }.forEach { t ->
                 RailItem(t, t == tab, expanded, requesters.getValue(t)) { onTab(t) }
             }
             Spacer(Modifier.weight(1f))
@@ -262,12 +275,54 @@ private fun NavRail(
     }
 }
 
+/** Barra superior no estilo dos serviços de streaming: Início, Filmes, Séries e TV ao vivo. */
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun TopTabs(
+    tab: Tab,
+    requesters: Map<Tab, FocusRequester>,
+    modifier: Modifier,
+    onTab: (Tab) -> Unit,
+    onFocus: (Boolean) -> Unit,
+) {
+    Row(
+        modifier.fillMaxWidth().height(TopBarHeight).padding(start = 40.dp, top = 14.dp)
+            .onFocusChanged { onFocus(it.hasFocus) }
+            .focusProperties { enter = { requesters.getValue(if (tab.top) tab else Tab.HOME) } }
+            .focusGroup(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        topTabs.forEach { t ->
+            val selected = t == tab
+            Surface(
+                onClick = { onTab(t) },
+                modifier = Modifier.focusRequester(requesters.getValue(t)),
+                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
+                colors = ClickableSurfaceDefaults.colors(
+                    containerColor = if (selected) Color.White.copy(alpha = 0.16f) else Color.Transparent,
+                    contentColor = if (selected) Color.White else Color(0xFFC9CFDB),
+                    focusedContainerColor = Color.White,
+                    focusedContentColor = Color.Black,
+                ),
+                scale = ClickableSurfaceDefaults.scale(focusedScale = 1.04f),
+            ) {
+                Text(
+                    if (t == Tab.HOME) "Página inicial" else t.label,
+                    fontSize = 15.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun RailItem(t: Tab, selected: Boolean, expanded: Boolean, fr: FocusRequester, onClick: () -> Unit) {
     Box(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
         Surface(
             onClick = onClick,
-            modifier = Modifier.fillMaxWidth().height(46.dp).focusRequester(fr),
+            modifier = Modifier.fillMaxWidth().height(40.dp).focusRequester(fr),
             shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(12.dp)),
             colors = ClickableSurfaceDefaults.colors(
                 containerColor = Color.Transparent,
@@ -278,10 +333,10 @@ private fun RailItem(t: Tab, selected: Boolean, expanded: Boolean, fr: FocusRequ
             scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
         ) {
             Row(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(t.icon, contentDescription = t.label, modifier = Modifier.size(24.dp))
+                Icon(t.icon, contentDescription = t.label, modifier = Modifier.size(20.dp))
                 if (expanded) {
-                    Spacer(Modifier.width(16.dp))
-                    Text(t.label, fontSize = 18.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
+                    Spacer(Modifier.width(14.dp))
+                    Text(t.label, fontSize = 16.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
                 }
             }
         }

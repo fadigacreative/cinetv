@@ -66,6 +66,7 @@ import coil.compose.AsyncImage
 import com.fadiga.cinetv.CineApp
 import com.fadiga.cinetv.data.Channel
 import com.fadiga.cinetv.data.OpenTv
+import com.fadiga.cinetv.data.LiveGroups
 import com.fadiga.cinetv.data.Region
 import com.fadiga.cinetv.data.RepoState
 import com.fadiga.cinetv.data.WatchData
@@ -79,7 +80,10 @@ private const val ALL = "__all"
 private const val ADULT = "__adult"
 private const val OPEN = "__open"
 private const val OTHER = "__other"
-private var lastLiveCat: String = OPEN
+private const val MAIN = "__main"
+private const val H24 = "__24h"
+private const val INTL = "__intl"
+private var lastLiveCat: String = MAIN
 
 @Composable
 fun LiveScreen(state: RepoState, watch: WatchData) {
@@ -94,6 +98,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
     val firstFr = remember { androidx.compose.ui.focus.FocusRequester() }
     var hidden by remember { mutableStateOf(app.prefs.hiddenLiveCats) }
     var showHidden by remember { mutableStateOf(false) }
+    var showIntl by remember { mutableStateOf(false) }
     var localGlobo by remember { mutableStateOf(app.prefs.localGlobo) }
     LaunchedEffect(cat) { lastLiveCat = cat }
 
@@ -101,25 +106,40 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
     val visible = remember(state.stamp, onlyMyRegion, state.adultUnlocked) {
         state.channels.filter { c -> !onlyMyRegion || mine(c) }
     }
+    // categorias de outros países e canais 24 horas ficam em seções próprias, fora das listas gerais
+    val intlCats = remember(state.liveCats) { state.liveCats.filter { LiveGroups.isForeignCat(it.name) }.map { it.id }.toSet() }
+    val h24Cats = remember(state.liveCats) { state.liveCats.filter { LiveGroups.is24hCat(it.name) }.map { it.id }.toSet() }
+    val isIntl = { c: Channel -> (c.catIds.isNotEmpty() && c.catIds.all { it in intlCats }) || LiveGroups.isForeignName(c.name) }
+    val is24h = { c: Channel -> c.catIds.any { it in h24Cats } || LiveGroups.is24hName(c.name) }
     // canal fica fora das listas gerais se todas as suas categorias estão ocultas
-    val shown = remember(visible, hidden) {
-        visible.filter { c -> !c.adult && (c.catIds.isEmpty() || c.catIds.any { it !in hidden }) }
+    val shown = remember(visible, hidden, intlCats, h24Cats) {
+        visible.filter { c -> !c.adult && !isIntl(c) && !is24h(c) && (c.catIds.isEmpty() || c.catIds.any { it !in hidden }) }
     }
+    val h24Channels = remember(visible, h24Cats) { visible.filter { !it.adult && is24h(it) } }
+    val intlChannels = remember(visible, intlCats) { visible.filter { !it.adult && isIntl(it) && !is24h(it) } }
     val openChannels = remember(state.stamp, localGlobo) { OpenTv.pick(state.channels, region, localGlobo) }
     val otherRegions = remember(state.stamp) { state.channels.filter { !it.adult && !mine(it) } }
+    // principais: abertos + pagos mais assistidos, priorizando a versão 4K
+    val mainChannels = remember(shown, openChannels) {
+        (openChannels + LiveGroups.premium(shown)).distinctBy { it.key }
+    }
     val allCats = remember(visible, state.liveCats) {
         val count = visible.filter { !it.adult }.flatMap { it.catIds }.groupingBy { it }.eachCount()
         state.liveCats.filter { it.id !in state.adultLiveCats && (count[it.id] ?: 0) > 0 }.map { it to (count[it.id] ?: 0) }
     }
-    val cats = allCats.filter { it.first.id !in hidden }
+    val intlCatList = allCats.filter { it.first.id in intlCats && it.first.id !in h24Cats }
+    val cats = allCats.filter { it.first.id !in hidden && it.first.id !in intlCats && it.first.id !in h24Cats }
     val hiddenCats = allCats.filter { it.first.id in hidden }
     fun toggleHidden(id: String) {
         hidden = if (id in hidden) hidden - id else hidden + id
         app.prefs.hiddenLiveCats = hidden
-        if (id in hidden && cat == id) cat = OPEN
+        if (id in hidden && cat == id) cat = MAIN
     }
-    val list = remember(shown, visible, cat, watch.favs, state.adultUnlocked, openChannels, otherRegions) {
+    val list = remember(shown, visible, cat, watch.favs, state.adultUnlocked, openChannels, otherRegions, mainChannels) {
         when (cat) {
+            MAIN -> mainChannels
+            H24 -> h24Channels
+            INTL -> intlChannels
             OPEN -> openChannels
             OTHER -> otherRegions
             FAVS -> state.channels.filter { "live:${it.key}" in watch.favs && !it.adult }
@@ -150,6 +170,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                 )
                 Spacer(Modifier.size(8.dp))
             }
+            item { SideItem("Principais", mainChannels.size, cat == MAIN, onClick = { cat = MAIN }) }
             item { SideItem("Canais abertos", openChannels.size, cat == OPEN, onClick = { cat = OPEN }) }
             item { SideItem("Favoritos", watch.favs.count { it.startsWith("live:") }, cat == FAVS, onClick = { cat = FAVS }) }
             item { SideItem("Todos os canais", shown.size, cat == ALL, onClick = { cat = ALL }) }
@@ -159,6 +180,20 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
             }
             cats.forEach { (c, n) ->
                 item(key = c.id) { SideItem(c.name, n, cat == c.id, onClick = { cat = c.id }, onLongClick = { toggleHidden(c.id) }) }
+            }
+            if (h24Channels.isNotEmpty()) item {
+                SideItem("Canais 24 horas", h24Channels.size, cat == H24, onClick = { cat = H24 })
+            }
+            if (intlCatList.isNotEmpty()) {
+                item {
+                    SideItem(
+                        if (showIntl) "Esconder internacionais" else "Internacionais (${intlCatList.size})", null, cat == INTL,
+                        onClick = { showIntl = !showIntl }, dimmed = true,
+                    )
+                }
+                if (showIntl) intlCatList.forEach { (c, n) ->
+                    item(key = "i:" + c.id) { SideItem(c.name, n, cat == c.id, onClick = { cat = c.id }, dimmed = true) }
+                }
             }
             if (onlyMyRegion && otherRegions.isNotEmpty()) item {
                 SideItem("Outras regiões", otherRegions.size, cat == OTHER, onClick = { cat = OTHER })
@@ -189,6 +224,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp, bottom = 4.dp)) {
                 Text(
                     when (cat) {
+                        MAIN -> "Principais"; H24 -> "Canais 24 horas"; INTL -> "Internacionais"
                         OPEN -> "Canais abertos"; OTHER -> "Outras regiões"; FAVS -> "Favoritos"; ALL -> "Todos os canais"
                         ADULT -> "Adultos"; else -> allCats.firstOrNull { it.first.id == cat }?.first?.name ?: ""
                     },
@@ -197,7 +233,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                 Text("   ${list.size} canais", color = Muted, fontSize = 15.sp)
                 Spacer(Modifier.weight(1f))
                 Text(
-                    if (cat == OPEN || cat == ALL || cat == FAVS || cat == OTHER || cat == ADULT)
+                    if (cat.startsWith("__"))
                         "Segure OK num canal para qualidade e favoritos"
                     else "Segure OK na categoria, à esquerda, para ocultá-la",
                     color = Muted, fontSize = 13.sp,
@@ -214,7 +250,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                 LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = PaddingValues(top = 2.dp, bottom = 40.dp)) {
                     itemsIndexed(list, key = { _, c -> c.key }) { i, c ->
                         GuideRow(
-                            c, isFav = "live:${c.key}" in watch.favs, showNetwork = cat == OPEN,
+                            c, isFav = "live:${c.key}" in watch.favs, showNetwork = cat == OPEN || cat == MAIN,
                             winStart = winStart, winLen = winLen, now = now,
                             onClick = { Actions.playChannels(ctx, list, i) },
                             onLongClick = { chooser = list to i },
@@ -383,7 +419,10 @@ private fun GuideRow(
                 }
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(c.name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(c.name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                        if (c.variants.any { it.quality == "4K" }) Tag("4K", Modifier.padding(start = 6.dp))
+                    }
                     val sub = listOfNotNull(if (showNetwork) OpenTv.network(c.name) else null, if (isFav) "Favorito" else null).joinToString(" · ")
                     if (sub.isNotBlank()) Text(sub, fontSize = 12.sp, color = Muted, maxLines = 1)
                 }

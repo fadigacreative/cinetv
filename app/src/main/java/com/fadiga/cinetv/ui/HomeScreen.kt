@@ -98,8 +98,11 @@ fun HomeScreen(state: RepoState, watch: WatchData, onOpen: (Title) -> Unit) {
     InitialFocus(playFr, hero != null)
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val heroH = maxHeight * 0.52f
-        Backdrop(hero?.backdrop, Modifier.align(Alignment.TopEnd).fillMaxWidth(0.74f).height(maxHeight * 0.8f))
+        // imagem ocupa a largura toda, como nos serviços de streaming; texto compacto à esquerda
+        val heroH = maxHeight * 0.56f
+        Backdrop(hero?.backdrop, Modifier.align(Alignment.TopEnd).fillMaxWidth().height(maxHeight * 0.78f))
+        // escurece o topo para a barra de abas ficar legível sobre imagens claras
+        Box(Modifier.fillMaxWidth().height(110.dp).background(topScrim))
         Column(Modifier.fillMaxSize()) {
             HeroInfo(
                 hero, watch, Modifier.fillMaxWidth().height(heroH), playFr,
@@ -116,13 +119,10 @@ fun HomeScreen(state: RepoState, watch: WatchData, onOpen: (Title) -> Unit) {
             TopPivot {
                 LazyColumn(listMod, contentPadding = PaddingValues(bottom = 40.dp)) {
                     if (continueItems.isNotEmpty()) item(key = "continue") {
-                        ContinueRow(continueItems, byStream) { focused = it }
+                        ContinueRow(continueItems, byStream, compact = true) { focused = it }
                     }
                     if (r != null) items(r, key = { it.title }) { row ->
-                        TitleRow(
-                            row.title, row.items, onClick = onOpen, onFocus = { focused = it },
-                            subtitle = row.subtitle, tag = row.tag, cardWidth = 128.dp,
-                        )
+                        LandscapeRow(row.title, row.items, onClick = onOpen, onFocus = { focused = it }, subtitle = row.subtitle, tag = row.tag)
                     }
                     if (r != null && r.isEmpty() && continueItems.isEmpty()) item {
                         Text(
@@ -136,6 +136,71 @@ fun HomeScreen(state: RepoState, watch: WatchData, onOpen: (Title) -> Unit) {
     }
 }
 
+/** Fileira de capas horizontais (16:9), sem texto embaixo: o destaque mostra os dados do item focado. */
+@Composable
+private fun LandscapeRow(
+    title: String,
+    items: List<Title>,
+    onClick: (Title) -> Unit,
+    onFocus: (Title) -> Unit,
+    subtitle: String? = null,
+    tag: String? = null,
+) {
+    if (items.isEmpty()) return
+    Column(Modifier.padding(bottom = 10.dp)) {
+        RowHeader(title, subtitle, tag, small = true)
+        HorizontalRow {
+            LazyRow(contentPadding = PaddingValues(horizontal = 48.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                items(items, key = { it.key }) { t ->
+                    LandscapeCard(t, onClick = { onClick(t) }, onFocus = { onFocus(t) }, focusId = "$title:${t.key}")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LandscapeCard(t: Title, onClick: () -> Unit, onFocus: () -> Unit, focusId: String) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier.width(208.dp).aspectRatio(16f / 9f).restoreFocus(focusId)
+            .onFocusChanged { if (it.isFocused) onFocus() },
+        scale = CardDefaults.scale(focusedScale = 1.06f),
+        shape = CardDefaults.shape(RoundedCornerShape(8.dp)),
+        border = CardDefaults.border(
+            focusedBorder = Border(BorderStroke(2.dp, Color.White), shape = RoundedCornerShape(8.dp)),
+        ),
+    ) {
+        Box(Modifier.fillMaxSize().background(posterGradient(t.displayName))) {
+            if (t.backdrop != null) {
+                AsyncImage(model = t.backdrop, contentDescription = t.displayName, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                Box(Modifier.fillMaxSize().background(cardScrim))
+                Text(
+                    t.displayName, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 10.dp, vertical = 7.dp),
+                )
+            } else {
+                // sem imagem horizontal: capa vertical à esquerda e nome ao lado
+                Row(Modifier.fillMaxSize()) {
+                    if (t.poster != null) AsyncImage(
+                        model = t.poster, contentDescription = null, contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxHeight().aspectRatio(2f / 3f),
+                    )
+                    Column(Modifier.weight(1f).fillMaxHeight().padding(10.dp), verticalArrangement = Arrangement.Bottom) {
+                        Text(t.displayName, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis, lineHeight = 16.sp)
+                        t.displayYear?.let { Text("$it", color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp) }
+                    }
+                }
+            }
+            if (t.bestQuality == "4K") Tag("4K", Modifier.align(Alignment.TopEnd).padding(6.dp))
+        }
+    }
+}
+
+private val topScrim = androidx.compose.ui.graphics.Brush.verticalGradient(0f to Bg.copy(alpha = 0.85f), 1f to Color.Transparent)
+private val cardScrim = androidx.compose.ui.graphics.Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.75f))
+
 @Composable
 private fun HeroInfo(
     t: Title?,
@@ -145,14 +210,14 @@ private fun HeroInfo(
     onPlay: (Title) -> Unit,
     onDetails: (Title) -> Unit,
 ) {
-    Column(modifier.padding(start = 48.dp, top = 34.dp, end = 48.dp, bottom = 10.dp), verticalArrangement = Arrangement.Bottom) {
+    Column(modifier.padding(start = 48.dp, top = TopBarHeight, end = 48.dp, bottom = 12.dp), verticalArrangement = Arrangement.Bottom) {
         if (t == null) return@Column
         Text(
-            t.displayName, fontSize = 38.sp, fontWeight = FontWeight.Bold, color = Color.White,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth(0.62f),
+            t.displayName, fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Color.White,
+            maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 34.sp, modifier = Modifier.widthIn(max = 520.dp),
         )
-        Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             val imdb = t.omdb?.imdb
             if (imdb != null) ScorePill("IMDb ${fmtRating(imdb)}", Color(0xFFF5C518), Color.Black)
             else t.rating?.let { RatingBadge(it) }
@@ -164,25 +229,25 @@ private fun HeroInfo(
                         if (t.kind == Kind.MOVIE) "${it / 60}h${"%02d".format(it % 60)}" else "Série"
                     } ?: if (t.kind == Kind.SERIES) "Série" else null,
                 ).joinToString("  ·  "),
-                color = Color(0xFFD5DAE5), fontSize = 16.sp, maxLines = 1,
+                color = Color(0xFFD5DAE5), fontSize = 14.sp, maxLines = 1,
             )
             t.bestQuality?.let { Tag(it) }
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(8.dp))
         Text(
-            t.overview.ifBlank { " " }, color = Color(0xFFE2E6EE), fontSize = 16.sp, lineHeight = 23.sp,
-            maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 640.dp).fillMaxWidth(0.55f),
+            t.overview.ifBlank { " " }, color = Color(0xFFE2E6EE), fontSize = 14.sp, lineHeight = 20.sp,
+            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 520.dp).fillMaxWidth(0.5f),
         )
-        Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Spacer(Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val resume = t.kind == Kind.MOVIE && t.variants.any { watch.progress.containsKey("movie:${it.streamId}") }
             TvButton(
                 when { t.kind == Kind.SERIES -> "Ver episódios"; resume -> "Continuar"; else -> "Assistir" },
-                onClick = { onPlay(t) }, icon = Icons.Filled.PlayArrow,
+                onClick = { onPlay(t) }, icon = Icons.Filled.PlayArrow, small = true,
                 modifier = Modifier.focusRequester(playFr).restoreFocus("hero:play"),
             )
             TvButton(
-                "Mais detalhes", onClick = { onDetails(t) }, icon = Icons.Outlined.Info,
+                "Mais detalhes", onClick = { onDetails(t) }, icon = Icons.Outlined.Info, small = true,
                 modifier = Modifier.restoreFocus("hero:details"),
             )
         }
@@ -198,15 +263,15 @@ fun ScorePill(text: String, bg: Color, fg: Color) {
 }
 
 @Composable
-fun ContinueRow(items: List<Progress>, byStream: Map<String, Title>, onFocus: (Title) -> Unit) {
+fun ContinueRow(items: List<Progress>, byStream: Map<String, Title>, compact: Boolean = false, onFocus: (Title) -> Unit) {
     val ctx = LocalContext.current
-    Column(Modifier.padding(bottom = 18.dp)) {
-        RowHeader("Continuar assistindo")
+    Column(Modifier.padding(bottom = if (compact) 10.dp else 18.dp)) {
+        RowHeader("Continuar assistindo", small = compact)
         HorizontalRow {
-            LazyRow(contentPadding = PaddingValues(horizontal = 48.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            LazyRow(contentPadding = PaddingValues(horizontal = 48.dp, vertical = if (compact) 8.dp else 10.dp), horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 16.dp)) {
                 items(items, key = { it.id }) { p ->
                     val t = byStream["${p.kind}:${p.titleStream}"]
-                    Column(Modifier.width(250.dp)) {
+                    Column(Modifier.width(if (compact) 208.dp else 250.dp)) {
                         Card(
                             onClick = { Actions.resume(ctx, p) },
                             modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
@@ -231,9 +296,16 @@ fun ContinueRow(items: List<Progress>, byStream: Map<String, Title>, onFocus: (T
                                 }
                             }
                         }
-                        Spacer(Modifier.height(8.dp))
-                        Text(p.label, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White)
-                        if (p.dur > 0) Text("Faltam ${fmtRemaining(p.dur - p.pos)}", fontSize = 12.sp, color = Muted)
+                        Spacer(Modifier.height(if (compact) 5.dp else 8.dp))
+                        if (compact) {
+                            Text(
+                                listOfNotNull(p.label, if (p.dur > 0) "faltam ${fmtRemaining(p.dur - p.pos)}" else null).joinToString(" · "),
+                                fontSize = 12.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            )
+                        } else {
+                            Text(p.label, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White)
+                            if (p.dur > 0) Text("Faltam ${fmtRemaining(p.dur - p.pos)}", fontSize = 12.sp, color = Muted)
+                        }
                     }
                 }
             }

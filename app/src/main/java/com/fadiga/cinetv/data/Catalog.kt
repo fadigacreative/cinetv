@@ -152,6 +152,35 @@ object CatalogLogic {
             .take(limit).map { it.first }.toList()
     }
 
+    /** Textos normalizados de cada título, montados uma vez por catálogo (busca rápida). */
+    class SearchEntry(val t: Title, val name: String, val alt: String, val people: String, val tags: String)
+
+    fun searchIndex(titles: List<Title>): List<SearchEntry> = titles.filter { !it.adult }.map { t ->
+        SearchEntry(
+            t, norm(t.displayName), norm(t.name) + " " + norm(t.info?.originalTitle ?: ""),
+            norm((t.info?.cast ?: emptyList()).joinToString(" ") + " " + (t.info?.director ?: "")),
+            norm((t.themes + t.genres).joinToString(" ")),
+        )
+    }
+
+    fun search(q: String, index: List<SearchEntry>, limit: Int = 120): List<Title> {
+        val n = norm(q)
+        if (n.length < 2) return emptyList()
+        val words = n.split(' ')
+        return index.asSequence().mapNotNull { e ->
+            val s = when {
+                e.name == n -> 100.0
+                e.name.startsWith(n) -> 60.0
+                words.all { e.name.contains(it) } -> 40.0
+                words.all { e.alt.contains(it) } -> 30.0
+                words.all { e.people.contains(it) } -> 20.0
+                words.all { e.tags.contains(it) } -> 5.0
+                else -> return@mapNotNull null
+            }
+            e.t to s + e.t.relevance
+        }.sortedByDescending { it.second }.take(limit).map { it.first }.toList()
+    }
+
     fun search(q: String, titles: List<Title>, limit: Int = 120): List<Title> {
         val n = norm(q)
         if (n.length < 2) return emptyList()

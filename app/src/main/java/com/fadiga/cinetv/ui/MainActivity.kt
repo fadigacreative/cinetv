@@ -126,6 +126,7 @@ class MainActivity : ComponentActivity() {
         // ao sair do app, bloqueia de novo o conteúdo adulto
         val repo = CineApp.instance.repo
         if (!repo.playerOpen.get()) repo.setAdultUnlocked(false)
+        repo.persist()
     }
 }
 

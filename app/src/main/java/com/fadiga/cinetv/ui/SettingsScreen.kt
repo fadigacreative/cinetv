@@ -125,6 +125,11 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
         if (!firstRun) item {
             key(refresh) {
                 Column(Modifier.padding(top = 24.dp).widthIn(max = 1100.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    val crash = remember { CineApp.instance.filesDir.resolve("last_crash.txt").takeIf { it.exists() }?.readText() }
+                    if (crash != null) {
+                        Section("Último erro do app")
+                        Text(crash.lines().take(4).joinToString("\n"), color = Muted, fontSize = 13.sp, maxLines = 4)
+                    }
                     Section("Serviços de informações")
                     Text(
                         "TMDB (capas, gêneros, temas): ${if (prefs.tmdbKey.isNotBlank()) "ativo" else "sem chave"}\n" +

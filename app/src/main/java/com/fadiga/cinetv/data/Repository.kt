@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
+
 package com.fadiga.cinetv.data
 
 import android.content.Context
@@ -17,6 +19,8 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.decodeFromStream
+import kotlinx.serialization.json.encodeToStream
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.JsonObject
@@ -84,9 +88,10 @@ class Repository(
         job = scope.launch(Dispatchers.Default) {
             try {
                 _state.update { it.copy(loading = !it.hasData, error = null, message = "Carregando…") }
-                if (!tmdbLoaded) loadTmdbCache()
+                // a lista salva aparece primeiro; as informações do TMDB entram logo depois
                 if (raw == null) raw = readCatalogCache()
-                if (raw != null) rebuild()
+                if (raw != null && !_state.value.hasData) rebuild()
+                if (!tmdbLoaded) { loadTmdbCache(); if (raw != null) rebuild() }
                 val a = try {
                     connect()
                 } catch (e: Exception) {
@@ -194,21 +199,21 @@ class Repository(
     // ---------- caches ----------
     private fun readCatalogCache(): CatalogCache? = runCatching {
         if (!catalogFile.exists()) null
-        else AppJson.decodeFromString(CatalogCache.serializer(), catalogFile.readText())
+        else catalogFile.inputStream().buffered(1 shl 16).use { AppJson.decodeFromStream(CatalogCache.serializer(), it) }
     }.getOrNull()
 
     private fun writeCatalogCache(c: CatalogCache) = runCatching {
         val tmp = File(catalogFile.path + ".tmp")
-        tmp.writeText(AppJson.encodeToString(CatalogCache.serializer(), c))
+        tmp.outputStream().buffered(1 shl 16).use { AppJson.encodeToStream(CatalogCache.serializer(), c, it) }
         tmp.renameTo(catalogFile)
     }
 
     private fun loadTmdbCache() {
         runCatching {
-            if (tmdbFile.exists()) tmdb.putAll(AppJson.decodeFromString(tmdbSerializer, tmdbFile.readText()))
+            if (tmdbFile.exists()) tmdbFile.inputStream().buffered(1 shl 16).use { tmdb.putAll(AppJson.decodeFromStream(tmdbSerializer, it)) }
         }
         runCatching {
-            if (omdbFile.exists()) omdb.putAll(AppJson.decodeFromString(omdbSerializer, omdbFile.readText()))
+            if (omdbFile.exists()) omdbFile.inputStream().buffered(1 shl 16).use { omdb.putAll(AppJson.decodeFromStream(omdbSerializer, it)) }
         }
         tmdbLoaded = true
     }
@@ -217,7 +222,7 @@ class Repository(
     private fun saveTmdbCache() = synchronized(saveLock) {
         runCatching {
             val tmp = File(tmdbFile.path + ".tmp")
-            tmp.writeText(AppJson.encodeToString(tmdbSerializer, HashMap(tmdb)))
+            tmp.outputStream().buffered(1 shl 16).use { AppJson.encodeToStream(tmdbSerializer, HashMap(tmdb), it) }
             tmp.renameTo(tmdbFile)
         }
     }
@@ -225,9 +230,15 @@ class Repository(
     private fun saveOmdbCache() = synchronized(saveLock) {
         runCatching {
             val tmp = File(omdbFile.path + ".tmp")
-            tmp.writeText(AppJson.encodeToString(omdbSerializer, HashMap(omdb)))
+            tmp.outputStream().buffered(1 shl 16).use { AppJson.encodeToStream(omdbSerializer, HashMap(omdb), it) }
             tmp.renameTo(omdbFile)
         }
+    }
+
+    /** Grava o que já foi organizado (chamado quando o app sai da tela). */
+    fun persist() {
+        if (demo || !tmdbLoaded) return
+        scope.launch(Dispatchers.IO) { saveTmdbCache(); saveOmdbCache() }
     }
 
     fun clearTmdbCache() {
@@ -441,7 +452,7 @@ class Repository(
                 }
                 val d = done.incrementAndGet()
                 if (d % 20 == 0 || d == total) _state.update { it.copy(enrichDone = d) }
-                if (d % 400 == 0) saveTmdbCache()
+                if (d % 100 == 0) saveTmdbCache()
                 val now = System.currentTimeMillis()
                 if (now - lastRebuild > 8000) {
                     lastRebuild = now

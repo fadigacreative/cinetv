@@ -1,5 +1,10 @@
 package com.fadiga.cinetv.ui
 
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -50,7 +55,15 @@ fun SearchScreen(state: RepoState, onOpen: (Title) -> Unit) {
     var ai by remember { mutableStateOf(lastAi) }
     var aiLoading by remember { mutableStateOf(false) }
     var aiError by remember { mutableStateOf<String?>(null) }
-    val local = remember(q, state.stamp) { CatalogLogic.search(q, state.movies + state.series) }
+    // busca fora da thread de interface: com catálogos grandes (e a entrada por voz) a tela não trava
+    val index by produceState<List<CatalogLogic.SearchEntry>?>(null, state.stamp) {
+        value = withContext(Dispatchers.Default) { CatalogLogic.searchIndex(state.movies + state.series) }
+    }
+    val local by produceState(emptyList<Title>(), q, index) {
+        val idx = index ?: return@produceState
+        delay(180)
+        value = withContext(Dispatchers.Default) { CatalogLogic.search(q, idx) }
+    }
 
     fun askAi() {
         if (q.isBlank()) return

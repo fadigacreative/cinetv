@@ -20,6 +20,12 @@ class CineApp : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        // guarda o último erro fatal para diagnóstico (Ajustes mostra quando existe)
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { t, e ->
+            runCatching { filesDir.resolve("last_crash.txt").writeText("${java.util.Date()}\n${e.stackTraceToString().take(6000)}") }
+            previous?.uncaughtException(t, e)
+        }
         prefs = Prefs(this)
         watch = WatchStore(this)
         repo = Repository(this, prefs, watch, scope)

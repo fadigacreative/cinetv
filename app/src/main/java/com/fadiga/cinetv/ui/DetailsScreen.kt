@@ -95,30 +95,21 @@ fun DetailsScreen(t0: Title, state: RepoState, watch: WatchData, onOpen: (Title)
     val season = seasonSel ?: next?.let { eps?.getOrNull(it.first)?.season } ?: eps?.firstOrNull()?.season
 
     Box(Modifier.fillMaxSize()) {
-        Backdrop(t.backdrop ?: t.poster, Modifier.fillMaxWidth().fillMaxHeight(0.85f).align(Alignment.TopEnd))
+        Backdrop(t.backdrop ?: t.poster, Modifier.fillMaxWidth().fillMaxHeight(0.92f).align(Alignment.TopEnd))
         LazyColumn(contentPadding = PaddingValues(bottom = 48.dp)) {
             item(key = "header") {
-                Row(Modifier.padding(start = 48.dp, top = 40.dp, end = 48.dp)) {
-                    Box(
-                        Modifier.width(190.dp).aspectRatio(2f / 3f).clip(RoundedCornerShape(12.dp))
-                            .background(posterGradient(t.displayName)),
-                    ) {
-                        if (t.poster != null) AsyncImage(
-                            model = t.poster, contentDescription = null, contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize(),
-                        )
-                    }
-                    Spacer(Modifier.width(36.dp))
-                    Column(Modifier.weight(1f).widthIn(max = 980.dp)) {
-                        Text(t.displayName, fontSize = 36.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 42.sp)
+                // padrão dos serviços de streaming: imagem de fundo inteira, informações compactas à esquerda
+                Row(Modifier.padding(start = 56.dp, top = 120.dp, end = 48.dp)) {
+                    Column(Modifier.widthIn(max = 620.dp)) {
+                        Text(t.displayName, fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 34.sp)
                         t.info?.originalTitle?.takeIf { it.isNotBlank() && it != t.displayName }?.let {
-                            Text(it, fontSize = 16.sp, color = Muted)
+                            Text(it, fontSize = 13.sp, color = Muted)
                         }
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             RatingsLine(t, omdb)
                         }
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(8.dp))
                         Text(
                             listOfNotNull(
                                 t.displayYear?.toString(),
@@ -126,45 +117,45 @@ fun DetailsScreen(t0: Title, state: RepoState, watch: WatchData, onOpen: (Title)
                                 omdb?.rated,
                                 t.genres.joinToString(", ").ifBlank { null },
                             ).joinToString("  ·  "),
-                            color = Color(0xFFD5DAE5), fontSize = 16.sp,
+                            color = Color(0xFFD5DAE5), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                         if (t.themes.isNotEmpty()) {
-                            Spacer(Modifier.height(6.dp))
-                            Text(t.themes.joinToString("  ·  "), color = AccentSoft, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Spacer(Modifier.height(4.dp))
+                            Text(t.themes.joinToString("  ·  "), color = AccentSoft, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
-                        Spacer(Modifier.height(12.dp))
-                        Text(
-                            t.overview.ifBlank { "Sinopse não disponível." }, color = Color(0xFFE6E9F0), fontSize = 17.sp, lineHeight = 25.sp,
-                            maxLines = 5, overflow = TextOverflow.Ellipsis,
-                        )
                         Spacer(Modifier.height(10.dp))
-                        t.info?.director?.let { Text("Direção: $it", color = Muted, fontSize = 15.sp) }
-                        t.info?.cast?.takeIf { it.isNotEmpty() }?.let { Text("Elenco: ${it.take(6).joinToString(", ")}", color = Muted, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        omdb?.awards?.let { Text("Prêmios: $it", color = Gold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        Spacer(Modifier.height(20.dp))
+                        Text(
+                            t.overview.ifBlank { "Sinopse não disponível." }, color = Color(0xFFE6E9F0), fontSize = 14.sp, lineHeight = 20.sp,
+                            maxLines = 4, overflow = TextOverflow.Ellipsis,
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        t.info?.director?.let { Text("Direção: $it", color = Muted, fontSize = 13.sp) }
+                        t.info?.cast?.takeIf { it.isNotEmpty() }?.let { Text("Elenco: ${it.take(5).joinToString(", ")}", color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        omdb?.awards?.let { Text("Prêmios: $it", color = Gold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        Spacer(Modifier.height(16.dp))
 
                         // ---- ações ----
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(vertical = 4.dp)) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(vertical = 4.dp)) {
                             if (t.kind == Kind.MOVIE) {
                                 val prog = watch.progress["movie:${variant.streamId}"]
                                 if (prog != null) {
                                     item {
                                         TvButton(
-                                            "Continuar de ${fmtTime(prog.pos)}", icon = Icons.Filled.PlayArrow,
+                                            "Continuar de ${fmtTime(prog.pos)}", icon = Icons.Filled.PlayArrow, small = true,
                                             onClick = { Actions.playMovie(ctx, t, variant, resume = true) },
                                             modifier = Modifier.focusRequester(fr).restoreFocus("play"),
                                         )
                                     }
-                                    item { TvButton("Do início", icon = Icons.Filled.Refresh, onClick = { Actions.playMovie(ctx, t, variant, resume = false) }, modifier = Modifier.restoreFocus("restart")) }
+                                    item { TvButton("Do início", icon = Icons.Filled.Refresh, small = true, onClick = { Actions.playMovie(ctx, t, variant, resume = false) }, modifier = Modifier.restoreFocus("restart")) }
                                 } else item {
                                     TvButton(
-                                        "Assistir", icon = Icons.Filled.PlayArrow,
+                                        "Assistir", icon = Icons.Filled.PlayArrow, small = true,
                                         onClick = { Actions.playMovie(ctx, t, variant, resume = false) },
                                         modifier = Modifier.focusRequester(fr).restoreFocus("play"),
                                     )
                                 }
                                 item {
-                                    TvButton("Player externo", onClick = {
+                                    TvButton("Player externo", small = true, onClick = {
                                         val api = app.repo.api ?: return@TvButton
                                         Playback.openExternal(ctx, PlayItem(api.movieUrl(variant.streamId, variant.ext), t.displayName))
                                     }, modifier = Modifier.restoreFocus("external"))
@@ -180,7 +171,7 @@ fun DetailsScreen(t0: Title, state: RepoState, watch: WatchData, onOpen: (Title)
                                             watchedAny -> "Próximo: T${e.season}E${e.num}"
                                             else -> "Assistir T${e.season}E${e.num}"
                                         },
-                                        icon = Icons.Filled.PlayArrow,
+                                        icon = Icons.Filled.PlayArrow, small = true,
                                         onClick = { Actions.playEpisodes(ctx, t, variant.streamId, eps, idx, resume = resume) },
                                         modifier = Modifier.focusRequester(fr).restoreFocus("play"),
                                     )
@@ -190,7 +181,7 @@ fun DetailsScreen(t0: Title, state: RepoState, watch: WatchData, onOpen: (Title)
                                 TvButton(
                                     if (isFav) "Na minha lista" else "Minha lista",
                                     icon = if (isFav) Icons.Filled.Check else Icons.Filled.Add,
-                                    selected = isFav,
+                                    selected = isFav, small = true,
                                     onClick = { app.watch.toggleFav(favKey) },
                                     modifier = Modifier.restoreFocus("fav").then(
                                         if (t.kind == Kind.SERIES && (eps == null || eps.isEmpty())) Modifier.focusRequester(fr) else Modifier,
@@ -199,8 +190,8 @@ fun DetailsScreen(t0: Title, state: RepoState, watch: WatchData, onOpen: (Title)
                             }
                         }
                         if (t.variants.size > 1) {
-                            Spacer(Modifier.height(14.dp))
-                            Text("Versões disponíveis", color = Muted, fontSize = 15.sp)
+                            Spacer(Modifier.height(10.dp))
+                            Text("Versões disponíveis", color = Muted, fontSize = 13.sp)
                             Spacer(Modifier.height(6.dp))
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(vertical = 4.dp)) {
                                 items(t.variants.size) { i ->
@@ -223,7 +214,7 @@ fun DetailsScreen(t0: Title, state: RepoState, watch: WatchData, onOpen: (Title)
                         val seasons = eps.map { it.season }.distinct().sorted()
                         item(key = "seasons") {
                             Column(Modifier.padding(top = 28.dp)) {
-                                Text("Episódios", fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = Color.White, modifier = Modifier.padding(start = 48.dp, bottom = 6.dp))
+                                Text("Episódios", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Color.White, modifier = Modifier.padding(start = 48.dp, bottom = 6.dp))
                                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 48.dp, vertical = 6.dp)) {
                                     items(seasons) { s ->
                                         val n = eps.count { it.season == s }
@@ -247,7 +238,7 @@ fun DetailsScreen(t0: Title, state: RepoState, watch: WatchData, onOpen: (Title)
             }
             item(key = "similar") {
                 Spacer(Modifier.height(28.dp))
-                TitleRow(if (t.info?.collection != null) "Da mesma saga e parecidos" else "Parecidos", similar, onClick = onOpen, cardWidth = 128.dp)
+                TitleRow(if (t.info?.collection != null) "Da mesma saga e parecidos" else "Parecidos", similar, onClick = onOpen, cardWidth = 112.dp)
             }
         }
     }
@@ -330,7 +321,7 @@ private fun RatingsLine(t: Title, omdb: OmdbInfo?) {
     if (imdb != null) {
         Pill("IMDb ${fmtRating(imdb)}", Color(0xFFF5C518), Color.Black)
         val votes = omdb?.imdbVotes ?: t.omdb?.imdbVotes ?: 0
-        if (votes > 0) Text(fmtVotes(votes) + " votos", color = Muted, fontSize = 14.sp)
+        if (votes > 0) Text(fmtVotes(votes) + " votos", color = Muted, fontSize = 12.sp)
     }
     t.info?.takeIf { it.votes > 0 }?.let { Pill("TMDB ${fmtRating(it.vote)}", Color(0xFF01B4E4), Color.Black) }
     (omdb?.rotten ?: t.omdb?.rotten)?.let { Pill("Rotten Tomatoes $it%", if (it >= 60) Color(0xFFFA320A) else Color(0xFF6B8E23), Color.White) }
@@ -341,7 +332,7 @@ private fun RatingsLine(t: Title, omdb: OmdbInfo?) {
 @Composable
 private fun Pill(text: String, bg: Color, fg: Color) {
     Text(
-        text, color = fg, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+        text, color = fg, fontSize = 12.sp, fontWeight = FontWeight.Bold,
         modifier = Modifier.background(bg, RoundedCornerShape(6.dp)).padding(horizontal = 8.dp, vertical = 3.dp),
     )
 }

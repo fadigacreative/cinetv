@@ -129,7 +129,7 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Title
 
         Column(Modifier.weight(1f).padding(start = 8.dp, end = 40.dp)) {
             Row(Modifier.padding(top = 26.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(section.label, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1)
+                Text(section.label, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1)
                 Text("   ${shown.size} títulos", fontSize = 16.sp, color = Muted)
                 if (section == Section.AdultSec && state.adultUnlocked) {
                     Box(Modifier.padding(start = 16.dp)) {
@@ -183,7 +183,7 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Title
                 )
             } else {
                 LazyVerticalGrid(
-                    columns = GridCells.Adaptive(132.dp),
+                    columns = GridCells.Adaptive(116.dp),
                     state = gridState,
                     contentPadding = PaddingValues(top = 10.dp, bottom = 40.dp, start = 8.dp, end = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(20.dp),

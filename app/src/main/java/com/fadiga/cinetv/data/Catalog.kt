@@ -163,7 +163,7 @@ object CatalogLogic {
         )
     }
 
-    fun search(q: String, index: List<SearchEntry>, limit: Int = 120): List<Title> {
+    fun searchIn(q: String, index: List<SearchEntry>, limit: Int = 120): List<Title> {
         val n = norm(q)
         if (n.length < 2) return emptyList()
         val words = n.split(' ')

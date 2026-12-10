@@ -75,6 +75,8 @@ sealed class Screen {
     data object Setup : Screen()
     data object Main : Screen()
     data class Details(val title: Title) : Screen()
+    /** Grade com seções e filtros, aberta a partir de "Categorias" em Filmes/Séries. */
+    data class Browse(val kind: Kind, val section: String) : Screen()
 }
 
 enum class Tab(val label: String) {
@@ -144,21 +146,32 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
     var railFocused by railState
     var sideFocused by remember { mutableStateOf(false) }
     var topFocused by remember { mutableStateOf(false) }
+    val topBarVisible = remember { mutableStateOf(true) }
     fun focusMenu(t: Tab) {
         runCatching { if (t.top) topFr.getValue(t).requestFocus() else railFr.getValue(t).requestFocus() }
     }
 
     fun scopeOf(s: Screen): String = when (s) {
         is Screen.Details -> "details:${s.title.key}"
+        is Screen.Browse -> "browse:${s.kind}"
         else -> tab.name
     }
     fun open(t: Title) { stack.add(Screen.Details(t)) }
     fun pop() {
         val top = stack.removeAt(stack.lastIndex)
         if (top is Screen.Details) holder.removeState("details:${top.title.key}:${stack.size + 1}")
+        if (top is Screen.Browse) holder.removeState("browse:${top.kind}:${stack.size + 1}")
         FocusMemory.pending = scopeOf(stack.last())
     }
 
+    fun browse(k: Kind, section: String) { stack.add(Screen.Browse(k, section)) }
+    LaunchedEffect(state.stamp) {
+        val sec = DemoHooks.section
+        if (sec != null && state.hasData && (tab == Tab.MOVIES || tab == Tab.SERIES) && stack.last() == Screen.Main) {
+            DemoHooks.section = null
+            browse(if (tab == Tab.MOVIES) Kind.MOVIE else Kind.SERIES, sec)
+        }
+    }
     LaunchedEffect(state.stamp) {
         val name = DemoHooks.open ?: return@LaunchedEffect
         val t = (state.movies + state.series).firstOrNull { it.name == name || it.displayName == name } ?: return@LaunchedEffect
@@ -190,21 +203,29 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
         Screen.Setup -> SettingsScreen(firstRun = true, onDone = {
             stack.clear(); stack.add(Screen.Main); app.repo.start(force = true)
         })
+        is Screen.Browse -> CompositionLocalProvider(LocalFocusScope provides "browse:${s.kind}") {
+            holder.SaveableStateProvider("browse:${s.kind}:${stack.size}") {
+                Box(Modifier.fillMaxSize().padding(start = 16.dp)) {
+                    CatalogScreen(s.kind, state, watch, onOpen = ::open, initialSection = s.section)
+                }
+            }
+        }
         is Screen.Details -> CompositionLocalProvider(LocalFocusScope provides "details:${s.title.key}") {
             holder.SaveableStateProvider("details:${s.title.key}:${stack.size}") {
                 DetailsScreen(s.title, state, watch, onOpen = ::open)
             }
         }
         Screen.Main -> Box(Modifier.fillMaxSize()) {
-            Box(Modifier.fillMaxSize().padding(start = RailWidth, top = if (tab == Tab.HOME) 0.dp else TopBarHeight)) {
-                CompositionLocalProvider(LocalFocusScope provides tab.name, LocalRailFocused provides railState) {
+            val page = tab == Tab.HOME || tab == Tab.MOVIES || tab == Tab.SERIES
+            Box(Modifier.fillMaxSize().padding(start = RailWidth, top = if (page) 0.dp else TopBarHeight)) {
+                CompositionLocalProvider(LocalFocusScope provides tab.name, LocalRailFocused provides railState, LocalTopBarVisible provides topBarVisible) {
                     holder.SaveableStateProvider("tab:${tab.name}") {
                         when {
                             state.loading && !state.hasData && tab != Tab.SETTINGS -> Loading(state.message.ifBlank { "Carregando…" })
                             else -> when (tab) {
                                 Tab.HOME -> HomeScreen(state, watch, onOpen = ::open)
-                                Tab.MOVIES -> CatalogScreen(Kind.MOVIE, state, watch, onOpen = ::open)
-                                Tab.SERIES -> CatalogScreen(Kind.SERIES, state, watch, onOpen = ::open)
+                                Tab.MOVIES -> HomeScreen(state, watch, onOpen = ::open, kind = Kind.MOVIE, onBrowse = ::browse)
+                                Tab.SERIES -> HomeScreen(state, watch, onOpen = ::open, kind = Kind.SERIES, onBrowse = ::browse)
                                 Tab.LIVE -> LiveScreen(state, watch)
                                 Tab.MYLIST -> MyListScreen(state, watch, onOpen = ::open)
                                 Tab.SEARCH -> SearchScreen(state, onOpen = ::open)
@@ -221,7 +242,7 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
                 state.enrichTotal > 0 -> "Organizando catálogo ${state.enrichDone * 100 / state.enrichTotal}%"
                 else -> state.message
             }
-            TopTabs(tab, topFr, Modifier.padding(start = RailWidth), onTab = { tab = it }, onFocus = { topFocused = it; railFocused = it || sideFocused })
+            if (topBarVisible.value || !page) TopTabs(tab, topFr, Modifier.padding(start = RailWidth), onTab = { tab = it }, onFocus = { topFocused = it; railFocused = it || sideFocused })
             NavRail(tab, status, railFr, onTab = { tab = it }, onFocus = { sideFocused = it; railFocused = it || topFocused })
         }
     }
@@ -287,7 +308,7 @@ private fun TopTabs(
     onFocus: (Boolean) -> Unit,
 ) {
     Row(
-        modifier.fillMaxWidth().height(TopBarHeight).padding(start = 40.dp, top = 14.dp)
+        modifier.fillMaxWidth().height(TopBarHeight).padding(start = 40.dp, top = 16.dp)
             .onFocusChanged { onFocus(it.hasFocus) }
             .focusProperties { enter = { requesters.getValue(if (tab.top) tab else Tab.HOME) } }
             .focusGroup(),
@@ -310,8 +331,8 @@ private fun TopTabs(
             ) {
                 Text(
                     if (t == Tab.HOME) "Página inicial" else t.label,
-                    fontSize = 15.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                    fontSize = 14.sp, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
                 )
             }
         }

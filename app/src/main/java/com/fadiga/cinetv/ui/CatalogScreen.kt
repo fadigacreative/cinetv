@@ -71,7 +71,7 @@ private val savedSection = HashMap<Kind, Section>()
 private val savedFilters = HashMap<Kind, Filters>()
 
 @Composable
-fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Title) -> Unit) {
+fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Title) -> Unit, initialSection: String? = null) {
     val repo = CineApp.instance.repo
     val titles = if (kind == Kind.MOVIE) state.movies else state.series
     val cats = if (kind == Kind.MOVIE) state.vodCats else state.seriesCats
@@ -86,9 +86,13 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Title
     LaunchedEffect(section, filters) { savedSection[kind] = section; savedFilters[kind] = filters }
 
     val sections = remember(state.stamp, kind) { CatalogLogic.sections(titles, cats) }
+    var initialApplied by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(sections) {
-        val want = DemoHooks.section ?: return@LaunchedEffect
-        sections.firstOrNull { it.first.label == want }?.let { section = it.first; DemoHooks.section = null }
+        val want = DemoHooks.section ?: initialSection?.takeIf { !initialApplied } ?: return@LaunchedEffect
+        sections.firstOrNull { it.first.label == want }?.let {
+            section = it.first; DemoHooks.section = null; initialApplied = true
+            if (it.first == Section.AdultSec && !state.adultUnlocked) askPin = true
+        }
     }
     val shown = remember(state.stamp, section, filters, watch, state.adultUnlocked) {
         if (section == Section.AdultSec && !state.adultUnlocked) emptyList()

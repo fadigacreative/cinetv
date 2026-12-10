@@ -1,5 +1,16 @@
 package com.fadiga.cinetv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import com.fadiga.cinetv.data.Section
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -62,17 +73,33 @@ import com.fadiga.cinetv.data.WatchData
 
 private data class HomeRow(val title: String, val items: List<Title>, val subtitle: String? = null, val tag: String? = null)
 
+/** Barra superior visível só quando a página está no topo (como nos serviços de streaming). */
+val LocalTopBarVisible = androidx.compose.runtime.staticCompositionLocalOf { mutableStateOf(true) }
+
+/**
+ * Página no padrão dos serviços de streaming: destaque grande em carrossel que rola junto com a página,
+ * depois fileiras de capas horizontais. Usada no Início (kind = null), em Filmes e em Séries.
+ */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-fun HomeScreen(state: RepoState, watch: WatchData, onOpen: (Title) -> Unit) {
+fun HomeScreen(
+    state: RepoState,
+    watch: WatchData,
+    onOpen: (Title) -> Unit,
+    kind: Kind? = null,
+    onBrowse: (Kind, String) -> Unit = { _, _ -> },
+) {
     val app = CineApp.instance
     val ctx = LocalContext.current
     val minR = app.prefs.homeMinRating.toDouble()
-    // fileiras montadas fora da thread de interface
-    val rows by produceState<List<HomeRow>?>(null, state.stamp, state.aiPicks, watch.history) {
-        value = withContext(Dispatchers.Default) { buildRows(state, watch, minR) }
+    val rows by produceState<List<HomeRow>?>(null, state.stamp, state.aiPicks, watch.history, kind) {
+        value = withContext(Dispatchers.Default) { buildRows(state, watch, minR, kind) }
     }
-    val continueItems = remember(watch.progress) {
-        watch.progress.values.sortedByDescending { it.at }.take(20)
+    val featured by produceState(emptyList<Title>(), state.stamp, kind) {
+        value = withContext(Dispatchers.Default) { featured(state, kind, minR) }
+    }
+    val continueItems = remember(watch.progress, kind) {
+        if (kind != null) emptyList() else watch.progress.values.sortedByDescending { it.at }.take(20)
     }
     val byStream = remember(state.stamp) {
         val m = HashMap<String, Title>()
@@ -80,79 +107,190 @@ fun HomeScreen(state: RepoState, watch: WatchData, onOpen: (Title) -> Unit) {
         state.series.forEach { t -> t.variants.forEach { m["series:${it.streamId}"] = t } }
         m
     }
-    val byKey = remember(state.stamp) { (state.movies + state.series).associateBy { it.key } }
-
-    // destaque: segue o item focado, com atraso curto para não carregar imagens na navegação rápida
-    var focused by remember { mutableStateOf<Title?>(null) }
-    var heroKey by rememberSaveable { mutableStateOf<String?>(null) }
-    LaunchedEffect(focused) {
-        val f = focused ?: return@LaunchedEffect
-        if (heroKey != null) delay(280)
-        heroKey = f.key
+    val sections = remember(state.stamp, kind) {
+        if (kind == null) emptyList()
+        else CatalogLogic.sections(if (kind == Kind.MOVIE) state.movies else state.series, if (kind == Kind.MOVIE) state.vodCats else state.seriesCats)
+            .filter { (s, n) -> n != 0 && s != Section.Continue && s != Section.Favorites }
     }
-    val fallback = continueItems.firstOrNull()?.let { byStream["${it.kind}:${it.titleStream}"] }
-        ?: rows?.firstOrNull()?.items?.firstOrNull()
-    val hero = heroKey?.let { byKey[it] } ?: fallback
+
+    val listState = rememberLazyListState()
+    val topBar = LocalTopBarVisible.current
+    LaunchedEffect(listState) {
+        snapshotFlow { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset < 60 }
+            .collect { topBar.value = it }
+    }
+    DisposableEffect(Unit) { onDispose { topBar.value = true } }
 
     val playFr = remember { FocusRequester() }
-    InitialFocus(playFr, hero != null)
+    InitialFocus(playFr, featured.isNotEmpty())
+    val heroFocused = remember { booleanArrayOf(false) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        // imagem ocupa a largura toda, como nos serviços de streaming; texto compacto à esquerda
-        val heroH = maxHeight * 0.56f
-        Backdrop(hero?.backdrop, Modifier.align(Alignment.TopEnd).fillMaxWidth().height(maxHeight * 0.78f))
-        // escurece o topo para a barra de abas ficar legível sobre imagens claras
-        Box(Modifier.fillMaxWidth().height(110.dp).background(topScrim))
-        Column(Modifier.fillMaxSize()) {
-            HeroInfo(
-                hero, watch, Modifier.fillMaxWidth().height(heroH), playFr,
-                onPlay = { t ->
-                    if (t.kind == Kind.MOVIE) {
-                        val v = CatalogLogic.preferredVariant(t, app.prefs)
-                        Actions.playMovie(ctx, t, v, resume = watch.progress.containsKey("movie:${v.streamId}"))
-                    } else onOpen(t)
-                },
-                onDetails = onOpen,
-            )
-            val r = rows
-            val listMod = Modifier.weight(1f)
-            TopPivot {
-                LazyColumn(listMod, contentPadding = PaddingValues(bottom = 40.dp)) {
-                    if (continueItems.isNotEmpty()) item(key = "continue") {
-                        ContinueRow(continueItems, byStream, compact = true) { focused = it }
+        val heroH = maxHeight * 0.74f
+        val heroPx = with(density) { heroH.toPx() }
+        // destaque: volta ao topo; fileiras: a focada sobe para perto do topo, deixando um pouco da anterior
+        val spec = remember(listState, heroPx) {
+            object : androidx.compose.foundation.gestures.BringIntoViewSpec {
+                override val scrollAnimationSpec: androidx.compose.animation.core.AnimationSpec<Float> = androidx.compose.animation.core.tween(240)
+                override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
+                    if (heroFocused[0]) {
+                        return when (listState.firstVisibleItemIndex) {
+                            0 -> -listState.firstVisibleItemScrollOffset.toFloat()
+                            1 -> -(heroPx + listState.firstVisibleItemScrollOffset)
+                            else -> offset - containerSize * 0.5f
+                        }
                     }
-                    if (r != null) items(r, key = { it.title }) { row ->
-                        LandscapeRow(row.title, row.items, onClick = onOpen, onFocus = { focused = it }, subtitle = row.subtitle, tag = row.tag)
+                    return offset - containerSize * 0.10f
+                }
+            }
+        }
+        androidx.compose.runtime.CompositionLocalProvider(androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides spec) {
+            LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 60.dp)) {
+                item(key = "hero") {
+                    HeroCarousel(
+                        featured, watch, Modifier.fillMaxWidth().height(heroH), playFr,
+                        onFocus = { heroFocused[0] = it },
+                        onPlay = { t ->
+                            if (t.kind == Kind.MOVIE) {
+                                val v = CatalogLogic.preferredVariant(t, app.prefs)
+                                Actions.playMovie(ctx, t, v, resume = watch.progress.containsKey("movie:${v.streamId}"))
+                            } else onOpen(t)
+                        },
+                        onDetails = onOpen,
+                    )
+                }
+                if (continueItems.isNotEmpty()) item(key = "continue") {
+                    ContinueRow(continueItems, byStream, compact = true) {}
+                }
+                val r = rows
+                if (r != null) items(r, key = { it.title }) { row ->
+                    LandscapeRow(row.title, row.items, onClick = onOpen, subtitle = row.subtitle, tag = row.tag)
+                }
+                if (sections.isNotEmpty() && kind != null) item(key = "explore") {
+                    Column(Modifier.padding(bottom = 10.dp)) {
+                        RowHeader("Categorias", small = true)
+                        HorizontalRow {
+                            LazyRow(contentPadding = PaddingValues(horizontal = 48.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                items(sections, key = { it.first.label }) { (sec, n) ->
+                                    TvButton(
+                                        if (n > 0) "${sec.label}  $n" else sec.label, small = true,
+                                        onClick = { onBrowse(kind, sec.label) },
+                                        modifier = Modifier.restoreFocus("explore:${sec.label}"),
+                                    )
+                                }
+                            }
+                        }
                     }
-                    if (r != null && r.isEmpty() && continueItems.isEmpty()) item {
-                        Text(
-                            "Nada por aqui ainda. Confira o login em Ajustes.",
-                            color = Muted, fontSize = 18.sp, modifier = Modifier.padding(48.dp),
-                        )
-                    }
+                }
+                if (r != null && r.isEmpty() && continueItems.isEmpty() && featured.isEmpty()) item {
+                    Text("Nada por aqui ainda. Confira o login em Ajustes.", color = Muted, fontSize = 16.sp, modifier = Modifier.padding(48.dp))
                 }
             }
         }
     }
 }
 
-/** Fileira de capas horizontais (16:9), sem texto embaixo: o destaque mostra os dados do item focado. */
+/** Destaques que passam sozinhos; seta para a direita no último botão avança. */
+@Composable
+private fun HeroCarousel(
+    items: List<Title>,
+    watch: WatchData,
+    modifier: Modifier,
+    playFr: FocusRequester,
+    onFocus: (Boolean) -> Unit,
+    onPlay: (Title) -> Unit,
+    onDetails: (Title) -> Unit,
+) {
+    var index by rememberSaveable { mutableStateOf(0) }
+    if (items.isEmpty()) { Box(modifier); return }
+    val i = index.mod(items.size)
+    LaunchedEffect(i, items.size) {
+        delay(9000)
+        index = (i + 1) % items.size
+    }
+    val t = items[i]
+    Box(modifier.onFocusChanged { onFocus(it.hasFocus) }) {
+        androidx.compose.animation.Crossfade(t.backdrop, animationSpec = androidx.compose.animation.core.tween(500), label = "hero") { url ->
+            if (url != null) AsyncImage(model = url, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            else Box(Modifier.fillMaxSize().background(posterGradient(t.displayName)))
+        }
+        Box(Modifier.fillMaxSize().background(heroLeftScrim))
+        Box(Modifier.fillMaxSize().background(heroBottomScrim))
+        Box(Modifier.fillMaxWidth().height(110.dp).background(topScrim))
+        Column(Modifier.align(Alignment.BottomStart).padding(start = 48.dp, bottom = 30.dp).widthIn(max = 480.dp)) {
+            Text(
+                t.displayName, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White,
+                maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 32.sp,
+            )
+            Spacer(Modifier.height(6.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                val imdb = t.omdb?.imdb
+                if (imdb != null) ScorePill("IMDb ${fmtRating(imdb)}", Color(0xFFF5C518), Color.Black)
+                else t.rating?.let { RatingBadge(it) }
+                Text(
+                    listOfNotNull(
+                        t.displayYear?.toString(),
+                        t.genres.firstOrNull(),
+                        if (t.kind == Kind.SERIES) "Série"
+                        else t.info?.runtime?.takeIf { it > 0 }?.let { "${it / 60}h${"%02d".format(it % 60)}" },
+                    ).joinToString("  ·  "),
+                    color = Color(0xFFD5DAE5), fontSize = 13.sp, maxLines = 1,
+                )
+                t.bestQuality?.let { Tag(it) }
+            }
+            if (t.overview.isNotBlank()) {
+                Spacer(Modifier.height(6.dp))
+                Text(t.overview, color = Color(0xFFE2E6EE), fontSize = 13.sp, lineHeight = 18.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+            Spacer(Modifier.height(12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                val resume = t.kind == Kind.MOVIE && t.variants.any { watch.progress.containsKey("movie:${it.streamId}") }
+                TvButton(
+                    when { t.kind == Kind.SERIES -> "Ver episódios"; resume -> "Continuar"; else -> "Assistir" },
+                    onClick = { onPlay(t) }, icon = Icons.Filled.PlayArrow, small = true,
+                    modifier = Modifier.focusRequester(playFr).restoreFocus("hero:play"),
+                )
+                TvButton(
+                    "Mais detalhes", onClick = { onDetails(t) }, icon = Icons.Outlined.Info, small = true,
+                    modifier = Modifier.restoreFocus("hero:details").onPreviewKeyEvent { e ->
+                        if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionRight && items.size > 1) {
+                            index = (i + 1) % items.size; true
+                        } else false
+                    },
+                )
+            }
+        }
+        if (items.size > 1) Row(
+            Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            items.indices.forEach { k ->
+                Box(
+                    Modifier.size(width = if (k == i) 16.dp else 6.dp, height = 6.dp)
+                        .background(if (k == i) Color.White else Color.White.copy(alpha = 0.4f), RoundedCornerShape(3.dp)),
+                )
+            }
+        }
+    }
+}
+
+/** Fileira de capas horizontais (16:9), com o nome discreto sobre a imagem. */
 @Composable
 private fun LandscapeRow(
     title: String,
     items: List<Title>,
     onClick: (Title) -> Unit,
-    onFocus: (Title) -> Unit,
     subtitle: String? = null,
     tag: String? = null,
 ) {
     if (items.isEmpty()) return
-    Column(Modifier.padding(bottom = 10.dp)) {
+    Column(Modifier.padding(bottom = 8.dp)) {
         RowHeader(title, subtitle, tag, small = true)
         HorizontalRow {
             LazyRow(contentPadding = PaddingValues(horizontal = 48.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 items(items, key = { it.key }) { t ->
-                    LandscapeCard(t, onClick = { onClick(t) }, onFocus = { onFocus(t) }, focusId = "$title:${t.key}")
+                    LandscapeCard(t, onClick = { onClick(t) }, focusId = "$title:${t.key}")
                 }
             }
         }
@@ -160,11 +298,10 @@ private fun LandscapeRow(
 }
 
 @Composable
-private fun LandscapeCard(t: Title, onClick: () -> Unit, onFocus: () -> Unit, focusId: String) {
+private fun LandscapeCard(t: Title, onClick: () -> Unit, focusId: String) {
     Card(
         onClick = onClick,
-        modifier = Modifier.width(208.dp).aspectRatio(16f / 9f).restoreFocus(focusId)
-            .onFocusChanged { if (it.isFocused) onFocus() },
+        modifier = Modifier.width(196.dp).aspectRatio(16f / 9f).restoreFocus(focusId),
         scale = CardDefaults.scale(focusedScale = 1.06f),
         shape = CardDefaults.shape(RoundedCornerShape(8.dp)),
         border = CardDefaults.border(
@@ -176,9 +313,9 @@ private fun LandscapeCard(t: Title, onClick: () -> Unit, onFocus: () -> Unit, fo
                 AsyncImage(model = t.backdrop, contentDescription = t.displayName, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                 Box(Modifier.fillMaxSize().background(cardScrim))
                 Text(
-                    t.displayName, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                    t.displayName, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 10.dp, vertical = 7.dp),
+                    modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 9.dp, vertical = 6.dp),
                 )
             } else {
                 // sem imagem horizontal: capa vertical à esquerda e nome ao lado
@@ -187,8 +324,8 @@ private fun LandscapeCard(t: Title, onClick: () -> Unit, onFocus: () -> Unit, fo
                         model = t.poster, contentDescription = null, contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxHeight().aspectRatio(2f / 3f),
                     )
-                    Column(Modifier.weight(1f).fillMaxHeight().padding(10.dp), verticalArrangement = Arrangement.Bottom) {
-                        Text(t.displayName, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis, lineHeight = 16.sp)
+                    Column(Modifier.weight(1f).fillMaxHeight().padding(9.dp), verticalArrangement = Arrangement.Bottom) {
+                        Text(t.displayName, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis, lineHeight = 15.sp)
                         t.displayYear?.let { Text("$it", color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp) }
                     }
                 }
@@ -198,60 +335,21 @@ private fun LandscapeCard(t: Title, onClick: () -> Unit, onFocus: () -> Unit, fo
     }
 }
 
-private val topScrim = androidx.compose.ui.graphics.Brush.verticalGradient(0f to Bg.copy(alpha = 0.85f), 1f to Color.Transparent)
-private val cardScrim = androidx.compose.ui.graphics.Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.75f))
+private val heroLeftScrim = androidx.compose.ui.graphics.Brush.horizontalGradient(0f to Bg.copy(alpha = 0.92f), 0.38f to Bg.copy(alpha = 0.55f), 0.7f to Color.Transparent)
+private val heroBottomScrim = androidx.compose.ui.graphics.Brush.verticalGradient(0.55f to Color.Transparent, 1f to Bg)
+private val topScrim = androidx.compose.ui.graphics.Brush.verticalGradient(0f to Bg.copy(alpha = 0.8f), 1f to Color.Transparent)
+private val cardScrim = androidx.compose.ui.graphics.Brush.verticalGradient(0.5f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.8f))
 
-@Composable
-private fun HeroInfo(
-    t: Title?,
-    watch: WatchData,
-    modifier: Modifier,
-    playFr: FocusRequester,
-    onPlay: (Title) -> Unit,
-    onDetails: (Title) -> Unit,
-) {
-    Column(modifier.padding(start = 48.dp, top = TopBarHeight, end = 48.dp, bottom = 12.dp), verticalArrangement = Arrangement.Bottom) {
-        if (t == null) return@Column
-        Text(
-            t.displayName, fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Color.White,
-            maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 34.sp, modifier = Modifier.widthIn(max = 520.dp),
-        )
-        Spacer(Modifier.height(6.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            val imdb = t.omdb?.imdb
-            if (imdb != null) ScorePill("IMDb ${fmtRating(imdb)}", Color(0xFFF5C518), Color.Black)
-            else t.rating?.let { RatingBadge(it) }
-            Text(
-                listOfNotNull(
-                    t.displayYear?.toString(),
-                    t.genres.take(3).joinToString(", ").ifBlank { null },
-                    t.info?.runtime?.takeIf { it > 0 }?.let {
-                        if (t.kind == Kind.MOVIE) "${it / 60}h${"%02d".format(it % 60)}" else "Série"
-                    } ?: if (t.kind == Kind.SERIES) "Série" else null,
-                ).joinToString("  ·  "),
-                color = Color(0xFFD5DAE5), fontSize = 14.sp, maxLines = 1,
-            )
-            t.bestQuality?.let { Tag(it) }
-        }
-        Spacer(Modifier.height(8.dp))
-        Text(
-            t.overview.ifBlank { " " }, color = Color(0xFFE2E6EE), fontSize = 14.sp, lineHeight = 20.sp,
-            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 520.dp).fillMaxWidth(0.5f),
-        )
-        Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            val resume = t.kind == Kind.MOVIE && t.variants.any { watch.progress.containsKey("movie:${it.streamId}") }
-            TvButton(
-                when { t.kind == Kind.SERIES -> "Ver episódios"; resume -> "Continuar"; else -> "Assistir" },
-                onClick = { onPlay(t) }, icon = Icons.Filled.PlayArrow, small = true,
-                modifier = Modifier.focusRequester(playFr).restoreFocus("hero:play"),
-            )
-            TvButton(
-                "Mais detalhes", onClick = { onDetails(t) }, icon = Icons.Outlined.Info, small = true,
-                modifier = Modifier.restoreFocus("hero:details"),
-            )
-        }
-    }
+/** Destaques do carrossel: títulos com imagem horizontal, bem avaliados e populares. */
+private fun featured(state: RepoState, kind: Kind?, minR: Double): List<Title> {
+    val pool = when (kind) {
+        Kind.MOVIE -> state.movies
+        Kind.SERIES -> state.series
+        null -> state.movies + state.series
+    }.filter { !it.adult && it.backdrop != null && (it.passesMinRating(minR) || it.info == null) }
+    val launches = CatalogLogic.launches(pool).sortedByDescending { it.popularity }.take(3)
+    val trending = pool.sortedByDescending { it.popularity }.take(8)
+    return (launches + trending).distinctBy { it.key }.take(7)
 }
 
 @Composable
@@ -271,7 +369,7 @@ fun ContinueRow(items: List<Progress>, byStream: Map<String, Title>, compact: Bo
             LazyRow(contentPadding = PaddingValues(horizontal = 48.dp, vertical = if (compact) 8.dp else 10.dp), horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 16.dp)) {
                 items(items, key = { it.id }) { p ->
                     val t = byStream["${p.kind}:${p.titleStream}"]
-                    Column(Modifier.width(if (compact) 208.dp else 250.dp)) {
+                    Column(Modifier.width(if (compact) 196.dp else 250.dp)) {
                         Card(
                             onClick = { Actions.resume(ctx, p) },
                             modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
@@ -318,7 +416,8 @@ fun fmtRemaining(ms: Long): String {
     return if (m >= 60) "${m / 60}h${"%02d".format(m % 60)}" else "$m min"
 }
 
-private fun buildRows(state: RepoState, watch: WatchData, minR: Double): List<HomeRow> {
+private fun buildRows(state: RepoState, watch: WatchData, minR: Double, kind: Kind?): List<HomeRow> {
+    if (kind != null) return buildKindRows(state, minR, kind)
     val movies = state.movies.filter { !it.adult }
     val series = state.series.filter { !it.adult }
     val good = { t: Title -> t.passesMinRating(minR) || t.info == null }
@@ -365,5 +464,25 @@ private fun buildRows(state: RepoState, watch: WatchData, minR: Double): List<Ho
         }
     }
     add("Nacionais", (movies + series).filter { "Nacionais" in it.themes }.sortedByDescending { it.relevance })
+    return rows
+}
+
+/** Fileiras das páginas de Filmes e de Séries. */
+private fun buildKindRows(state: RepoState, minR: Double, kind: Kind): List<HomeRow> {
+    val all = (if (kind == Kind.MOVIE) state.movies else state.series).filter { !it.adult }
+    val good = { t: Title -> t.passesMinRating(minR) || t.info == null }
+    val rows = mutableListOf<HomeRow>()
+    fun add(title: String, l: List<Title>) { if (l.size >= 3) rows += HomeRow(title, l.take(30)) }
+    val word = if (kind == Kind.MOVIE) "Filmes" else "Séries"
+    add("Lançamentos", CatalogLogic.launches(all).filter(good).sortedByDescending { it.popularity })
+    add("$word em alta", all.filter { it.popularity > 0 && good(it) }.sortedByDescending { it.popularity })
+    if (kind == Kind.SERIES) add("Novelas", all.filter { "Novela" in it.genres }.sortedByDescending { it.added })
+    add("Mais bem avaliados", all.filter { it.votes >= (if (kind == Kind.MOVIE) 500 else 200) }.sortedByDescending { it.score })
+    add("Adicionados recentemente", all.filter(good).sortedByDescending { it.added })
+    val genres = if (kind == Kind.MOVIE)
+        listOf("Ação", "Comédia", "Terror", "Ficção científica", "Suspense", "Animação", "Drama", "Romance", "Crime", "Documentário")
+    else listOf("Drama", "Comédia", "Crime", "Ação", "Ficção científica", "Animação", "Documentário", "Suspense")
+    genres.forEach { g -> add(g, all.filter { g in it.genres && good(it) }.sortedByDescending { it.relevance }) }
+    add("Nacionais", all.filter { "Nacionais" in it.themes }.sortedByDescending { it.relevance })
     return rows
 }

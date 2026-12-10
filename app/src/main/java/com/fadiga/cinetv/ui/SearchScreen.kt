@@ -62,7 +62,7 @@ fun SearchScreen(state: RepoState, onOpen: (Title) -> Unit) {
     val local by produceState(emptyList<Title>(), q, index) {
         val idx = index ?: return@produceState
         delay(180)
-        value = withContext(Dispatchers.Default) { CatalogLogic.search(q, idx) }
+        value = withContext(Dispatchers.Default) { CatalogLogic.searchIn(q, idx) }
     }
 
     fun askAi() {

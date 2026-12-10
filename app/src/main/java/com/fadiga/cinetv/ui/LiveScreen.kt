@@ -50,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -90,6 +91,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
     var askPin by remember { mutableStateOf(false) }
     var chooser by remember { mutableStateOf<Pair<List<Channel>, Int>?>(null) }
     var focusedCh by remember { mutableStateOf<Channel?>(null) }
+    val firstFr = remember { androidx.compose.ui.focus.FocusRequester() }
     var hidden by remember { mutableStateOf(app.prefs.hiddenLiveCats) }
     var showHidden by remember { mutableStateOf(false) }
     var localGlobo by remember { mutableStateOf(app.prefs.localGlobo) }
@@ -208,6 +210,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                 )
             } else {
                 TimeHeader(winStart, winLen, now)
+                InitialFocus(firstFr, list.isNotEmpty())
                 LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = PaddingValues(top = 2.dp, bottom = 40.dp)) {
                     itemsIndexed(list, key = { _, c -> c.key }) { i, c ->
                         GuideRow(
@@ -216,6 +219,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                             onClick = { Actions.playChannels(ctx, list, i) },
                             onLongClick = { chooser = list to i },
                             onFocus = { focusedCh = c },
+                            modifier = if (i == 0) Modifier.focusRequester(firstFr) else Modifier,
                         )
                     }
                 }
@@ -351,6 +355,7 @@ private fun GuideRow(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     onFocus: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val id = c.variants.first().streamId
     // carrega a programação só se a linha ficar visível por um instante (rolagem rápida não dispara)
@@ -359,7 +364,7 @@ private fun GuideRow(
     Surface(
         onClick = onClick,
         onLongClick = onLongClick,
-        modifier = Modifier.fillMaxWidth().height(62.dp).restoreFocus("live:${c.key}")
+        modifier = modifier.fillMaxWidth().height(62.dp).restoreFocus("live:${c.key}")
             .onFocusChanged { if (it.isFocused) onFocus() },
         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
         colors = ClickableSurfaceDefaults.colors(

@@ -1,6 +1,8 @@
 package com.fadiga.cinetv.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -73,8 +75,10 @@ fun MyListScreen(state: RepoState, watch: WatchData, onOpen: (Title) -> Unit) {
             )
             return@Column
         }
+        val fr = remember { androidx.compose.ui.focus.FocusRequester() }
+        InitialFocus(fr, true)
         TopPivot {
-            LazyColumn(contentPadding = PaddingValues(bottom = 40.dp)) {
+            LazyColumn(Modifier.focusRequester(fr).focusGroup(), contentPadding = PaddingValues(bottom = 40.dp)) {
                 if (continueItems.isNotEmpty()) item(key = "continue") { ContinueRow(continueItems, byStream) {} }
                 if (favMovies.isNotEmpty()) item(key = "movies") { TitleRow("Filmes favoritos", favMovies, onClick = onOpen, cardWidth = 128.dp) }
                 if (favSeries.isNotEmpty()) item(key = "series") { TitleRow("Séries favoritas", favSeries, onClick = onOpen, cardWidth = 128.dp) }

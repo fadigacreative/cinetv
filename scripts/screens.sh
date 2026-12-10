@@ -23,13 +23,13 @@ key $LEFT; key $LEFT; key $LEFT; key $LEFT; shot 06-menu-lateral 2
 key $BACK; shot 06b-voltar-vai-pro-menu 2
 
 launch --es tab MOVIES; sleep 6; shot 07-filmes 2
-key $DOWN; shot 07b-filmes-foco 1
-key $LEFT; key $LEFT; shot 08-filmes-secoes 2
+key $LEFT; shot 08-filmes-secoes 2
+key $DOWN; key $DOWN; key $OK; key $RIGHT; shot 08b-filmes-secao-escolhida 2
 launch --es tab MOVIES --es section "Lançamentos"; sleep 6; shot 09-filmes-lancamentos 2
 launch --es tab MOVIES --es section "'Viagem no tempo'"; sleep 6; shot 10-filmes-viagem-no-tempo 2
-key $DOWN; key $UP; key $UP; shot 10b-filtros-foco 1
+key $UP; shot 10b-filtros-foco 1
 key $OK; shot 11-filtro-ordenar 2
-key $BACK
+key $DOWN; key $OK; shot 11b-filtro-aplicado 2
 launch --es tab SERIES --es section "Novela"; sleep 6; shot 12-series-novelas 2
 
 launch --es tab HOME --es open "'Duna: Parte Dois'"; sleep 8; shot 13-detalhes-filme 3

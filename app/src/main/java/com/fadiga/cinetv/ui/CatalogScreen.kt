@@ -105,6 +105,7 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Title
         scope.launch { runCatching { gridState.scrollToItem(0) } }
         focusGrid = toGrid
     }
+    InitialFocus(firstFr, shown.isNotEmpty())
     LaunchedEffect(shown, focusGrid) {
         if (!focusGrid || shown.isEmpty()) return@LaunchedEffect
         delay(60)
@@ -188,7 +189,7 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Title
                         PosterCard(
                             t, onClick = { onOpen(t) }, width = Dp.Unspecified, progress = Actions.progressFor(t, watch),
                             focusId = "grid:${t.key}",
-                            modifier = if (i == 0) Modifier.focusRequester(firstFr) else Modifier,
+                            focusRequester = if (i == 0) firstFr else null,
                         )
                     }
                 }
@@ -272,15 +273,17 @@ private fun SectionsDrawer(
             LaunchedEffect(Unit) {
                 val idx = rows.indexOfFirst { it is Pair<*, *> && it.first == selected }.coerceAtLeast(0)
                 runCatching { listState.scrollToItem((idx - 3).coerceAtLeast(0)) }
-                delay(40)
-                runCatching { selFr.requestFocus() }
+                repeat(10) {
+                    delay(40)
+                    if (runCatching { selFr.requestFocus() }.isSuccess) return@LaunchedEffect
+                }
             }
             Column(
                 Modifier.wrapContentWidth(Alignment.Start, unbounded = true).width(300.dp).fillMaxHeight()
-                    .background(Brush.horizontalGradient(0f to Bg, 0.9f to Bg.copy(alpha = 0.98f), 1f to Panel))
-                    .padding(start = 16.dp, end = 12.dp, top = 24.dp),
+                    .background(Brush.horizontalGradient(0f to Bg, 0.94f to Bg, 1f to Panel))
+                    .padding(start = 16.dp, end = 12.dp, top = 34.dp),
             ) {
-                Text("Seções", fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = Color.White, modifier = Modifier.padding(start = 16.dp, bottom = 8.dp))
+                Text("Seções", fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = Color.White, modifier = Modifier.padding(start = 56.dp, bottom = 12.dp))
                 LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     items(rows.size) { i ->
                         when (val r = rows[i]) {

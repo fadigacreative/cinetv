@@ -1,6 +1,8 @@
 package com.fadiga.cinetv.ui
 
 import android.os.Bundle
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.focusGroup
@@ -130,7 +132,8 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
     val watch by app.watch.data.collectAsStateWithLifecycle()
     val holder = rememberSaveableStateHolder()
     val railFr = remember { Tab.entries.associateWith { FocusRequester() } }
-    var railFocused by remember { mutableStateOf(false) }
+    val railState = remember { mutableStateOf(false) }
+    var railFocused by railState
 
     fun scopeOf(s: Screen): String = when (s) {
         is Screen.Details -> "details:${s.title.key}"
@@ -181,7 +184,7 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
         }
         Screen.Main -> Box(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxSize().padding(start = RailWidth)) {
-                CompositionLocalProvider(LocalFocusScope provides tab.name) {
+                CompositionLocalProvider(LocalFocusScope provides tab.name, LocalRailFocused provides railState) {
                     holder.SaveableStateProvider("tab:${tab.name}") {
                         when {
                             state.loading && !state.hasData && tab != Tab.SETTINGS -> Loading(state.message.ifBlank { "Carregando…" })
@@ -217,6 +220,7 @@ fun App(onExit: () -> Unit, demo: Boolean = false) {
  * Coluna lateral: recolhida mostra só os ícones; com foco, abre por cima do conteúdo com os nomes.
  * Selecionar troca a aba; a seta para a direita volta ao conteúdo.
  */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun NavRail(
     tab: Tab,
@@ -227,11 +231,13 @@ private fun NavRail(
 ) {
     var expanded by remember { mutableStateOf(false) }
     val width by animateDpAsState(if (expanded) 260.dp else RailWidth, tween(160), label = "rail")
-    val bg = if (expanded) Brush.horizontalGradient(0f to Bg, 0.82f to Bg.copy(alpha = 0.97f), 1f to Bg.copy(alpha = 0.85f))
+    val bg = if (expanded) Brush.horizontalGradient(0f to Bg, 0.9f to Bg, 1f to Bg.copy(alpha = 0f))
     else Brush.horizontalGradient(listOf(Bg, Bg.copy(alpha = 0.6f)))
     Box(
         Modifier.fillMaxHeight().width(width).background(bg)
             .onFocusChanged { expanded = it.hasFocus; onFocus(it.hasFocus) }
+            // entrar no menu cai sempre na aba atual
+            .focusProperties { enter = { requesters.getValue(tab) } }
             .focusGroup(),
     ) {
         Column(Modifier.fillMaxSize().padding(vertical = 26.dp, horizontal = 14.dp)) {

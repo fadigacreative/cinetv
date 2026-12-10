@@ -95,12 +95,7 @@ fun HomeScreen(state: RepoState, watch: WatchData, onOpen: (Title) -> Unit) {
     val hero = heroKey?.let { byKey[it] } ?: fallback
 
     val playFr = remember { FocusRequester() }
-    LaunchedEffect(hero != null) {
-        if (hero != null && !FocusMemory.started && FocusMemory.pending == null) {
-            delay(150)
-            if (runCatching { playFr.requestFocus() }.isSuccess) FocusMemory.started = true
-        }
-    }
+    InitialFocus(playFr, hero != null)
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val heroH = maxHeight * 0.52f

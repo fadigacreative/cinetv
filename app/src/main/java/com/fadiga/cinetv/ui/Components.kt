@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -173,11 +174,13 @@ fun PosterCard(
     progress: Float? = null,
     onFocus: (() -> Unit)? = null,
     focusId: String? = null,
+    focusRequester: androidx.compose.ui.focus.FocusRequester? = null,
 ) {
     Column(if (width == Dp.Unspecified) modifier.fillMaxWidth() else modifier.width(width)) {
         Card(
             onClick = onClick,
             modifier = Modifier.fillMaxWidth().aspectRatio(2f / 3f)
+                .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                 .then(if (focusId != null) Modifier.restoreFocus(focusId) else Modifier)
                 .onFocusChanged { if (it.isFocused) onFocus?.invoke() },
             scale = CardDefaults.scale(focusedScale = 1.06f),

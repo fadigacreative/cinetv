@@ -73,6 +73,23 @@ object FocusMemory {
 
 val LocalFocusScope = staticCompositionLocalOf { "" }
 
+/** Se o menu lateral está com o foco (aí as telas não roubam o foco ao abrir). */
+val LocalRailFocused = staticCompositionLocalOf<androidx.compose.runtime.State<Boolean>> { mutableStateOf(false) }
+
+/** Foco inicial de uma tela: só quando o usuário não está no menu nem voltando de outra tela. */
+@Composable
+fun InitialFocus(fr: FocusRequester, ready: Boolean) {
+    val rail = LocalRailFocused.current
+    LaunchedEffect(ready) {
+        if (!ready || rail.value || FocusMemory.pending != null) return@LaunchedEffect
+        repeat(12) {
+            delay(60)
+            if (rail.value) return@LaunchedEffect
+            if (runCatching { fr.requestFocus() }.isSuccess) return@LaunchedEffect
+        }
+    }
+}
+
 @Composable
 fun Modifier.restoreFocus(id: String): Modifier {
     val scope = LocalFocusScope.current

@@ -368,7 +368,7 @@ class Repository(
             .mapNotNullTo(HashSet()) { it.info?.imdbId }
         if (wanted.isEmpty()) return@withContext
         val age = System.currentTimeMillis() - imdbFile.lastModified()
-        val missing = wanted.count { it !in imdbRatings }
+        val missing = wanted.count { !imdbRatings.containsKey(it) }
         val fresh = age < 7 * 86400_000L && !(age > 86400_000L && missing > 300)
         if (imdbFile.exists() && fresh) {
             if (imdbRatings.isNotEmpty()) rebuild()
@@ -434,7 +434,7 @@ class Repository(
         val sp = ctx.getSharedPreferences("cinetv", Context.MODE_PRIVATE)
         var used = if (sp.getLong("omdbDay", 0) == today) sp.getInt("omdbUsed", 0) else 0
         val pending = (st.movies + st.series).asSequence()
-            .filter { !it.adult && it.info?.imdbId != null && !omdb.containsKey(it.info!!.imdbId!!) && it.info!!.imdbId !in imdbRatings }
+            .filter { !it.adult && it.info?.imdbId != null && !omdb.containsKey(it.info!!.imdbId!!) && !imdbRatings.containsKey(it.info!!.imdbId!!) }
             .sortedByDescending { it.relevance }
             .map { it.info!!.imdbId!! }.distinct().toList()
         if (pending.isEmpty()) return

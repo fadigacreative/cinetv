@@ -250,6 +250,53 @@ class Repository(
         }
     }
 
+    /**
+     * Rótulo de cada versão: qualidade e áudio vêm do nome; se faltar, da categoria do provedor
+     * (ex.: "Filmes Legendados", "4K"). Se ainda ficarem iguais, usa a categoria e o formato do arquivo.
+     */
+    private fun buildVariants(list: List<Triple<RawItem, TitleParser.Parsed, String?>>): List<Variant> {
+        data class V(val item: RawItem, val quality: String?, val audio: String?, val cat: String?)
+        val vs = list.map { (item, p, cat) ->
+            val cp = cat?.let { TitleParser.parse(it) }
+            V(item, p.quality ?: cp?.quality, p.audio ?: cp?.audio, cat?.let { cleanCat(it) })
+        }
+        fun base(v: V) = listOfNotNull(
+            v.quality,
+            when (v.audio) { "DUB" -> "Dublado"; "LEG" -> "Legendado"; else -> null },
+        ).joinToString(" · ")
+        val labels = vs.map { base(it) }.toMutableList()
+        // completa rótulos vazios ou repetidos
+        for (round in 0..1) {
+            val dup = labels.groupingBy { it }.eachCount()
+            vs.forEachIndexed { i, v ->
+                if (labels[i].isBlank() || (dup[labels[i]] ?: 0) > 1) {
+                    val extra = if (round == 0) v.cat else v.item.ext?.uppercase()
+                    if (!extra.isNullOrBlank() && !labels[i].contains(extra, true))
+                        labels[i] = listOf(labels[i], extra).filter { it.isNotBlank() }.joinToString(" · ")
+                }
+            }
+        }
+        val dup = labels.groupingBy { it }.eachCount()
+        val seen = HashMap<String, Int>()
+        return vs.mapIndexed { i, v ->
+            var label = labels[i].ifBlank { "Opção" }
+            if ((dup[labels[i]] ?: 0) > 1 || labels[i].isBlank()) {
+                val n = (seen[label] ?: 0) + 1; seen[label] = n
+                label = "$label ${n}"
+            }
+            Variant(
+                streamId = v.item.id, ext = v.item.ext, quality = v.quality, audio = v.audio,
+                label = label, catId = v.item.catId,
+            )
+        }.sortedBy { Title.qualityRank(it.quality) }
+    }
+
+    private fun cleanCat(name: String): String =
+        name.replace(Regex("""^\s*(FILMES|FILME|SÉRIES|SERIES|VOD)\s*[|:\-–]*\s*""", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("""[|]+"""), " ").replace(Regex("""\s+"""), " ").trim()
+            .lowercase().replaceFirstChar { it.uppercase() }
+            .ifBlank { name.trim() }
+
     private fun buildTitles(kind: Kind, items: List<RawItem>, catName: Map<String, String>): List<Title> {
         val adultCats = catName.filterValues { Adult.isAdult(it) }.keys
         data class P(val item: RawItem, val p: TitleParser.Parsed, val adult: Boolean, val info: TmdbInfo?)
@@ -269,14 +316,7 @@ class Repository(
         return groups.map { (gk, list) ->
             val first = list.maxBy { it.item.added }
             val info = list.firstNotNullOfOrNull { it.info }
-            val variants = list.mapIndexed { idx, x ->
-                val audioLabel = when (x.p.audio) { "DUB" -> "Dublado"; "LEG" -> "Legendado"; else -> null }
-                Variant(
-                    streamId = x.item.id, ext = x.item.ext, quality = x.p.quality, audio = x.p.audio,
-                    label = listOfNotNull(x.p.quality, audioLabel).joinToString(" ").ifBlank { "Versão ${idx + 1}" },
-                    catId = x.item.catId,
-                )
-            }.sortedBy { Title.qualityRank(it.quality) }
+            val variants = buildVariants(list.map { Triple(it.item, it.p, catName[it.item.catId]) })
             val catIds = list.mapNotNull { it.item.catId }.toSet()
             val catNames = catIds.mapNotNull { catName[it] }
             val genres = Genres.forTitle(kind, info, catNames, list.firstNotNullOfOrNull { it.item.genre })

@@ -94,6 +94,15 @@ object Region {
 
     // ordem importa: nomes compostos antes dos simples
     private val cities = listOf(
+        // afiliadas e macro-regiões (antes das cidades)
+        "sul de minas" to "MG", "globo minas" to "MG", "inter tv" to "RJ", "tv integracao" to "MG",
+        "rio sul" to "RJ", "rbs" to "RS", "nsc" to "SC", "rpc" to "PR", "tv bahia" to "BA",
+        "tv anhanguera" to "GO", "verdes mares" to "CE", "tv mirante" to "MA", "tv liberal" to "PA",
+        "tv clube" to "PI", "cabo branco" to "PB", "asa branca" to "PE", "rede amazonica" to "AM",
+        "centro america" to "MT", "tv morena" to "MS", "tv sergipe" to "SE", "gazeta alagoas" to "AL",
+        "tv gazeta es" to "ES", "eptv" to "SP", "tv tem" to "SP", "vanguarda" to "SP", "tv tribuna" to "SP",
+        "tv fronteira" to "SP", "tv diario" to "SP",
+        "nordeste" to "NE", "centro oeste" to "CO", "norte" to "NO", "amazonia" to "NO",
         "rio grande do sul" to "RS", "rio grande do norte" to "RN", "rio de janeiro" to "RJ",
         "rio branco" to "AC", "sao paulo" to "SP", "belo horizonte" to "MG", "porto alegre" to "RS",
         "campo grande" to "MS", "joao pessoa" to "PB", "sao luis" to "MA", "porto velho" to "RO",
@@ -114,5 +123,55 @@ object Region {
             if (up.length == 2 && states.containsKey(up)) return up
         }
         return null
+    }
+}
+
+/**
+ * Canais abertos: uma versão de cada rede, priorizando a região do usuário
+ * (para a Globo, a afiliada local: EPTV Campinas/Ribeirão, depois Globo SP).
+ */
+object OpenTv {
+    val networks = listOf("Globo", "SBT", "Record", "Band", "RedeTV!", "Cultura", "Gazeta", "TV Brasil")
+    private val globoAff = Regex("""\b(eptv|tv tem|vanguarda|tv tribuna|tv fronteira|tv diario|rbs|nsc|rpc|tv bahia|anhanguera|verdes mares|tv mirante|tv liberal|inter tv|tv integracao|rio sul|tv clube|cabo branco|asa branca|rede amazonica|centro america|tv morena|tv sergipe|gazeta alagoas)\b""")
+    private val notOpen = Regex("""\b(news|sports?|esportes?|play|premium|internacional|mundo|music|kids|novelas|series|filmes)\b""")
+
+    fun network(name: String): String? {
+        val n = norm(name)
+        if (notOpen.containsMatchIn(n) || n.contains("globonews")) return null
+        return when {
+            Regex("""\bglobo\b""").containsMatchIn(n) || globoAff.containsMatchIn(n) -> "Globo"
+            Regex("""\bsbt\b""").containsMatchIn(n) -> "SBT"
+            Regex("""\brecord\b""").containsMatchIn(n) -> "Record"
+            Regex("""\b(band|bandeirantes)\b""").containsMatchIn(n) -> "Band"
+            Regex("""\brede ?tv\b""").containsMatchIn(n) -> "RedeTV!"
+            Regex("""\bcultura\b""").containsMatchIn(n) -> "Cultura"
+            Regex("""\bgazeta\b""").containsMatchIn(n) -> "Gazeta"
+            Regex("""\btv brasil\b""").containsMatchIn(n) -> "TV Brasil"
+            else -> null
+        }
+    }
+
+    private fun rank(net: String, c: Channel, region: String, localGlobo: String): Int {
+        val n = norm(c.name)
+        if (c.key == localGlobo) return -10
+        val other = region.isNotBlank() && c.region != null && c.region != region
+        if (other) return 50
+        var r = if (c.region == region) 0 else 5
+        if (net == "Globo" && region == "SP") r += when {
+            "eptv campinas" in n -> -6
+            "eptv ribeirao" in n -> -5
+            "eptv" in n && "minas" !in n -> -4
+            "sao paulo" in n || Regex("""\bsp\b""").containsMatchIn(n) -> -3
+            else -> 0
+        } else if (region == "SP" && ("sao paulo" in n || Regex("""\bsp\b""").containsMatchIn(n))) r -= 3
+        return r
+    }
+
+    fun pick(channels: List<Channel>, region: String, localGlobo: String): List<Channel> {
+        val byNet = channels.filter { !it.adult }.groupBy { network(it.name) }
+        return networks.mapNotNull { net ->
+            byNet[net]?.minWithOrNull(compareBy({ rank(net, it, region, localGlobo) }, { it.num }))
+                ?.takeIf { rank(net, it, region, localGlobo) < 50 }
+        }
     }
 }

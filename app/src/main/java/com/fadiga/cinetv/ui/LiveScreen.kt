@@ -40,6 +40,7 @@ import androidx.tv.material3.Text
 import coil.compose.AsyncImage
 import com.fadiga.cinetv.CineApp
 import com.fadiga.cinetv.data.Channel
+import com.fadiga.cinetv.data.OpenTv
 import com.fadiga.cinetv.data.Region
 import com.fadiga.cinetv.data.RepoState
 import com.fadiga.cinetv.data.WatchData
@@ -51,7 +52,9 @@ import java.util.Locale
 private const val FAVS = "__favs"
 private const val ALL = "__all"
 private const val ADULT = "__adult"
-private var lastLiveCat: String = ALL
+private const val OPEN = "__open"
+private const val OTHER = "__other"
+private var lastLiveCat: String = OPEN
 
 @Composable
 fun LiveScreen(state: RepoState, watch: WatchData) {
@@ -63,22 +66,39 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
     var askPin by remember { mutableStateOf(false) }
     var chooser by remember { mutableStateOf<Pair<List<Channel>, Int>?>(null) }
     var focusedCh by remember { mutableStateOf<Channel?>(null) }
+    var hidden by remember { mutableStateOf(app.prefs.hiddenLiveCats) }
+    var showHidden by remember { mutableStateOf(false) }
+    var localGlobo by remember { mutableStateOf(app.prefs.localGlobo) }
     val epg = remember { mutableStateMapOf<Int, String>() }
     LaunchedEffect(cat) { lastLiveCat = cat }
 
+    val mine = { c: Channel -> !(region.isNotBlank() && c.region != null && c.region != region) }
     val visible = remember(state.stamp, onlyMyRegion, state.adultUnlocked) {
-        state.channels.filter { c ->
-            !(onlyMyRegion && region.isNotBlank() && c.region != null && c.region != region)
-        }
+        state.channels.filter { c -> !onlyMyRegion || mine(c) }
     }
-    val cats = remember(visible, state.liveCats) {
+    // canal fica fora das listas gerais se todas as suas categorias estão ocultas
+    val shown = remember(visible, hidden) {
+        visible.filter { c -> !c.adult && (c.catIds.isEmpty() || c.catIds.any { it !in hidden }) }
+    }
+    val openChannels = remember(state.stamp, localGlobo) { OpenTv.pick(state.channels, region, localGlobo) }
+    val otherRegions = remember(state.stamp) { state.channels.filter { !it.adult && !mine(it) } }
+    val allCats = remember(visible, state.liveCats) {
         val count = visible.filter { !it.adult }.flatMap { it.catIds }.groupingBy { it }.eachCount()
         state.liveCats.filter { it.id !in state.adultLiveCats && (count[it.id] ?: 0) > 0 }.map { it to (count[it.id] ?: 0) }
     }
-    val list = remember(visible, cat, watch.favs, state.adultUnlocked) {
+    val cats = allCats.filter { it.first.id !in hidden }
+    val hiddenCats = allCats.filter { it.first.id in hidden }
+    fun toggleHidden(id: String) {
+        hidden = if (id in hidden) hidden - id else hidden + id
+        app.prefs.hiddenLiveCats = hidden
+        if (id in hidden && cat == id) cat = OPEN
+    }
+    val list = remember(shown, visible, cat, watch.favs, state.adultUnlocked, openChannels, otherRegions) {
         when (cat) {
-            FAVS -> visible.filter { "live:${it.key}" in watch.favs && !it.adult }
-            ALL -> visible.filter { !it.adult }
+            OPEN -> openChannels
+            OTHER -> otherRegions
+            FAVS -> state.channels.filter { "live:${it.key}" in watch.favs && !it.adult }
+            ALL -> shown
             ADULT -> if (state.adultUnlocked) visible.filter { it.adult } else emptyList()
             else -> visible.filter { cat in it.catIds && !it.adult }
         }
@@ -104,18 +124,37 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
         LazyColumn(Modifier.width(260.dp).fillMaxHeight(), contentPadding = PaddingValues(vertical = 8.dp)) {
             item {
                 SideItem(
-                    if (onlyMyRegion) "📍 Só ${Region.states[region] ?: "minha região"}" else "📍 Todas as regiões",
+                    if (onlyMyRegion) "Região: ${Region.states[region] ?: "minha"}" else "Região: todas",
                     null, onlyMyRegion, onClick = { onlyMyRegion = !onlyMyRegion },
                 )
                 Spacer(Modifier.size(8.dp))
             }
-            item { SideItem("★ Favoritos", watch.favs.count { it.startsWith("live:") }, cat == FAVS, onClick = { cat = FAVS }) }
-            item { SideItem("Todos os canais", visible.count { !it.adult }, cat == ALL, onClick = { cat = ALL }) }
+            item { SideItem("Canais abertos", openChannels.size, cat == OPEN, onClick = { cat = OPEN }) }
+            item { SideItem("Favoritos", watch.favs.count { it.startsWith("live:") }, cat == FAVS, onClick = { cat = FAVS }) }
+            item { SideItem("Todos os canais", shown.size, cat == ALL, onClick = { cat = ALL }) }
+            item {
+                Text("CATEGORIAS", fontSize = 12.sp, color = Muted, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(start = 14.dp, top = 14.dp, bottom = 4.dp))
+            }
             cats.forEach { (c, n) ->
-                item(key = c.id) { SideItem(c.name, n, cat == c.id, onClick = { cat = c.id }) }
+                item(key = c.id) { SideItem(c.name, n, cat == c.id, onClick = { cat = c.id }, onLongClick = { toggleHidden(c.id) }) }
+            }
+            if (onlyMyRegion && otherRegions.isNotEmpty()) item {
+                SideItem("Outras regiões", otherRegions.size, cat == OTHER, onClick = { cat = OTHER })
+            }
+            if (hiddenCats.isNotEmpty()) {
+                item {
+                    SideItem(
+                        if (showHidden) "Esconder ocultas" else "Ocultas (${hiddenCats.size})", null, false,
+                        onClick = { showHidden = !showHidden }, dimmed = true,
+                    )
+                }
+                if (showHidden) hiddenCats.forEach { (c, n) ->
+                    item(key = "h:" + c.id) { SideItem(c.name, n, cat == c.id, onClick = { cat = c.id }, onLongClick = { toggleHidden(c.id) }, dimmed = true) }
+                }
             }
             if (state.channels.any { it.adult }) item {
-                SideItem("🔒 Adultos", null, cat == ADULT, onClick = {
+                SideItem("Adultos (PIN)", null, cat == ADULT, onClick = {
                     cat = ADULT
                     if (!state.adultUnlocked) askPin = true
                 })
@@ -124,9 +163,21 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
 
         Column(Modifier.weight(1f).padding(start = 20.dp, end = 40.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 8.dp)) {
-                Text("${list.size} canais", color = Muted, fontSize = 14.sp)
+                Text(
+                    when (cat) {
+                        OPEN -> "Canais abertos"; OTHER -> "Outras regiões"; FAVS -> "Favoritos"; ALL -> "Todos os canais"
+                        ADULT -> "Adultos"; else -> allCats.firstOrNull { it.first.id == cat }?.first?.name ?: ""
+                    },
+                    color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.SemiBold,
+                )
+                Text("   ${list.size} canais", color = Muted, fontSize = 15.sp)
                 Spacer(Modifier.weight(1f))
-                Text("Segure OK para escolher a qualidade · ▲▼ troca de canal no player", color = Muted, fontSize = 12.sp)
+                Text(
+                    if (cat == OPEN || cat == ALL || cat == FAVS || cat == OTHER || cat == ADULT)
+                        "Segure OK num canal para qualidade e favoritos"
+                    else "Segure OK nesta categoria, na lista à esquerda, para ocultá-la",
+                    color = Muted, fontSize = 13.sp,
+                )
             }
             if (list.isEmpty()) {
                 Text(
@@ -158,6 +209,9 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                                 val e = epg[c.variants.first().streamId]
                                 if (!e.isNullOrBlank()) Text(e, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             }
+                            if (cat == OPEN) OpenTv.network(c.name)?.let {
+                                Text(it, color = Muted, fontSize = 13.sp, modifier = Modifier.padding(end = 8.dp))
+                            }
                             if (fav) Text("★ ", color = Gold, fontSize = 16.sp)
                             c.variants.mapNotNull { it.quality }.distinct().forEach { q ->
                                 Tag(q, Modifier.padding(start = 4.dp), color = if (q == "4K") Accent else Color(0xFF3A4255))
@@ -180,7 +234,15 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
             Column(Modifier.background(Panel, RoundedCornerShape(16.dp)).padding(28.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(c.name, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
                 c.variants.forEachIndexed { vi, v ->
-                    TvButton("▶ ${v.label}", onClick = { chooser = null; Actions.playChannels(ctx, chs, idx, vi) })
+                    TvButton("Assistir · ${v.label}", onClick = { chooser = null; Actions.playChannels(ctx, chs, idx, vi) })
+                }
+                if (OpenTv.network(c.name) == "Globo") {
+                    val isLocal = localGlobo == c.key
+                    TvButton(if (isLocal) "Voltar à Globo automática" else "Usar como minha Globo nos canais abertos", onClick = {
+                        localGlobo = if (isLocal) "" else c.key
+                        app.prefs.localGlobo = localGlobo
+                        chooser = null
+                    })
                 }
                 val favKey = "live:${c.key}"
                 TvButton(if (favKey in watch.favs) "Remover dos favoritos" else "★ Adicionar aos favoritos", onClick = {

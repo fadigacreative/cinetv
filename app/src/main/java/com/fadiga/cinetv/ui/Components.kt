@@ -116,14 +116,17 @@ fun SideItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     onFocus: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
+    dimmed: Boolean = false,
 ) {
     Surface(
         onClick = onClick,
+        onLongClick = onLongClick,
         modifier = modifier.fillMaxWidth().onFocusChanged { if (it.isFocused) onFocus?.invoke() },
         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = if (selected) Accent.copy(alpha = 0.30f) else Color.Transparent,
-            contentColor = if (selected) Color.White else Color(0xFFD5DAE5),
+            contentColor = if (selected) Color.White else if (dimmed) Muted.copy(alpha = 0.6f) else Color(0xFFD5DAE5),
             focusedContainerColor = Color.White,
             focusedContentColor = Color.Black,
         ),

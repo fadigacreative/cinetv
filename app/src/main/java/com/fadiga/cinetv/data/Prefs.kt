@@ -73,6 +73,16 @@ class Prefs(ctx: Context) {
         get() = sp.getFloat("homeMinRating", 6.0f)
         set(v) = sp.edit().putFloat("homeMinRating", v).apply()
 
+    /** canal (key) escolhido como "minha Globo"; vazio = automático */
+    var localGlobo: String
+        get() = str("localGlobo")
+        set(v) = putStr("localGlobo", v)
+
+    /** categorias da TV ao vivo que o usuário ocultou */
+    var hiddenLiveCats: Set<String>
+        get() = sp.getStringSet("hiddenLiveCats", emptySet())?.toSet() ?: emptySet()
+        set(v) = sp.edit().putStringSet("hiddenLiveCats", v).apply()
+
     var pinHash: String
         get() = str("pinHash")
         set(v) = putStr("pinHash", v)

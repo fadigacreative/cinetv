@@ -104,7 +104,8 @@ object DemoData {
         "HBO FHD" to 2, "HBO 2 HD" to 2, "TELECINE PREMIUM FHD" to 2, "TELECINE ACTION FHD" to 2, "WARNER CHANNEL HD" to 2,
         "GLOBONEWS FHD" to 3, "CNN BRASIL FHD" to 3, "CARTOON NETWORK HD" to 4, "DISNEY CHANNEL HD" to 4,
         "DISCOVERY CHANNEL FHD" to 5, "NATIONAL GEOGRAPHIC HD" to 5, "EPTV CAMPINAS HD" to 6, "RBS TV PORTO ALEGRE" to 6,
-        "TV BAHIA SALVADOR HD" to 6, "VENUS XXX" to 7, "PRIVATE HOT" to 7,
+        "TV BAHIA SALVADOR HD" to 6, "GLOBO NORDESTE HD" to 6,
+        "GLOBO CENTRO OESTE HD" to 6, "EPTV RIBEIRAO PRETO HD" to 6, "TV GAZETA HD" to 0, "TV BRASIL HD" to 0, "VENUS XXX" to 7, "PRIVATE HOT" to 7,
     )
 
     fun catalog(): Pair<CatalogCache, Map<String, TmdbInfo>> {

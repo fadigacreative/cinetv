@@ -27,7 +27,8 @@ launch --es tab HOME --es open "'Duna: Parte Dois'"; sleep 8; shot 09-detalhes-d
 key 20; key 20; key 20; shot 09b-detalhes-duna-parecidos 2
 launch --es tab HOME --es open "Interestelar"; sleep 8; shot 10-detalhes-interestelar 3
 
-launch --es tab LIVE; sleep 6; key 20; key 20; key 22; key 20; shot 11-tv-ao-vivo 2
+launch --es tab LIVE; sleep 6; shot 11-tv-ao-vivo-abertos 2
+key 20; key 20; key 20; key 20; shot 11b-tv-ao-vivo-categorias 2
 launch --es tab SEARCH --es query "alien"; sleep 6; shot 12-busca 2
 launch --es tab MOVIES --es section "Adultos"; sleep 6; shot 13-pin-adultos 2
 launch --es tab SETTINGS; sleep 6; shot 14-ajustes 2

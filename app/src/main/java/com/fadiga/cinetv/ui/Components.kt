@@ -2,6 +2,7 @@ package com.fadiga.cinetv.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,6 +50,7 @@ val Bg = Color(0xFF0B0D12)
 val Panel = Color(0xFF151923)
 val Muted = Color(0xFF9AA3B5)
 val Gold = Color(0xFFFFC94D)
+val AccentSoft = Color(0xFFB9A8FF)
 
 private val scheme: ColorScheme = darkColorScheme(
     primary = Accent,
@@ -198,11 +200,11 @@ fun PosterCard(
                 }
             }
         }
-        Spacer(Modifier.height(6.dp))
-        Text(t.displayName, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White)
+        Spacer(Modifier.height(8.dp))
+        Text(t.displayName, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White)
         Text(
             listOfNotNull(t.displayYear?.toString(), t.genres.firstOrNull()).joinToString(" · "),
-            fontSize = 11.sp, color = Muted, maxLines = 1,
+            fontSize = 12.sp, color = Muted, maxLines = 1,
         )
     }
 }
@@ -214,13 +216,12 @@ fun TitleRow(
     onClick: (Title) -> Unit,
     onFocus: (Title) -> Unit = {},
     progressOf: ((Title) -> Float?)? = null,
+    subtitle: String? = null,
+    tag: String? = null,
 ) {
     if (items.isEmpty()) return
-    Column(Modifier.padding(bottom = 18.dp)) {
-        Text(
-            title, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = Color.White,
-            modifier = Modifier.padding(start = 48.dp, bottom = 8.dp),
-        )
+    Column(Modifier.padding(bottom = 22.dp)) {
+        RowHeader(title, subtitle, tag)
         LazyRow(
             contentPadding = PaddingValues(horizontal = 48.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -230,6 +231,34 @@ fun TitleRow(
             }
         }
     }
+}
+
+/** Cabeçalho de fileira: título, selo discreto (ex.: IA) e subtítulo opcional. */
+@Composable
+fun RowHeader(title: String, subtitle: String? = null, tag: String? = null) {
+    Column(Modifier.padding(start = 48.dp, end = 48.dp, bottom = 6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(title, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+            if (tag != null) {
+                Spacer(Modifier.width(10.dp))
+                AiTag(tag)
+            }
+        }
+        if (!subtitle.isNullOrBlank()) {
+            Text(subtitle, fontSize = 14.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 2.dp))
+        }
+    }
+}
+
+/** Selo das funções de IA: contorno fino na cor da marca, sem ícones chamativos. */
+@Composable
+fun AiTag(text: String = "IA") {
+    Box(
+        Modifier.border(BorderStroke(1.dp, Accent.copy(alpha = 0.7f)), RoundedCornerShape(4.dp))
+            .background(Accent.copy(alpha = 0.12f), RoundedCornerShape(4.dp))
+            .padding(horizontal = 6.dp, vertical = 1.dp),
+    ) { Text(text, color = AccentSoft, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.8.sp) }
 }
 
 /** Gradiente para texto sobre imagem de fundo. */

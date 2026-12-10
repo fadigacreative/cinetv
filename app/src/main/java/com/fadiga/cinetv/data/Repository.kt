@@ -573,7 +573,24 @@ class Repository(
             cands.minByOrNull { t -> year?.let { y -> kotlin.math.abs((t.displayYear ?: y) - y) } ?: 0 }
         }.distinct()
 
+    private val aiCache = java.util.concurrent.ConcurrentHashMap<String, Pair<Long, AiResult>>()
+
     suspend fun aiSearch(query: String): AiResult = withContext(Dispatchers.Default) {
+        val ck = norm(query)
+        val now = System.currentTimeMillis()
+        aiCache[ck]?.takeIf { now - it.first < 6 * 3_600_000L }?.let { (_, r) ->
+            // devolve os títulos atualizados (capas/notas podem ter chegado depois)
+            val st = _state.value
+            val byKey = (st.movies + st.series).associateBy { it.key }
+            return@withContext r.copy(titles = r.titles.mapNotNull { byKey[it.key] })
+        }
+        aiSearchRemote(query).also {
+            if (aiCache.size > 40) aiCache.clear()
+            aiCache[ck] = now to it
+        }
+    }
+
+    private suspend fun aiSearchRemote(query: String): AiResult = withContext(Dispatchers.Default) {
         val g = gemini() ?: throw IllegalStateException("Configure a chave do Gemini em Ajustes")
         val st = _state.value
         val all = st.movies + st.series

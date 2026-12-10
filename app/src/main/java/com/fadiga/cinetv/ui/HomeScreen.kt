@@ -44,7 +44,7 @@ import com.fadiga.cinetv.data.RepoState
 import com.fadiga.cinetv.data.Title
 import com.fadiga.cinetv.data.WatchData
 
-private data class HomeRow(val title: String, val items: List<Title>)
+private data class HomeRow(val title: String, val items: List<Title>, val subtitle: String? = null, val tag: String? = null)
 
 @Composable
 fun HomeScreen(state: RepoState, watch: WatchData, onOpen: (Title) -> Unit) {
@@ -71,7 +71,7 @@ fun HomeScreen(state: RepoState, watch: WatchData, onOpen: (Title) -> Unit) {
                 ContinueRow(continueItems, byStream) { focused = it }
             }
             items(rows, key = { it.title }) { r ->
-                TitleRow(r.title, r.items, onClick = onOpen, onFocus = { focused = it })
+                TitleRow(r.title, r.items, onClick = onOpen, onFocus = { focused = it }, subtitle = r.subtitle, tag = r.tag)
             }
             if (rows.isEmpty()) item {
                 Text(
@@ -150,13 +150,24 @@ private fun buildRows(state: RepoState, watch: WatchData, minR: Double): List<Ho
     val rows = mutableListOf<HomeRow>()
     fun add(title: String, l: List<Title>) { if (l.size >= 3) rows += HomeRow(title, l.take(30)) }
 
-    add("✨ Sugestões da IA para você", state.aiPicks)
+    fun fromHistory(h: String): Title? {
+        val id = h.substringAfter(':').toIntOrNull()
+        return (if (h.startsWith("movie")) movies else series).firstOrNull { t -> t.variants.any { it.streamId == id } }
+    }
+    val recent = watch.history.take(6).mapNotNull { fromHistory(it) }.distinct()
+
+    // recomendações da IA (só títulos do catálogo, já casados pelo Repository)
+    if (state.aiPicks.size >= 3) {
+        val basis = recent.take(2).map { it.displayName }
+        rows += HomeRow(
+            "Recomendados para você", state.aiPicks.filter { !it.adult }.take(30),
+            subtitle = if (basis.isNotEmpty()) "Porque você assistiu ${basis.joinToString(" e ")}" else null,
+            tag = "IA",
+        )
+    }
 
     // "Porque você assistiu X" (sem IA, por gêneros e temas)
-    val last = watch.history.firstOrNull()?.let { h ->
-        val id = h.substringAfter(':').toIntOrNull()
-        (if (h.startsWith("movie")) movies else series).firstOrNull { t -> t.variants.any { it.streamId == id } }
-    }
+    val last = recent.firstOrNull()
     if (last != null) add("Porque você assistiu ${last.displayName}", CatalogLogic.similar(last, if (last.kind == com.fadiga.cinetv.data.Kind.MOVIE) movies else series))
 
     add("Lançamentos", CatalogLogic.launches(movies).filter(good).sortedByDescending { it.popularity })

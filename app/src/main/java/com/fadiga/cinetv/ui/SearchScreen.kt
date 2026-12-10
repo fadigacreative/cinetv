@@ -1,6 +1,10 @@
 package com.fadiga.cinetv.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -65,41 +69,51 @@ fun SearchScreen(state: RepoState, onOpen: (Title) -> Unit) {
     }
 
     Column(Modifier.fillMaxSize().padding(horizontal = 48.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp)) {
             OutlinedTextField(
                 value = q,
-                onValueChange = { q = it; lastQuery = it; ai = null; lastAi = null },
+                onValueChange = { q = it; lastQuery = it; ai = null; lastAi = null; aiError = null },
                 singleLine = true,
-                placeholder = { androidx.compose.material3.Text("Título, ator… ou peça à IA: \"ficção dos anos 90 com nota alta\"") },
+                textStyle = androidx.compose.ui.text.TextStyle(fontSize = 18.sp),
+                placeholder = { androidx.compose.material3.Text("Título, ator ou o que você quer assistir", fontSize = 18.sp) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { if (repo.aiAvailable && local.isEmpty()) askAi() }),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = Color.White, unfocusedTextColor = Color.White,
                     focusedBorderColor = Accent, unfocusedBorderColor = Color(0xFF3A4255),
-                    cursorColor = Accent,
+                    cursorColor = Accent, unfocusedPlaceholderColor = Muted, focusedPlaceholderColor = Muted,
                 ),
-                modifier = Modifier.width(720.dp),
+                modifier = Modifier.weight(1f).widthIn(max = 900.dp),
             )
             Spacer(Modifier.width(16.dp))
-            if (repo.aiAvailable) TvButton(if (aiLoading) "Pensando…" else "✨ Perguntar à IA", onClick = { askAi() })
+            if (repo.aiAvailable) TvButton(
+                if (aiLoading) "Analisando o catálogo…" else "Busca inteligente",
+                selected = ai != null,
+                onClick = { if (!aiLoading) askAi() },
+            )
         }
-        aiError?.let { Text(it, color = Color(0xFFFF6B6B), fontSize = 13.sp) }
         val aiRes = ai
         val results = aiRes?.second ?: local
-        if (aiRes != null && aiRes.first.isNotBlank()) {
-            Text("✨ ${aiRes.first}", color = Color(0xFFD5DAE5), fontSize = 15.sp, modifier = Modifier.padding(vertical = 6.dp))
+        when {
+            aiLoading -> AiNote("Procurando no seu catálogo os títulos que combinam com o pedido…")
+            aiError != null -> Text(aiError!!, color = Color(0xFFFF8A80), fontSize = 15.sp, modifier = Modifier.padding(vertical = 6.dp))
+            aiRes != null -> AiNote(
+                aiRes.first.ifBlank { "Seleção feita pela IA." } + "  ·  ${aiRes.second.size} títulos disponíveis no catálogo",
+            )
         }
         if (q.length >= 2 && results.isEmpty() && !aiLoading) {
             Text(
-                if (repo.aiAvailable) "Nada com esse nome. Tente \"Perguntar à IA\"." else "Nada encontrado.",
-                color = Muted, modifier = Modifier.padding(top = 16.dp),
+                if (repo.aiAvailable && aiRes == null) "Nada com esse nome. Use a Busca inteligente para descrever o que procura."
+                else "Nada encontrado no catálogo.",
+                color = Muted, fontSize = 16.sp, modifier = Modifier.padding(top = 16.dp),
             )
         }
         if (q.isBlank()) {
             Text(
-                "Dica: use o microfone do controle para falar. Com a IA você pode pedir coisas como " +
-                    "\"filmes de alienígenas bem avaliados\", \"comédias leves para ver em família\" ou \"séries parecidas com Dark\".",
-                color = Muted, fontSize = 14.sp, modifier = Modifier.padding(top = 12.dp),
+                if (repo.aiAvailable) "Digite ou fale pelo microfone do controle. Na Busca inteligente, descreva o que quer ver: " +
+                    "\"filmes de alienígenas bem avaliados\", \"comédias leves para ver em família\", \"séries parecidas com Dark\"."
+                else "Digite ou fale pelo microfone do controle o nome de um filme, série ou ator.",
+                color = Muted, fontSize = 16.sp, lineHeight = 24.sp, modifier = Modifier.padding(top = 12.dp).widthIn(max = 1000.dp),
             )
         }
         Spacer(Modifier.height(6.dp))
@@ -111,5 +125,20 @@ fun SearchScreen(state: RepoState, onOpen: (Title) -> Unit) {
         ) {
             items(results, key = { it.key }) { t -> PosterCard(t, onClick = { onOpen(t) }, width = 150.dp) }
         }
+    }
+}
+
+/** Faixa discreta com a explicação da IA. */
+@Composable
+private fun AiNote(text: String) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.padding(vertical = 6.dp)
+            .background(Panel, RoundedCornerShape(10.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+    ) {
+        AiTag()
+        Spacer(Modifier.width(12.dp))
+        Text(text, color = Color(0xFFD5DAE5), fontSize = 16.sp, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
     }
 }

@@ -98,6 +98,11 @@ class Prefs(ctx: Context) {
         get() = sp.getStringSet("hiddenCatWords", emptySet())?.toSet() ?: emptySet()
         set(v) = sp.edit().putStringSet("hiddenCatWords", v).apply()
 
+    /** seção adulta (com PIN); por padrão nem aparece */
+    var showAdult: Boolean
+        get() = sp.getBoolean("showAdult", false)
+        set(v) = sp.edit().putBoolean("showAdult", v).apply()
+
     var pinHash: String
         get() = str("pinHash")
         set(v) = putStr("pinHash", v)

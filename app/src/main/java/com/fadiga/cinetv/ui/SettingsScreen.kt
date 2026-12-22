@@ -165,10 +165,17 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                     Text("Vale para filmes, séries e canais. Em TV HD, use HD: a imagem é a mesma e trava menos.", color = Muted, fontSize = 14.sp)
 
                     Section("Conteúdo adulto")
-                    TvButton(if (prefs.pinHash.isBlank()) "Criar PIN" else "Trocar PIN", small = true, onClick = {
-                        if (prefs.pinHash.isBlank()) askNewPin = true else askOldPin = true
-                    })
-                    Text("Canais, filmes e séries adultos ficam escondidos e só aparecem na seção Adultos, com PIN. O bloqueio volta ao sair do app.", color = Muted, fontSize = 14.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        TvButton("Seção adulta: ${if (prefs.showAdult) "visível, com PIN" else "removida"}", small = true, onClick = {
+                            prefs.showAdult = !prefs.showAdult
+                            if (!prefs.showAdult) app.repo.setAdultUnlocked(false)
+                            refresh++
+                        })
+                        if (prefs.showAdult) TvButton(if (prefs.pinHash.isBlank()) "Criar PIN" else "Trocar PIN", small = true, onClick = {
+                            if (prefs.pinHash.isBlank()) askNewPin = true else askOldPin = true
+                        })
+                    }
+                    Text("Vale para filmes, séries e canais. Removida, ela não aparece em nenhum menu nem na busca.", color = Muted, fontSize = 14.sp)
 
                     Spacer(Modifier.height(16.dp))
                     Text("CineTV Lite ${BuildConfig.VERSION_NAME}", color = Muted, fontSize = 14.sp)

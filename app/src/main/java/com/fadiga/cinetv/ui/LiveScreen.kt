@@ -242,7 +242,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                     item(key = "h:" + c.id) { SideItem(c.name, n, cat == c.id, onClick = { cat = c.id }, onLongClick = { toggleHidden(c.id) }, dimmed = true) }
                 }
             }
-            if (state.channels.any { it.adult }) item {
+            if (app.prefs.showAdult && state.channels.any { it.adult }) item {
                 SideItem("Adultos (PIN)", null, cat == ADULT, onClick = {
                     cat = ADULT
                     if (!state.adultUnlocked) askPin = true

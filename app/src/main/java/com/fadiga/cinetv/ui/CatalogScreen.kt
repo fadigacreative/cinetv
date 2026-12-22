@@ -75,7 +75,7 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Card)
             add(RECENT to "Recentes")
             all.filter { !it.adult }.forEach { add(it.id to it.name) }
             val adult = all.filter { it.adult }
-            if (adult.isNotEmpty()) {
+            if (adult.isNotEmpty() && repo.prefs.showAdult) {
                 if (state.adultUnlocked) adult.forEach { add(it.id to it.name) } else add(ADULT to "Adultos (PIN)")
             }
         }

@@ -29,7 +29,7 @@ key $DOWN $DOWN $OK; sleep 28; key $BACK $BACK; shot 08-serie-depois-do-episodio
 key $UP $UP $UP $RIGHT $OK; shot 08b-temporada-2 2
 adb shell am force-stop $PKG
 adb shell am start -W -n $ACT --es tab MOVIES | grep TotalTime; shot 09-reabriu-filmes 3
-for i in $(seq 1 20); do adb shell input keyevent $DOWN; done; shot 10-fim-das-categorias 2; key $OK; shot 11-pin-adulto 2
+for i in $(seq 1 20); do adb shell input keyevent $DOWN; done; shot 10-fim-das-categorias 2; key $OK; shot 11-sem-secao-adulta 2
 adb shell am force-stop $PKG
 adb shell am start -W -n $ACT --es tab LIVE | grep TotalTime
 shot 14-canais 5; mem "canais"

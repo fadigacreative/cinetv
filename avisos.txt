@@ -1,0 +1,5 @@
+12-22 17:57:40.118   153   153 I lowmemorykiller: Kill 'com.android.tv.provision' (1182), uid 10051, oom_adj 965 to free 45808kB; reason: device is in direct reclaim and thrashing (108%)
+12-22 17:57:46.017   153   153 I lowmemorykiller: Kill 'com.android.keychain' (1401), uid 1000, oom_adj 965 to free 23372kB; reason: device is in direct reclaim and thrashing (129%)
+12-22 17:57:50.297   153   153 I lowmemorykiller: Kill 'com.android.localtransport' (1886), uid 1000, oom_adj 965 to free 22264kB; reason: device is in direct reclaim and thrashing (129%)
+12-22 17:57:54.609   153   153 I lowmemorykiller: Kill 'com.android.externalstorage' (1933), uid 10029, oom_adj 975 to free 21432kB; reason: device is in direct reclaim and thrashing (103%)
+12-22 18:02:02.292  6909  6909 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.

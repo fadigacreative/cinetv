@@ -1,0 +1,415 @@
++ date
+Tue Dec 22 17:57:41 UTC 2026
++ adb shell am start -W -n com.fadiga.cinetv.lite/com.fadiga.cinetv.ui.MainActivity --es server http://10.0.2.2:8080 --es tab MOVIES
++ grep -E 'TotalTime|Status'
+Status: ok
+TotalTime: 756
++ sleep 5
++ key 20 20 23
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ shot 01-categoria-antes-da-lista 3
++ sleep 3
++ adb exec-out screencap -p
++ sleep 60
++ mem 'filmes, lista completa'
++ echo '== filmes, lista completa'
+== filmes, lista completa
++ adb shell dumpsys -t 30 meminfo com.fadiga.cinetv.lite
++ grep -E 'TOTAL|Java Heap|Native Heap|Graphics'
++ head -6
+  Native Heap    20220    19244      968   100875    20660   204344    84543   109840
+        TOTAL   156524    25180    10828   115654   156524   221086    92914   118211
+           Java Heap:     5172                          15068
+         Native Heap:    19244                          20660
+            Graphics:        0                              0
+           TOTAL PSS:   156524            TOTAL RSS:    78024       TOTAL SWAP PSS:   115654
++ key 20
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ shot 02-categoria-acao 2
++ sleep 2
++ adb exec-out screencap -p
++ key 23
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ shot 03-filme 4
++ sleep 4
++ adb exec-out screencap -p
++ key 23
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ sleep 32
++ mem 'tocando filme'
++ echo '== tocando filme'
+== tocando filme
++ adb shell dumpsys -t 30 meminfo com.fadiga.cinetv.lite
++ grep -E 'TOTAL|Java Heap|Native Heap|Graphics'
++ head -6
+  Native Heap    38225    37320      896    24184    38664   186120    54910   121323
+        TOTAL    99562    51012    16216    24818    99562   201519    62610   129022
+           Java Heap:    12592                          24624
+         Native Heap:    37320                          38664
+            Graphics:        0                              0
+           TOTAL PSS:    99562            TOTAL RSS:   118772       TOTAL SWAP PSS:    24818
++ key 4 4
++ for k in "$@"
++ adb shell input keyevent 4
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 4
++ sleep 0.6
++ shot 04-filme-continuar 2
++ sleep 2
++ adb exec-out screencap -p
++ key 4
++ for k in "$@"
++ adb shell input keyevent 4
++ sleep 0.6
++ shot 05-voltou-na-capa 2
++ sleep 2
++ adb exec-out screencap -p
++ key 21 20 23
++ for k in "$@"
++ adb shell input keyevent 21
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ shot 06-outra-categoria 3
++ sleep 3
++ adb exec-out screencap -p
++ key 4
++ for k in "$@"
++ adb shell input keyevent 4
++ sleep 0.6
++ shot 06b-lobby-de-filmes 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell am force-stop com.fadiga.cinetv.lite
++ adb shell am start -W -n com.fadiga.cinetv.lite/com.fadiga.cinetv.ui.MainActivity --es tab SERIES
++ grep TotalTime
+TotalTime: 516
++ sleep 5
++ key 20 23
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ sleep 3
++ key 22 23
++ for k in "$@"
++ adb shell input keyevent 22
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ shot 07-serie 4
++ sleep 4
++ adb exec-out screencap -p
++ key 20 20 23
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ sleep 28
++ key 4 4
++ for k in "$@"
++ adb shell input keyevent 4
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 4
++ sleep 0.6
++ shot 08-serie-depois-do-episodio 2
++ sleep 2
++ adb exec-out screencap -p
++ key 19 19 19 22 23
++ for k in "$@"
++ adb shell input keyevent 19
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 19
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 19
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 22
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ shot 08b-temporada-2 2
++ sleep 2
++ adb exec-out screencap -p
++ adb shell am force-stop com.fadiga.cinetv.lite
++ adb shell am start -W -n com.fadiga.cinetv.lite/com.fadiga.cinetv.ui.MainActivity --es tab MOVIES
++ grep TotalTime
+TotalTime: 655
++ shot 09-reabriu-filmes 3
++ sleep 3
++ adb exec-out screencap -p
+++ seq 1 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ for i in $(seq 1 20)
++ adb shell input keyevent 20
++ shot 10-fim-das-categorias 2
++ sleep 2
++ adb exec-out screencap -p
++ key 23
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ shot 11-sem-secao-adulta 2
++ sleep 2
++ adb exec-out screencap -p
++ adb shell am force-stop com.fadiga.cinetv.lite
++ adb shell am start -W -n com.fadiga.cinetv.lite/com.fadiga.cinetv.ui.MainActivity --es tab LIVE
++ grep TotalTime
+TotalTime: 467
++ shot 14-canais 5
++ sleep 5
++ adb exec-out screencap -p
++ mem canais
++ echo '== canais'
+== canais
++ grep -E 'TOTAL|Java Heap|Native Heap|Graphics'
++ head -6
++ adb shell dumpsys -t 30 meminfo com.fadiga.cinetv.lite
+  Native Heap    42057    41888       32       37    42640    58376    45251     2604
+        TOTAL    91435    50044    14188      251    91435    70058    51092     8445
+           Java Heap:     5356                          15364
+         Native Heap:    41888                          42640
+            Graphics:        0                              0
+           TOTAL PSS:    91435            TOTAL RSS:   164596       TOTAL SWAP PSS:      251
++ key 20
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ shot 15-canais-foco 1
++ sleep 1
++ adb exec-out screencap -p
++ key 23
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ shot 16-tocando-canal 6
++ sleep 6
++ adb exec-out screencap -p
++ key 20
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ shot 17-trocou-canal 4
++ sleep 4
++ adb exec-out screencap -p
++ key 4
++ for k in "$@"
++ adb shell input keyevent 4
++ sleep 0.6
++ shot 18-voltou-canais 2
++ sleep 2
++ adb exec-out screencap -p
++ adb shell input keyevent --longpress 23
++ shot 18b-opcoes-do-canal 2
++ sleep 2
++ adb exec-out screencap -p
++ key 20 20 20 20 20 20 20 23
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 20
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ shot 18c-canal-ocultado 2
++ sleep 2
++ adb exec-out screencap -p
++ F=/sdcard/Android/media/com.fadiga.cinetv.lite
++ adb pull /sdcard/Android/media/com.fadiga.cinetv.lite/canais.txt out/canais.txt
+/sdcard/Android/media/com.fadiga.cinetv.lite/canais.txt: 1 file pulled, 0 skipped. 84.8 MB/s (124290 bytes in 0.001s)
++ head -5 out/canais.txt
+1	eptv campinas	EPTV Campinas	HD,FHD,SD,4K	Canais Abertos
+2	sbt	SBT	HD,FHD,SD,4K	Canais Abertos
+3	record	Record	HD,FHD,SD,4K	Canais Abertos
+4	band sp	Band SP	HD,FHD,SD,4K	Canais Abertos
+5	redetv	RedeTV	HD,FHD,SD,4K	Canais Abertos
++ sed -n '1p;4p' out/canais.txt
++ cut -f2
++ echo cat:infantil
++ grep -c Infantil out/canais.txt
+440
++ cat /tmp/ocultos.txt
+eptv campinas
+band sp
+cat:infantil
++ adb shell am force-stop com.fadiga.cinetv.lite
++ adb push /tmp/ocultos.txt /sdcard/Android/media/com.fadiga.cinetv.lite/ocultos.txt
+/tmp/ocultos.txt: 1 file pushed, 0 skipped. 0.9 MB/s (35 bytes in 0.000s)
++ adb shell am start -W -n com.fadiga.cinetv.lite/com.fadiga.cinetv.ui.MainActivity --es tab LIVE
++ grep TotalTime
+TotalTime: 442
++ shot 18d-ocultos-pelo-pc 5
++ sleep 5
++ adb exec-out screencap -p
++ adb shell am force-stop com.fadiga.cinetv.lite
++ adb shell am start -W -n com.fadiga.cinetv.lite/com.fadiga.cinetv.ui.MainActivity --es tab SEARCH --es query ''\''cidade azul'\'''
++ grep TotalTime
+TotalTime: 436
++ shot 19-busca 5
++ sleep 5
++ adb exec-out screencap -p
++ adb shell am force-stop com.fadiga.cinetv.lite
++ grep TotalTime
++ adb shell am start -W -n com.fadiga.cinetv.lite/com.fadiga.cinetv.ui.MainActivity --es tab SETTINGS
+TotalTime: 649
++ shot 20-ajustes 4
++ sleep 4
++ adb exec-out screencap -p
++ adb shell am force-stop com.fadiga.cinetv.lite
++ adb shell am start -W -n com.fadiga.cinetv.lite/com.fadiga.cinetv.ui.MainActivity
++ grep TotalTime
+TotalTime: 460
++ shot 22-lobby 3
++ sleep 3
++ adb exec-out screencap -p
++ key 22 23
++ for k in "$@"
++ adb shell input keyevent 22
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ sleep 3
++ key 22 22
++ for k in "$@"
++ adb shell input keyevent 22
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 22
++ sleep 0.6
++ shot 23-lobby-abre-filmes 1
++ sleep 1
++ adb exec-out screencap -p
++ key 4
++ for k in "$@"
++ adb shell input keyevent 4
++ sleep 0.6
++ shot 24-voltar-vai-pro-lobby 1
++ sleep 1
++ adb exec-out screencap -p
++ key 21 23
++ for k in "$@"
++ adb shell input keyevent 21
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ shot 25-lobby-abre-tv 3
++ sleep 3
++ adb exec-out screencap -p
++ key 23
++ for k in "$@"
++ adb shell input keyevent 23
++ sleep 0.6
++ sleep 5
++ key 4 4
++ for k in "$@"
++ adb shell input keyevent 4
++ sleep 0.6
++ for k in "$@"
++ adb shell input keyevent 4
++ sleep 0.6
++ shot 26-canal-e-voltar 1
++ sleep 1
++ adb exec-out screencap -p
++ key 4
++ for k in "$@"
++ adb shell input keyevent 4
++ sleep 0.6
++ shot 27-confirma-saida 1
++ sleep 1
++ adb exec-out screencap -p
++ adb shell am force-stop com.fadiga.cinetv.lite
++ adb shell pm clear com.fadiga.cinetv.lite
+Success
++ adb shell am start -W -n com.fadiga.cinetv.lite/com.fadiga.cinetv.ui.MainActivity
++ grep TotalTime
+TotalTime: 467
++ shot 21-primeiro-uso 4
++ sleep 4
++ adb exec-out screencap -p

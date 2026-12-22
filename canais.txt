@@ -1,0 +1,3081 @@
+1	eptv campinas	EPTV Campinas	HD,FHD,SD,4K	Canais Abertos
+2	sbt	SBT	HD,FHD,SD,4K	Canais Abertos
+3	record	Record	HD,FHD,SD,4K	Canais Abertos
+4	band sp	Band SP	HD,FHD,SD,4K	Canais Abertos
+5	redetv	RedeTV	HD,FHD,SD,4K	Canais Abertos
+6	tv cultura	TV Cultura	HD,FHD,SD,4K	Canais Abertos
+7	hbo	HBO	HD,FHD,SD,4K	Filmes e Séries
+8	hbo 2	HBO 2	HD,FHD,SD,4K	Esportes
+9	telecine action	Telecine Action	HD,FHD,SD,4K	Notícias
+10	globonews	GloboNews	HD,FHD,SD,4K	Filmes e Séries
+11	cnn brasil	CNN Brasil	HD,FHD,SD,4K	Infantil
+12	sportv	SporTV	HD,FHD,SD,4K	Infantil
+13	espn	ESPN	HD,FHD,SD,4K	Filmes e Séries
+14	discovery	Discovery	HD,FHD,SD,4K	Esportes
+15	multishow	Multishow	HD,FHD,SD,4K	Esportes
+16	cartoon network	Cartoon Network	HD,FHD,SD,4K	Notícias
+17	canal 0	Canal 0	HD	Filmes e Séries
+18	canal 1	Canal 1	HD	Esportes
+19	canal 2	Canal 2	HD	Notícias
+20	canal 3	Canal 3	HD	Infantil
+21	canal 4	Canal 4	HD	Documentários
+22	canal 8	Canal 8	HD	Filmes e Séries
+23	canal 9	Canal 9	HD	Esportes
+24	canal 10	Canal 10	HD	Notícias
+25	canal 11	Canal 11	HD	Infantil
+26	canal 12	Canal 12	HD	Documentários
+27	canal 16	Canal 16	HD	Filmes e Séries
+28	canal 17	Canal 17	HD	Esportes
+29	canal 18	Canal 18	HD	Notícias
+30	canal 19	Canal 19	HD	Infantil
+31	canal 20	Canal 20	HD	Documentários
+32	canal 24	Canal 24	HD	Filmes e Séries
+33	canal 25	Canal 25	HD	Esportes
+34	canal 26	Canal 26	HD	Notícias
+35	canal 27	Canal 27	HD	Infantil
+36	canal 28	Canal 28	HD	Documentários
+37	canal 32	Canal 32	HD	Filmes e Séries
+38	canal 33	Canal 33	HD	Esportes
+39	canal 34	Canal 34	HD	Notícias
+40	canal 35	Canal 35	HD	Infantil
+41	canal 36	Canal 36	HD	Documentários
+42	canal 40	Canal 40	HD	Filmes e Séries
+43	canal 41	Canal 41	HD	Esportes
+44	canal 42	Canal 42	HD	Notícias
+45	canal 43	Canal 43	HD	Infantil
+46	canal 44	Canal 44	HD	Documentários
+47	canal 48	Canal 48	HD	Filmes e Séries
+48	canal 49	Canal 49	HD	Esportes
+49	canal 50	Canal 50	HD	Notícias
+50	canal 51	Canal 51	HD	Infantil
+51	canal 52	Canal 52	HD	Documentários
+52	canal 56	Canal 56	HD	Filmes e Séries
+53	canal 57	Canal 57	HD	Esportes
+54	canal 58	Canal 58	HD	Notícias
+55	canal 59	Canal 59	HD	Infantil
+56	canal 60	Canal 60	HD	Documentários
+57	canal 64	Canal 64	HD	Filmes e Séries
+58	canal 65	Canal 65	HD	Esportes
+59	canal 66	Canal 66	HD	Notícias
+60	canal 67	Canal 67	HD	Infantil
+61	canal 68	Canal 68	HD	Documentários
+62	canal 72	Canal 72	HD	Filmes e Séries
+63	canal 73	Canal 73	HD	Esportes
+64	canal 74	Canal 74	HD	Notícias
+65	canal 75	Canal 75	HD	Infantil
+66	canal 76	Canal 76	HD	Documentários
+67	canal 80	Canal 80	HD	Filmes e Séries
+68	canal 81	Canal 81	HD	Esportes
+69	canal 82	Canal 82	HD	Notícias
+70	canal 83	Canal 83	HD	Infantil
+71	canal 84	Canal 84	HD	Documentários
+72	canal 88	Canal 88	HD	Filmes e Séries
+73	canal 89	Canal 89	HD	Esportes
+74	canal 90	Canal 90	HD	Notícias
+75	canal 91	Canal 91	HD	Infantil
+76	canal 92	Canal 92	HD	Documentários
+77	canal 96	Canal 96	HD	Filmes e Séries
+78	canal 97	Canal 97	HD	Esportes
+79	canal 98	Canal 98	HD	Notícias
+80	canal 99	Canal 99	HD	Infantil
+81	canal 100	Canal 100	HD	Documentários
+82	canal 104	Canal 104	HD	Filmes e Séries
+83	canal 105	Canal 105	HD	Esportes
+84	canal 106	Canal 106	HD	Notícias
+85	canal 107	Canal 107	HD	Infantil
+86	canal 108	Canal 108	HD	Documentários
+87	canal 112	Canal 112	HD	Filmes e Séries
+88	canal 113	Canal 113	HD	Esportes
+89	canal 114	Canal 114	HD	Notícias
+90	canal 115	Canal 115	HD	Infantil
+91	canal 116	Canal 116	HD	Documentários
+92	canal 120	Canal 120	HD	Filmes e Séries
+93	canal 121	Canal 121	HD	Esportes
+94	canal 122	Canal 122	HD	Notícias
+95	canal 123	Canal 123	HD	Infantil
+96	canal 124	Canal 124	HD	Documentários
+97	canal 128	Canal 128	HD	Filmes e Séries
+98	canal 129	Canal 129	HD	Esportes
+99	canal 130	Canal 130	HD	Notícias
+100	canal 131	Canal 131	HD	Infantil
+101	canal 132	Canal 132	HD	Documentários
+102	canal 136	Canal 136	HD	Filmes e Séries
+103	canal 137	Canal 137	HD	Esportes
+104	canal 138	Canal 138	HD	Notícias
+105	canal 139	Canal 139	HD	Infantil
+106	canal 140	Canal 140	HD	Documentários
+107	canal 144	Canal 144	HD	Filmes e Séries
+108	canal 145	Canal 145	HD	Esportes
+109	canal 146	Canal 146	HD	Notícias
+110	canal 147	Canal 147	HD	Infantil
+111	canal 148	Canal 148	HD	Documentários
+112	canal 152	Canal 152	HD	Filmes e Séries
+113	canal 153	Canal 153	HD	Esportes
+114	canal 154	Canal 154	HD	Notícias
+115	canal 155	Canal 155	HD	Infantil
+116	canal 156	Canal 156	HD	Documentários
+117	canal 160	Canal 160	HD	Filmes e Séries
+118	canal 161	Canal 161	HD	Esportes
+119	canal 162	Canal 162	HD	Notícias
+120	canal 163	Canal 163	HD	Infantil
+121	canal 164	Canal 164	HD	Documentários
+122	canal 168	Canal 168	HD	Filmes e Séries
+123	canal 169	Canal 169	HD	Esportes
+124	canal 170	Canal 170	HD	Notícias
+125	canal 171	Canal 171	HD	Infantil
+126	canal 172	Canal 172	HD	Documentários
+127	canal 176	Canal 176	HD	Filmes e Séries
+128	canal 177	Canal 177	HD	Esportes
+129	canal 178	Canal 178	HD	Notícias
+130	canal 179	Canal 179	HD	Infantil
+131	canal 180	Canal 180	HD	Documentários
+132	canal 184	Canal 184	HD	Filmes e Séries
+133	canal 185	Canal 185	HD	Esportes
+134	canal 186	Canal 186	HD	Notícias
+135	canal 187	Canal 187	HD	Infantil
+136	canal 188	Canal 188	HD	Documentários
+137	canal 192	Canal 192	HD	Filmes e Séries
+138	canal 193	Canal 193	HD	Esportes
+139	canal 194	Canal 194	HD	Notícias
+140	canal 195	Canal 195	HD	Infantil
+141	canal 196	Canal 196	HD	Documentários
+142	canal 200	Canal 200	HD	Filmes e Séries
+143	canal 201	Canal 201	HD	Esportes
+144	canal 202	Canal 202	HD	Notícias
+145	canal 203	Canal 203	HD	Infantil
+146	canal 204	Canal 204	HD	Documentários
+147	canal 208	Canal 208	HD	Filmes e Séries
+148	canal 209	Canal 209	HD	Esportes
+149	canal 210	Canal 210	HD	Notícias
+150	canal 211	Canal 211	HD	Infantil
+151	canal 212	Canal 212	HD	Documentários
+152	canal 216	Canal 216	HD	Filmes e Séries
+153	canal 217	Canal 217	HD	Esportes
+154	canal 218	Canal 218	HD	Notícias
+155	canal 219	Canal 219	HD	Infantil
+156	canal 220	Canal 220	HD	Documentários
+157	canal 224	Canal 224	HD	Filmes e Séries
+158	canal 225	Canal 225	HD	Esportes
+159	canal 226	Canal 226	HD	Notícias
+160	canal 227	Canal 227	HD	Infantil
+161	canal 228	Canal 228	HD	Documentários
+162	canal 232	Canal 232	HD	Filmes e Séries
+163	canal 233	Canal 233	HD	Esportes
+164	canal 234	Canal 234	HD	Notícias
+165	canal 235	Canal 235	HD	Infantil
+166	canal 236	Canal 236	HD	Documentários
+167	canal 240	Canal 240	HD	Filmes e Séries
+168	canal 241	Canal 241	HD	Esportes
+169	canal 242	Canal 242	HD	Notícias
+170	canal 243	Canal 243	HD	Infantil
+171	canal 244	Canal 244	HD	Documentários
+172	canal 248	Canal 248	HD	Filmes e Séries
+173	canal 249	Canal 249	HD	Esportes
+174	canal 250	Canal 250	HD	Notícias
+175	canal 251	Canal 251	HD	Infantil
+176	canal 252	Canal 252	HD	Documentários
+177	canal 256	Canal 256	HD	Filmes e Séries
+178	canal 257	Canal 257	HD	Esportes
+179	canal 258	Canal 258	HD	Notícias
+180	canal 259	Canal 259	HD	Infantil
+181	canal 260	Canal 260	HD	Documentários
+182	canal 264	Canal 264	HD	Filmes e Séries
+183	canal 265	Canal 265	HD	Esportes
+184	canal 266	Canal 266	HD	Notícias
+185	canal 267	Canal 267	HD	Infantil
+186	canal 268	Canal 268	HD	Documentários
+187	canal 272	Canal 272	HD	Filmes e Séries
+188	canal 273	Canal 273	HD	Esportes
+189	canal 274	Canal 274	HD	Notícias
+190	canal 275	Canal 275	HD	Infantil
+191	canal 276	Canal 276	HD	Documentários
+192	canal 280	Canal 280	HD	Filmes e Séries
+193	canal 281	Canal 281	HD	Esportes
+194	canal 282	Canal 282	HD	Notícias
+195	canal 283	Canal 283	HD	Infantil
+196	canal 284	Canal 284	HD	Documentários
+197	canal 288	Canal 288	HD	Filmes e Séries
+198	canal 289	Canal 289	HD	Esportes
+199	canal 290	Canal 290	HD	Notícias
+200	canal 291	Canal 291	HD	Infantil
+201	canal 292	Canal 292	HD	Documentários
+202	canal 296	Canal 296	HD	Filmes e Séries
+203	canal 297	Canal 297	HD	Esportes
+204	canal 298	Canal 298	HD	Notícias
+205	canal 299	Canal 299	HD	Infantil
+206	canal 300	Canal 300	HD	Documentários
+207	canal 304	Canal 304	HD	Filmes e Séries
+208	canal 305	Canal 305	HD	Esportes
+209	canal 306	Canal 306	HD	Notícias
+210	canal 307	Canal 307	HD	Infantil
+211	canal 308	Canal 308	HD	Documentários
+212	canal 312	Canal 312	HD	Filmes e Séries
+213	canal 313	Canal 313	HD	Esportes
+214	canal 314	Canal 314	HD	Notícias
+215	canal 315	Canal 315	HD	Infantil
+216	canal 316	Canal 316	HD	Documentários
+217	canal 320	Canal 320	HD	Filmes e Séries
+218	canal 321	Canal 321	HD	Esportes
+219	canal 322	Canal 322	HD	Notícias
+220	canal 323	Canal 323	HD	Infantil
+221	canal 324	Canal 324	HD	Documentários
+222	canal 328	Canal 328	HD	Filmes e Séries
+223	canal 329	Canal 329	HD	Esportes
+224	canal 330	Canal 330	HD	Notícias
+225	canal 331	Canal 331	HD	Infantil
+226	canal 332	Canal 332	HD	Documentários
+227	canal 336	Canal 336	HD	Filmes e Séries
+228	canal 337	Canal 337	HD	Esportes
+229	canal 338	Canal 338	HD	Notícias
+230	canal 339	Canal 339	HD	Infantil
+231	canal 340	Canal 340	HD	Documentários
+232	canal 344	Canal 344	HD	Filmes e Séries
+233	canal 345	Canal 345	HD	Esportes
+234	canal 346	Canal 346	HD	Notícias
+235	canal 347	Canal 347	HD	Infantil
+236	canal 348	Canal 348	HD	Documentários
+237	canal 352	Canal 352	HD	Filmes e Séries
+238	canal 353	Canal 353	HD	Esportes
+239	canal 354	Canal 354	HD	Notícias
+240	canal 355	Canal 355	HD	Infantil
+241	canal 356	Canal 356	HD	Documentários
+242	canal 360	Canal 360	HD	Filmes e Séries
+243	canal 361	Canal 361	HD	Esportes
+244	canal 362	Canal 362	HD	Notícias
+245	canal 363	Canal 363	HD	Infantil
+246	canal 364	Canal 364	HD	Documentários
+247	canal 368	Canal 368	HD	Filmes e Séries
+248	canal 369	Canal 369	HD	Esportes
+249	canal 370	Canal 370	HD	Notícias
+250	canal 371	Canal 371	HD	Infantil
+251	canal 372	Canal 372	HD	Documentários
+252	canal 376	Canal 376	HD	Filmes e Séries
+253	canal 377	Canal 377	HD	Esportes
+254	canal 378	Canal 378	HD	Notícias
+255	canal 379	Canal 379	HD	Infantil
+256	canal 380	Canal 380	HD	Documentários
+257	canal 384	Canal 384	HD	Filmes e Séries
+258	canal 385	Canal 385	HD	Esportes
+259	canal 386	Canal 386	HD	Notícias
+260	canal 387	Canal 387	HD	Infantil
+261	canal 388	Canal 388	HD	Documentários
+262	canal 392	Canal 392	HD	Filmes e Séries
+263	canal 393	Canal 393	HD	Esportes
+264	canal 394	Canal 394	HD	Notícias
+265	canal 395	Canal 395	HD	Infantil
+266	canal 396	Canal 396	HD	Documentários
+267	canal 400	Canal 400	HD	Filmes e Séries
+268	canal 401	Canal 401	HD	Esportes
+269	canal 402	Canal 402	HD	Notícias
+270	canal 403	Canal 403	HD	Infantil
+271	canal 404	Canal 404	HD	Documentários
+272	canal 408	Canal 408	HD	Filmes e Séries
+273	canal 409	Canal 409	HD	Esportes
+274	canal 410	Canal 410	HD	Notícias
+275	canal 411	Canal 411	HD	Infantil
+276	canal 412	Canal 412	HD	Documentários
+277	canal 416	Canal 416	HD	Filmes e Séries
+278	canal 417	Canal 417	HD	Esportes
+279	canal 418	Canal 418	HD	Notícias
+280	canal 419	Canal 419	HD	Infantil
+281	canal 420	Canal 420	HD	Documentários
+282	canal 424	Canal 424	HD	Filmes e Séries
+283	canal 425	Canal 425	HD	Esportes
+284	canal 426	Canal 426	HD	Notícias
+285	canal 427	Canal 427	HD	Infantil
+286	canal 428	Canal 428	HD	Documentários
+287	canal 432	Canal 432	HD	Filmes e Séries
+288	canal 433	Canal 433	HD	Esportes
+289	canal 434	Canal 434	HD	Notícias
+290	canal 435	Canal 435	HD	Infantil
+291	canal 436	Canal 436	HD	Documentários
+292	canal 440	Canal 440	HD	Filmes e Séries
+293	canal 441	Canal 441	HD	Esportes
+294	canal 442	Canal 442	HD	Notícias
+295	canal 443	Canal 443	HD	Infantil
+296	canal 444	Canal 444	HD	Documentários
+297	canal 448	Canal 448	HD	Filmes e Séries
+298	canal 449	Canal 449	HD	Esportes
+299	canal 450	Canal 450	HD	Notícias
+300	canal 451	Canal 451	HD	Infantil
+301	canal 452	Canal 452	HD	Documentários
+302	canal 456	Canal 456	HD	Filmes e Séries
+303	canal 457	Canal 457	HD	Esportes
+304	canal 458	Canal 458	HD	Notícias
+305	canal 459	Canal 459	HD	Infantil
+306	canal 460	Canal 460	HD	Documentários
+307	canal 464	Canal 464	HD	Filmes e Séries
+308	canal 465	Canal 465	HD	Esportes
+309	canal 466	Canal 466	HD	Notícias
+310	canal 467	Canal 467	HD	Infantil
+311	canal 468	Canal 468	HD	Documentários
+312	canal 472	Canal 472	HD	Filmes e Séries
+313	canal 473	Canal 473	HD	Esportes
+314	canal 474	Canal 474	HD	Notícias
+315	canal 475	Canal 475	HD	Infantil
+316	canal 476	Canal 476	HD	Documentários
+317	canal 480	Canal 480	HD	Filmes e Séries
+318	canal 481	Canal 481	HD	Esportes
+319	canal 482	Canal 482	HD	Notícias
+320	canal 483	Canal 483	HD	Infantil
+321	canal 484	Canal 484	HD	Documentários
+322	canal 488	Canal 488	HD	Filmes e Séries
+323	canal 489	Canal 489	HD	Esportes
+324	canal 490	Canal 490	HD	Notícias
+325	canal 491	Canal 491	HD	Infantil
+326	canal 492	Canal 492	HD	Documentários
+327	canal 496	Canal 496	HD	Filmes e Séries
+328	canal 497	Canal 497	HD	Esportes
+329	canal 498	Canal 498	HD	Notícias
+330	canal 499	Canal 499	HD	Infantil
+331	canal 500	Canal 500	HD	Documentários
+332	canal 504	Canal 504	HD	Filmes e Séries
+333	canal 505	Canal 505	HD	Esportes
+334	canal 506	Canal 506	HD	Notícias
+335	canal 507	Canal 507	HD	Infantil
+336	canal 508	Canal 508	HD	Documentários
+337	canal 512	Canal 512	HD	Filmes e Séries
+338	canal 513	Canal 513	HD	Esportes
+339	canal 514	Canal 514	HD	Notícias
+340	canal 515	Canal 515	HD	Infantil
+341	canal 516	Canal 516	HD	Documentários
+342	canal 520	Canal 520	HD	Filmes e Séries
+343	canal 521	Canal 521	HD	Esportes
+344	canal 522	Canal 522	HD	Notícias
+345	canal 523	Canal 523	HD	Infantil
+346	canal 524	Canal 524	HD	Documentários
+347	canal 528	Canal 528	HD	Filmes e Séries
+348	canal 529	Canal 529	HD	Esportes
+349	canal 530	Canal 530	HD	Notícias
+350	canal 531	Canal 531	HD	Infantil
+351	canal 532	Canal 532	HD	Documentários
+352	canal 536	Canal 536	HD	Filmes e Séries
+353	canal 537	Canal 537	HD	Esportes
+354	canal 538	Canal 538	HD	Notícias
+355	canal 539	Canal 539	HD	Infantil
+356	canal 540	Canal 540	HD	Documentários
+357	canal 544	Canal 544	HD	Filmes e Séries
+358	canal 545	Canal 545	HD	Esportes
+359	canal 546	Canal 546	HD	Notícias
+360	canal 547	Canal 547	HD	Infantil
+361	canal 548	Canal 548	HD	Documentários
+362	canal 552	Canal 552	HD	Filmes e Séries
+363	canal 553	Canal 553	HD	Esportes
+364	canal 554	Canal 554	HD	Notícias
+365	canal 555	Canal 555	HD	Infantil
+366	canal 556	Canal 556	HD	Documentários
+367	canal 560	Canal 560	HD	Filmes e Séries
+368	canal 561	Canal 561	HD	Esportes
+369	canal 562	Canal 562	HD	Notícias
+370	canal 563	Canal 563	HD	Infantil
+371	canal 564	Canal 564	HD	Documentários
+372	canal 568	Canal 568	HD	Filmes e Séries
+373	canal 569	Canal 569	HD	Esportes
+374	canal 570	Canal 570	HD	Notícias
+375	canal 571	Canal 571	HD	Infantil
+376	canal 572	Canal 572	HD	Documentários
+377	canal 576	Canal 576	HD	Filmes e Séries
+378	canal 577	Canal 577	HD	Esportes
+379	canal 578	Canal 578	HD	Notícias
+380	canal 579	Canal 579	HD	Infantil
+381	canal 580	Canal 580	HD	Documentários
+382	canal 584	Canal 584	HD	Filmes e Séries
+383	canal 585	Canal 585	HD	Esportes
+384	canal 586	Canal 586	HD	Notícias
+385	canal 587	Canal 587	HD	Infantil
+386	canal 588	Canal 588	HD	Documentários
+387	canal 592	Canal 592	HD	Filmes e Séries
+388	canal 593	Canal 593	HD	Esportes
+389	canal 594	Canal 594	HD	Notícias
+390	canal 595	Canal 595	HD	Infantil
+391	canal 596	Canal 596	HD	Documentários
+392	canal 600	Canal 600	HD	Filmes e Séries
+393	canal 601	Canal 601	HD	Esportes
+394	canal 602	Canal 602	HD	Notícias
+395	canal 603	Canal 603	HD	Infantil
+396	canal 604	Canal 604	HD	Documentários
+397	canal 608	Canal 608	HD	Filmes e Séries
+398	canal 609	Canal 609	HD	Esportes
+399	canal 610	Canal 610	HD	Notícias
+400	canal 611	Canal 611	HD	Infantil
+401	canal 612	Canal 612	HD	Documentários
+402	canal 616	Canal 616	HD	Filmes e Séries
+403	canal 617	Canal 617	HD	Esportes
+404	canal 618	Canal 618	HD	Notícias
+405	canal 619	Canal 619	HD	Infantil
+406	canal 620	Canal 620	HD	Documentários
+407	canal 624	Canal 624	HD	Filmes e Séries
+408	canal 625	Canal 625	HD	Esportes
+409	canal 626	Canal 626	HD	Notícias
+410	canal 627	Canal 627	HD	Infantil
+411	canal 628	Canal 628	HD	Documentários
+412	canal 632	Canal 632	HD	Filmes e Séries
+413	canal 633	Canal 633	HD	Esportes
+414	canal 634	Canal 634	HD	Notícias
+415	canal 635	Canal 635	HD	Infantil
+416	canal 636	Canal 636	HD	Documentários
+417	canal 640	Canal 640	HD	Filmes e Séries
+418	canal 641	Canal 641	HD	Esportes
+419	canal 642	Canal 642	HD	Notícias
+420	canal 643	Canal 643	HD	Infantil
+421	canal 644	Canal 644	HD	Documentários
+422	canal 648	Canal 648	HD	Filmes e Séries
+423	canal 649	Canal 649	HD	Esportes
+424	canal 650	Canal 650	HD	Notícias
+425	canal 651	Canal 651	HD	Infantil
+426	canal 652	Canal 652	HD	Documentários
+427	canal 656	Canal 656	HD	Filmes e Séries
+428	canal 657	Canal 657	HD	Esportes
+429	canal 658	Canal 658	HD	Notícias
+430	canal 659	Canal 659	HD	Infantil
+431	canal 660	Canal 660	HD	Documentários
+432	canal 664	Canal 664	HD	Filmes e Séries
+433	canal 665	Canal 665	HD	Esportes
+434	canal 666	Canal 666	HD	Notícias
+435	canal 667	Canal 667	HD	Infantil
+436	canal 668	Canal 668	HD	Documentários
+437	canal 672	Canal 672	HD	Filmes e Séries
+438	canal 673	Canal 673	HD	Esportes
+439	canal 674	Canal 674	HD	Notícias
+440	canal 675	Canal 675	HD	Infantil
+441	canal 676	Canal 676	HD	Documentários
+442	canal 680	Canal 680	HD	Filmes e Séries
+443	canal 681	Canal 681	HD	Esportes
+444	canal 682	Canal 682	HD	Notícias
+445	canal 683	Canal 683	HD	Infantil
+446	canal 684	Canal 684	HD	Documentários
+447	canal 688	Canal 688	HD	Filmes e Séries
+448	canal 689	Canal 689	HD	Esportes
+449	canal 690	Canal 690	HD	Notícias
+450	canal 691	Canal 691	HD	Infantil
+451	canal 692	Canal 692	HD	Documentários
+452	canal 696	Canal 696	HD	Filmes e Séries
+453	canal 697	Canal 697	HD	Esportes
+454	canal 698	Canal 698	HD	Notícias
+455	canal 699	Canal 699	HD	Infantil
+456	canal 700	Canal 700	HD	Documentários
+457	canal 704	Canal 704	HD	Filmes e Séries
+458	canal 705	Canal 705	HD	Esportes
+459	canal 706	Canal 706	HD	Notícias
+460	canal 707	Canal 707	HD	Infantil
+461	canal 708	Canal 708	HD	Documentários
+462	canal 712	Canal 712	HD	Filmes e Séries
+463	canal 713	Canal 713	HD	Esportes
+464	canal 714	Canal 714	HD	Notícias
+465	canal 715	Canal 715	HD	Infantil
+466	canal 716	Canal 716	HD	Documentários
+467	canal 720	Canal 720	HD	Filmes e Séries
+468	canal 721	Canal 721	HD	Esportes
+469	canal 722	Canal 722	HD	Notícias
+470	canal 723	Canal 723	HD	Infantil
+471	canal 724	Canal 724	HD	Documentários
+472	canal 728	Canal 728	HD	Filmes e Séries
+473	canal 729	Canal 729	HD	Esportes
+474	canal 730	Canal 730	HD	Notícias
+475	canal 731	Canal 731	HD	Infantil
+476	canal 732	Canal 732	HD	Documentários
+477	canal 736	Canal 736	HD	Filmes e Séries
+478	canal 737	Canal 737	HD	Esportes
+479	canal 738	Canal 738	HD	Notícias
+480	canal 739	Canal 739	HD	Infantil
+481	canal 740	Canal 740	HD	Documentários
+482	canal 744	Canal 744	HD	Filmes e Séries
+483	canal 745	Canal 745	HD	Esportes
+484	canal 746	Canal 746	HD	Notícias
+485	canal 747	Canal 747	HD	Infantil
+486	canal 748	Canal 748	HD	Documentários
+487	canal 752	Canal 752	HD	Filmes e Séries
+488	canal 753	Canal 753	HD	Esportes
+489	canal 754	Canal 754	HD	Notícias
+490	canal 755	Canal 755	HD	Infantil
+491	canal 756	Canal 756	HD	Documentários
+492	canal 760	Canal 760	HD	Filmes e Séries
+493	canal 761	Canal 761	HD	Esportes
+494	canal 762	Canal 762	HD	Notícias
+495	canal 763	Canal 763	HD	Infantil
+496	canal 764	Canal 764	HD	Documentários
+497	canal 768	Canal 768	HD	Filmes e Séries
+498	canal 769	Canal 769	HD	Esportes
+499	canal 770	Canal 770	HD	Notícias
+500	canal 771	Canal 771	HD	Infantil
+501	canal 772	Canal 772	HD	Documentários
+502	canal 776	Canal 776	HD	Filmes e Séries
+503	canal 777	Canal 777	HD	Esportes
+504	canal 778	Canal 778	HD	Notícias
+505	canal 779	Canal 779	HD	Infantil
+506	canal 780	Canal 780	HD	Documentários
+507	canal 784	Canal 784	HD	Filmes e Séries
+508	canal 785	Canal 785	HD	Esportes
+509	canal 786	Canal 786	HD	Notícias
+510	canal 787	Canal 787	HD	Infantil
+511	canal 788	Canal 788	HD	Documentários
+512	canal 792	Canal 792	HD	Filmes e Séries
+513	canal 793	Canal 793	HD	Esportes
+514	canal 794	Canal 794	HD	Notícias
+515	canal 795	Canal 795	HD	Infantil
+516	canal 796	Canal 796	HD	Documentários
+517	canal 800	Canal 800	HD	Filmes e Séries
+518	canal 801	Canal 801	HD	Esportes
+519	canal 802	Canal 802	HD	Notícias
+520	canal 803	Canal 803	HD	Infantil
+521	canal 804	Canal 804	HD	Documentários
+522	canal 808	Canal 808	HD	Filmes e Séries
+523	canal 809	Canal 809	HD	Esportes
+524	canal 810	Canal 810	HD	Notícias
+525	canal 811	Canal 811	HD	Infantil
+526	canal 812	Canal 812	HD	Documentários
+527	canal 816	Canal 816	HD	Filmes e Séries
+528	canal 817	Canal 817	HD	Esportes
+529	canal 818	Canal 818	HD	Notícias
+530	canal 819	Canal 819	HD	Infantil
+531	canal 820	Canal 820	HD	Documentários
+532	canal 824	Canal 824	HD	Filmes e Séries
+533	canal 825	Canal 825	HD	Esportes
+534	canal 826	Canal 826	HD	Notícias
+535	canal 827	Canal 827	HD	Infantil
+536	canal 828	Canal 828	HD	Documentários
+537	canal 832	Canal 832	HD	Filmes e Séries
+538	canal 833	Canal 833	HD	Esportes
+539	canal 834	Canal 834	HD	Notícias
+540	canal 835	Canal 835	HD	Infantil
+541	canal 836	Canal 836	HD	Documentários
+542	canal 840	Canal 840	HD	Filmes e Séries
+543	canal 841	Canal 841	HD	Esportes
+544	canal 842	Canal 842	HD	Notícias
+545	canal 843	Canal 843	HD	Infantil
+546	canal 844	Canal 844	HD	Documentários
+547	canal 848	Canal 848	HD	Filmes e Séries
+548	canal 849	Canal 849	HD	Esportes
+549	canal 850	Canal 850	HD	Notícias
+550	canal 851	Canal 851	HD	Infantil
+551	canal 852	Canal 852	HD	Documentários
+552	canal 856	Canal 856	HD	Filmes e Séries
+553	canal 857	Canal 857	HD	Esportes
+554	canal 858	Canal 858	HD	Notícias
+555	canal 859	Canal 859	HD	Infantil
+556	canal 860	Canal 860	HD	Documentários
+557	canal 864	Canal 864	HD	Filmes e Séries
+558	canal 865	Canal 865	HD	Esportes
+559	canal 866	Canal 866	HD	Notícias
+560	canal 867	Canal 867	HD	Infantil
+561	canal 868	Canal 868	HD	Documentários
+562	canal 872	Canal 872	HD	Filmes e Séries
+563	canal 873	Canal 873	HD	Esportes
+564	canal 874	Canal 874	HD	Notícias
+565	canal 875	Canal 875	HD	Infantil
+566	canal 876	Canal 876	HD	Documentários
+567	canal 880	Canal 880	HD	Filmes e Séries
+568	canal 881	Canal 881	HD	Esportes
+569	canal 882	Canal 882	HD	Notícias
+570	canal 883	Canal 883	HD	Infantil
+571	canal 884	Canal 884	HD	Documentários
+572	canal 888	Canal 888	HD	Filmes e Séries
+573	canal 889	Canal 889	HD	Esportes
+574	canal 890	Canal 890	HD	Notícias
+575	canal 891	Canal 891	HD	Infantil
+576	canal 892	Canal 892	HD	Documentários
+577	canal 896	Canal 896	HD	Filmes e Séries
+578	canal 897	Canal 897	HD	Esportes
+579	canal 898	Canal 898	HD	Notícias
+580	canal 899	Canal 899	HD	Infantil
+581	canal 900	Canal 900	HD	Documentários
+582	canal 904	Canal 904	HD	Filmes e Séries
+583	canal 905	Canal 905	HD	Esportes
+584	canal 906	Canal 906	HD	Notícias
+585	canal 907	Canal 907	HD	Infantil
+586	canal 908	Canal 908	HD	Documentários
+587	canal 912	Canal 912	HD	Filmes e Séries
+588	canal 913	Canal 913	HD	Esportes
+589	canal 914	Canal 914	HD	Notícias
+590	canal 915	Canal 915	HD	Infantil
+591	canal 916	Canal 916	HD	Documentários
+592	canal 920	Canal 920	HD	Filmes e Séries
+593	canal 921	Canal 921	HD	Esportes
+594	canal 922	Canal 922	HD	Notícias
+595	canal 923	Canal 923	HD	Infantil
+596	canal 924	Canal 924	HD	Documentários
+597	canal 928	Canal 928	HD	Filmes e Séries
+598	canal 929	Canal 929	HD	Esportes
+599	canal 930	Canal 930	HD	Notícias
+600	canal 931	Canal 931	HD	Infantil
+601	canal 932	Canal 932	HD	Documentários
+602	canal 936	Canal 936	HD	Filmes e Séries
+603	canal 937	Canal 937	HD	Esportes
+604	canal 938	Canal 938	HD	Notícias
+605	canal 939	Canal 939	HD	Infantil
+606	canal 940	Canal 940	HD	Documentários
+607	canal 944	Canal 944	HD	Filmes e Séries
+608	canal 945	Canal 945	HD	Esportes
+609	canal 946	Canal 946	HD	Notícias
+610	canal 947	Canal 947	HD	Infantil
+611	canal 948	Canal 948	HD	Documentários
+612	canal 952	Canal 952	HD	Filmes e Séries
+613	canal 953	Canal 953	HD	Esportes
+614	canal 954	Canal 954	HD	Notícias
+615	canal 955	Canal 955	HD	Infantil
+616	canal 956	Canal 956	HD	Documentários
+617	canal 960	Canal 960	HD	Filmes e Séries
+618	canal 961	Canal 961	HD	Esportes
+619	canal 962	Canal 962	HD	Notícias
+620	canal 963	Canal 963	HD	Infantil
+621	canal 964	Canal 964	HD	Documentários
+622	canal 968	Canal 968	HD	Filmes e Séries
+623	canal 969	Canal 969	HD	Esportes
+624	canal 970	Canal 970	HD	Notícias
+625	canal 971	Canal 971	HD	Infantil
+626	canal 972	Canal 972	HD	Documentários
+627	canal 976	Canal 976	HD	Filmes e Séries
+628	canal 977	Canal 977	HD	Esportes
+629	canal 978	Canal 978	HD	Notícias
+630	canal 979	Canal 979	HD	Infantil
+631	canal 980	Canal 980	HD	Documentários
+632	canal 984	Canal 984	HD	Filmes e Séries
+633	canal 985	Canal 985	HD	Esportes
+634	canal 986	Canal 986	HD	Notícias
+635	canal 987	Canal 987	HD	Infantil
+636	canal 988	Canal 988	HD	Documentários
+637	canal 992	Canal 992	HD	Filmes e Séries
+638	canal 993	Canal 993	HD	Esportes
+639	canal 994	Canal 994	HD	Notícias
+640	canal 995	Canal 995	HD	Infantil
+641	canal 996	Canal 996	HD	Documentários
+642	canal 1000	Canal 1000	HD	Filmes e Séries
+643	canal 1001	Canal 1001	HD	Esportes
+644	canal 1002	Canal 1002	HD	Notícias
+645	canal 1003	Canal 1003	HD	Infantil
+646	canal 1004	Canal 1004	HD	Documentários
+647	canal 1008	Canal 1008	HD	Filmes e Séries
+648	canal 1009	Canal 1009	HD	Esportes
+649	canal 1010	Canal 1010	HD	Notícias
+650	canal 1011	Canal 1011	HD	Infantil
+651	canal 1012	Canal 1012	HD	Documentários
+652	canal 1016	Canal 1016	HD	Filmes e Séries
+653	canal 1017	Canal 1017	HD	Esportes
+654	canal 1018	Canal 1018	HD	Notícias
+655	canal 1019	Canal 1019	HD	Infantil
+656	canal 1020	Canal 1020	HD	Documentários
+657	canal 1024	Canal 1024	HD	Filmes e Séries
+658	canal 1025	Canal 1025	HD	Esportes
+659	canal 1026	Canal 1026	HD	Notícias
+660	canal 1027	Canal 1027	HD	Infantil
+661	canal 1028	Canal 1028	HD	Documentários
+662	canal 1032	Canal 1032	HD	Filmes e Séries
+663	canal 1033	Canal 1033	HD	Esportes
+664	canal 1034	Canal 1034	HD	Notícias
+665	canal 1035	Canal 1035	HD	Infantil
+666	canal 1036	Canal 1036	HD	Documentários
+667	canal 1040	Canal 1040	HD	Filmes e Séries
+668	canal 1041	Canal 1041	HD	Esportes
+669	canal 1042	Canal 1042	HD	Notícias
+670	canal 1043	Canal 1043	HD	Infantil
+671	canal 1044	Canal 1044	HD	Documentários
+672	canal 1048	Canal 1048	HD	Filmes e Séries
+673	canal 1049	Canal 1049	HD	Esportes
+674	canal 1050	Canal 1050	HD	Notícias
+675	canal 1051	Canal 1051	HD	Infantil
+676	canal 1052	Canal 1052	HD	Documentários
+677	canal 1056	Canal 1056	HD	Filmes e Séries
+678	canal 1057	Canal 1057	HD	Esportes
+679	canal 1058	Canal 1058	HD	Notícias
+680	canal 1059	Canal 1059	HD	Infantil
+681	canal 1060	Canal 1060	HD	Documentários
+682	canal 1064	Canal 1064	HD	Filmes e Séries
+683	canal 1065	Canal 1065	HD	Esportes
+684	canal 1066	Canal 1066	HD	Notícias
+685	canal 1067	Canal 1067	HD	Infantil
+686	canal 1068	Canal 1068	HD	Documentários
+687	canal 1072	Canal 1072	HD	Filmes e Séries
+688	canal 1073	Canal 1073	HD	Esportes
+689	canal 1074	Canal 1074	HD	Notícias
+690	canal 1075	Canal 1075	HD	Infantil
+691	canal 1076	Canal 1076	HD	Documentários
+692	canal 1080	Canal 1080	FHD	Filmes e Séries
+693	canal 1081	Canal 1081	HD	Esportes
+694	canal 1082	Canal 1082	HD	Notícias
+695	canal 1083	Canal 1083	HD	Infantil
+696	canal 1084	Canal 1084	HD	Documentários
+697	canal 1088	Canal 1088	HD	Filmes e Séries
+698	canal 1089	Canal 1089	HD	Esportes
+699	canal 1090	Canal 1090	HD	Notícias
+700	canal 1091	Canal 1091	HD	Infantil
+701	canal 1092	Canal 1092	HD	Documentários
+702	canal 1096	Canal 1096	HD	Filmes e Séries
+703	canal 1097	Canal 1097	HD	Esportes
+704	canal 1098	Canal 1098	HD	Notícias
+705	canal 1099	Canal 1099	HD	Infantil
+706	canal 1100	Canal 1100	HD	Documentários
+707	canal 1104	Canal 1104	HD	Filmes e Séries
+708	canal 1105	Canal 1105	HD	Esportes
+709	canal 1106	Canal 1106	HD	Notícias
+710	canal 1107	Canal 1107	HD	Infantil
+711	canal 1108	Canal 1108	HD	Documentários
+712	canal 1112	Canal 1112	HD	Filmes e Séries
+713	canal 1113	Canal 1113	HD	Esportes
+714	canal 1114	Canal 1114	HD	Notícias
+715	canal 1115	Canal 1115	HD	Infantil
+716	canal 1116	Canal 1116	HD	Documentários
+717	canal 1120	Canal 1120	HD	Filmes e Séries
+718	canal 1121	Canal 1121	HD	Esportes
+719	canal 1122	Canal 1122	HD	Notícias
+720	canal 1123	Canal 1123	HD	Infantil
+721	canal 1124	Canal 1124	HD	Documentários
+722	canal 1128	Canal 1128	HD	Filmes e Séries
+723	canal 1129	Canal 1129	HD	Esportes
+724	canal 1130	Canal 1130	HD	Notícias
+725	canal 1131	Canal 1131	HD	Infantil
+726	canal 1132	Canal 1132	HD	Documentários
+727	canal 1136	Canal 1136	HD	Filmes e Séries
+728	canal 1137	Canal 1137	HD	Esportes
+729	canal 1138	Canal 1138	HD	Notícias
+730	canal 1139	Canal 1139	HD	Infantil
+731	canal 1140	Canal 1140	HD	Documentários
+732	canal 1144	Canal 1144	HD	Filmes e Séries
+733	canal 1145	Canal 1145	HD	Esportes
+734	canal 1146	Canal 1146	HD	Notícias
+735	canal 1147	Canal 1147	HD	Infantil
+736	canal 1148	Canal 1148	HD	Documentários
+737	canal 1152	Canal 1152	HD	Filmes e Séries
+738	canal 1153	Canal 1153	HD	Esportes
+739	canal 1154	Canal 1154	HD	Notícias
+740	canal 1155	Canal 1155	HD	Infantil
+741	canal 1156	Canal 1156	HD	Documentários
+742	canal 1160	Canal 1160	HD	Filmes e Séries
+743	canal 1161	Canal 1161	HD	Esportes
+744	canal 1162	Canal 1162	HD	Notícias
+745	canal 1163	Canal 1163	HD	Infantil
+746	canal 1164	Canal 1164	HD	Documentários
+747	canal 1168	Canal 1168	HD	Filmes e Séries
+748	canal 1169	Canal 1169	HD	Esportes
+749	canal 1170	Canal 1170	HD	Notícias
+750	canal 1171	Canal 1171	HD	Infantil
+751	canal 1172	Canal 1172	HD	Documentários
+752	canal 1176	Canal 1176	HD	Filmes e Séries
+753	canal 1177	Canal 1177	HD	Esportes
+754	canal 1178	Canal 1178	HD	Notícias
+755	canal 1179	Canal 1179	HD	Infantil
+756	canal 1180	Canal 1180	HD	Documentários
+757	canal 1184	Canal 1184	HD	Filmes e Séries
+758	canal 1185	Canal 1185	HD	Esportes
+759	canal 1186	Canal 1186	HD	Notícias
+760	canal 1187	Canal 1187	HD	Infantil
+761	canal 1188	Canal 1188	HD	Documentários
+762	canal 1192	Canal 1192	HD	Filmes e Séries
+763	canal 1193	Canal 1193	HD	Esportes
+764	canal 1194	Canal 1194	HD	Notícias
+765	canal 1195	Canal 1195	HD	Infantil
+766	canal 1196	Canal 1196	HD	Documentários
+767	canal 1200	Canal 1200	HD	Filmes e Séries
+768	canal 1201	Canal 1201	HD	Esportes
+769	canal 1202	Canal 1202	HD	Notícias
+770	canal 1203	Canal 1203	HD	Infantil
+771	canal 1204	Canal 1204	HD	Documentários
+772	canal 1208	Canal 1208	HD	Filmes e Séries
+773	canal 1209	Canal 1209	HD	Esportes
+774	canal 1210	Canal 1210	HD	Notícias
+775	canal 1211	Canal 1211	HD	Infantil
+776	canal 1212	Canal 1212	HD	Documentários
+777	canal 1216	Canal 1216	HD	Filmes e Séries
+778	canal 1217	Canal 1217	HD	Esportes
+779	canal 1218	Canal 1218	HD	Notícias
+780	canal 1219	Canal 1219	HD	Infantil
+781	canal 1220	Canal 1220	HD	Documentários
+782	canal 1224	Canal 1224	HD	Filmes e Séries
+783	canal 1225	Canal 1225	HD	Esportes
+784	canal 1226	Canal 1226	HD	Notícias
+785	canal 1227	Canal 1227	HD	Infantil
+786	canal 1228	Canal 1228	HD	Documentários
+787	canal 1232	Canal 1232	HD	Filmes e Séries
+788	canal 1233	Canal 1233	HD	Esportes
+789	canal 1234	Canal 1234	HD	Notícias
+790	canal 1235	Canal 1235	HD	Infantil
+791	canal 1236	Canal 1236	HD	Documentários
+792	canal 1240	Canal 1240	HD	Filmes e Séries
+793	canal 1241	Canal 1241	HD	Esportes
+794	canal 1242	Canal 1242	HD	Notícias
+795	canal 1243	Canal 1243	HD	Infantil
+796	canal 1244	Canal 1244	HD	Documentários
+797	canal 1248	Canal 1248	HD	Filmes e Séries
+798	canal 1249	Canal 1249	HD	Esportes
+799	canal 1250	Canal 1250	HD	Notícias
+800	canal 1251	Canal 1251	HD	Infantil
+801	canal 1252	Canal 1252	HD	Documentários
+802	canal 1256	Canal 1256	HD	Filmes e Séries
+803	canal 1257	Canal 1257	HD	Esportes
+804	canal 1258	Canal 1258	HD	Notícias
+805	canal 1259	Canal 1259	HD	Infantil
+806	canal 1260	Canal 1260	HD	Documentários
+807	canal 1264	Canal 1264	HD	Filmes e Séries
+808	canal 1265	Canal 1265	HD	Esportes
+809	canal 1266	Canal 1266	HD	Notícias
+810	canal 1267	Canal 1267	HD	Infantil
+811	canal 1268	Canal 1268	HD	Documentários
+812	canal 1272	Canal 1272	HD	Filmes e Séries
+813	canal 1273	Canal 1273	HD	Esportes
+814	canal 1274	Canal 1274	HD	Notícias
+815	canal 1275	Canal 1275	HD	Infantil
+816	canal 1276	Canal 1276	HD	Documentários
+817	canal 1280	Canal 1280	HD	Filmes e Séries
+818	canal 1281	Canal 1281	HD	Esportes
+819	canal 1282	Canal 1282	HD	Notícias
+820	canal 1283	Canal 1283	HD	Infantil
+821	canal 1284	Canal 1284	HD	Documentários
+822	canal 1288	Canal 1288	HD	Filmes e Séries
+823	canal 1289	Canal 1289	HD	Esportes
+824	canal 1290	Canal 1290	HD	Notícias
+825	canal 1291	Canal 1291	HD	Infantil
+826	canal 1292	Canal 1292	HD	Documentários
+827	canal 1296	Canal 1296	HD	Filmes e Séries
+828	canal 1297	Canal 1297	HD	Esportes
+829	canal 1298	Canal 1298	HD	Notícias
+830	canal 1299	Canal 1299	HD	Infantil
+831	canal 1300	Canal 1300	HD	Documentários
+832	canal 1304	Canal 1304	HD	Filmes e Séries
+833	canal 1305	Canal 1305	HD	Esportes
+834	canal 1306	Canal 1306	HD	Notícias
+835	canal 1307	Canal 1307	HD	Infantil
+836	canal 1308	Canal 1308	HD	Documentários
+837	canal 1312	Canal 1312	HD	Filmes e Séries
+838	canal 1313	Canal 1313	HD	Esportes
+839	canal 1314	Canal 1314	HD	Notícias
+840	canal 1315	Canal 1315	HD	Infantil
+841	canal 1316	Canal 1316	HD	Documentários
+842	canal 1320	Canal 1320	HD	Filmes e Séries
+843	canal 1321	Canal 1321	HD	Esportes
+844	canal 1322	Canal 1322	HD	Notícias
+845	canal 1323	Canal 1323	HD	Infantil
+846	canal 1324	Canal 1324	HD	Documentários
+847	canal 1328	Canal 1328	HD	Filmes e Séries
+848	canal 1329	Canal 1329	HD	Esportes
+849	canal 1330	Canal 1330	HD	Notícias
+850	canal 1331	Canal 1331	HD	Infantil
+851	canal 1332	Canal 1332	HD	Documentários
+852	canal 1336	Canal 1336	HD	Filmes e Séries
+853	canal 1337	Canal 1337	HD	Esportes
+854	canal 1338	Canal 1338	HD	Notícias
+855	canal 1339	Canal 1339	HD	Infantil
+856	canal 1340	Canal 1340	HD	Documentários
+857	canal 1344	Canal 1344	HD	Filmes e Séries
+858	canal 1345	Canal 1345	HD	Esportes
+859	canal 1346	Canal 1346	HD	Notícias
+860	canal 1347	Canal 1347	HD	Infantil
+861	canal 1348	Canal 1348	HD	Documentários
+862	canal 1352	Canal 1352	HD	Filmes e Séries
+863	canal 1353	Canal 1353	HD	Esportes
+864	canal 1354	Canal 1354	HD	Notícias
+865	canal 1355	Canal 1355	HD	Infantil
+866	canal 1356	Canal 1356	HD	Documentários
+867	canal 1360	Canal 1360	HD	Filmes e Séries
+868	canal 1361	Canal 1361	HD	Esportes
+869	canal 1362	Canal 1362	HD	Notícias
+870	canal 1363	Canal 1363	HD	Infantil
+871	canal 1364	Canal 1364	HD	Documentários
+872	canal 1368	Canal 1368	HD	Filmes e Séries
+873	canal 1369	Canal 1369	HD	Esportes
+874	canal 1370	Canal 1370	HD	Notícias
+875	canal 1371	Canal 1371	HD	Infantil
+876	canal 1372	Canal 1372	HD	Documentários
+877	canal 1376	Canal 1376	HD	Filmes e Séries
+878	canal 1377	Canal 1377	HD	Esportes
+879	canal 1378	Canal 1378	HD	Notícias
+880	canal 1379	Canal 1379	HD	Infantil
+881	canal 1380	Canal 1380	HD	Documentários
+882	canal 1384	Canal 1384	HD	Filmes e Séries
+883	canal 1385	Canal 1385	HD	Esportes
+884	canal 1386	Canal 1386	HD	Notícias
+885	canal 1387	Canal 1387	HD	Infantil
+886	canal 1388	Canal 1388	HD	Documentários
+887	canal 1392	Canal 1392	HD	Filmes e Séries
+888	canal 1393	Canal 1393	HD	Esportes
+889	canal 1394	Canal 1394	HD	Notícias
+890	canal 1395	Canal 1395	HD	Infantil
+891	canal 1396	Canal 1396	HD	Documentários
+892	canal 1400	Canal 1400	HD	Filmes e Séries
+893	canal 1401	Canal 1401	HD	Esportes
+894	canal 1402	Canal 1402	HD	Notícias
+895	canal 1403	Canal 1403	HD	Infantil
+896	canal 1404	Canal 1404	HD	Documentários
+897	canal 1408	Canal 1408	HD	Filmes e Séries
+898	canal 1409	Canal 1409	HD	Esportes
+899	canal 1410	Canal 1410	HD	Notícias
+900	canal 1411	Canal 1411	HD	Infantil
+901	canal 1412	Canal 1412	HD	Documentários
+902	canal 1416	Canal 1416	HD	Filmes e Séries
+903	canal 1417	Canal 1417	HD	Esportes
+904	canal 1418	Canal 1418	HD	Notícias
+905	canal 1419	Canal 1419	HD	Infantil
+906	canal 1420	Canal 1420	HD	Documentários
+907	canal 1424	Canal 1424	HD	Filmes e Séries
+908	canal 1425	Canal 1425	HD	Esportes
+909	canal 1426	Canal 1426	HD	Notícias
+910	canal 1427	Canal 1427	HD	Infantil
+911	canal 1428	Canal 1428	HD	Documentários
+912	canal 1432	Canal 1432	HD	Filmes e Séries
+913	canal 1433	Canal 1433	HD	Esportes
+914	canal 1434	Canal 1434	HD	Notícias
+915	canal 1435	Canal 1435	HD	Infantil
+916	canal 1436	Canal 1436	HD	Documentários
+917	canal 1440	Canal 1440	HD	Filmes e Séries
+918	canal 1441	Canal 1441	HD	Esportes
+919	canal 1442	Canal 1442	HD	Notícias
+920	canal 1443	Canal 1443	HD	Infantil
+921	canal 1444	Canal 1444	HD	Documentários
+922	canal 1448	Canal 1448	HD	Filmes e Séries
+923	canal 1449	Canal 1449	HD	Esportes
+924	canal 1450	Canal 1450	HD	Notícias
+925	canal 1451	Canal 1451	HD	Infantil
+926	canal 1452	Canal 1452	HD	Documentários
+927	canal 1456	Canal 1456	HD	Filmes e Séries
+928	canal 1457	Canal 1457	HD	Esportes
+929	canal 1458	Canal 1458	HD	Notícias
+930	canal 1459	Canal 1459	HD	Infantil
+931	canal 1460	Canal 1460	HD	Documentários
+932	canal 1464	Canal 1464	HD	Filmes e Séries
+933	canal 1465	Canal 1465	HD	Esportes
+934	canal 1466	Canal 1466	HD	Notícias
+935	canal 1467	Canal 1467	HD	Infantil
+936	canal 1468	Canal 1468	HD	Documentários
+937	canal 1472	Canal 1472	HD	Filmes e Séries
+938	canal 1473	Canal 1473	HD	Esportes
+939	canal 1474	Canal 1474	HD	Notícias
+940	canal 1475	Canal 1475	HD	Infantil
+941	canal 1476	Canal 1476	HD	Documentários
+942	canal 1480	Canal 1480	HD	Filmes e Séries
+943	canal 1481	Canal 1481	HD	Esportes
+944	canal 1482	Canal 1482	HD	Notícias
+945	canal 1483	Canal 1483	HD	Infantil
+946	canal 1484	Canal 1484	HD	Documentários
+947	canal 1488	Canal 1488	HD	Filmes e Séries
+948	canal 1489	Canal 1489	HD	Esportes
+949	canal 1490	Canal 1490	HD	Notícias
+950	canal 1491	Canal 1491	HD	Infantil
+951	canal 1492	Canal 1492	HD	Documentários
+952	canal 1496	Canal 1496	HD	Filmes e Séries
+953	canal 1497	Canal 1497	HD	Esportes
+954	canal 1498	Canal 1498	HD	Notícias
+955	canal 1499	Canal 1499	HD	Infantil
+956	canal 1500	Canal 1500	HD	Documentários
+957	canal 1504	Canal 1504	HD	Filmes e Séries
+958	canal 1505	Canal 1505	HD	Esportes
+959	canal 1506	Canal 1506	HD	Notícias
+960	canal 1507	Canal 1507	HD	Infantil
+961	canal 1508	Canal 1508	HD	Documentários
+962	canal 1512	Canal 1512	HD	Filmes e Séries
+963	canal 1513	Canal 1513	HD	Esportes
+964	canal 1514	Canal 1514	HD	Notícias
+965	canal 1515	Canal 1515	HD	Infantil
+966	canal 1516	Canal 1516	HD	Documentários
+967	canal 1520	Canal 1520	HD	Filmes e Séries
+968	canal 1521	Canal 1521	HD	Esportes
+969	canal 1522	Canal 1522	HD	Notícias
+970	canal 1523	Canal 1523	HD	Infantil
+971	canal 1524	Canal 1524	HD	Documentários
+972	canal 1528	Canal 1528	HD	Filmes e Séries
+973	canal 1529	Canal 1529	HD	Esportes
+974	canal 1530	Canal 1530	HD	Notícias
+975	canal 1531	Canal 1531	HD	Infantil
+976	canal 1532	Canal 1532	HD	Documentários
+977	canal 1536	Canal 1536	HD	Filmes e Séries
+978	canal 1537	Canal 1537	HD	Esportes
+979	canal 1538	Canal 1538	HD	Notícias
+980	canal 1539	Canal 1539	HD	Infantil
+981	canal 1540	Canal 1540	HD	Documentários
+982	canal 1544	Canal 1544	HD	Filmes e Séries
+983	canal 1545	Canal 1545	HD	Esportes
+984	canal 1546	Canal 1546	HD	Notícias
+985	canal 1547	Canal 1547	HD	Infantil
+986	canal 1548	Canal 1548	HD	Documentários
+987	canal 1552	Canal 1552	HD	Filmes e Séries
+988	canal 1553	Canal 1553	HD	Esportes
+989	canal 1554	Canal 1554	HD	Notícias
+990	canal 1555	Canal 1555	HD	Infantil
+991	canal 1556	Canal 1556	HD	Documentários
+992	canal 1560	Canal 1560	HD	Filmes e Séries
+993	canal 1561	Canal 1561	HD	Esportes
+994	canal 1562	Canal 1562	HD	Notícias
+995	canal 1563	Canal 1563	HD	Infantil
+996	canal 1564	Canal 1564	HD	Documentários
+997	canal 1568	Canal 1568	HD	Filmes e Séries
+998	canal 1569	Canal 1569	HD	Esportes
+999	canal 1570	Canal 1570	HD	Notícias
+1000	canal 1571	Canal 1571	HD	Infantil
+1001	canal 1572	Canal 1572	HD	Documentários
+1002	canal 1576	Canal 1576	HD	Filmes e Séries
+1003	canal 1577	Canal 1577	HD	Esportes
+1004	canal 1578	Canal 1578	HD	Notícias
+1005	canal 1579	Canal 1579	HD	Infantil
+1006	canal 1580	Canal 1580	HD	Documentários
+1007	canal 1584	Canal 1584	HD	Filmes e Séries
+1008	canal 1585	Canal 1585	HD	Esportes
+1009	canal 1586	Canal 1586	HD	Notícias
+1010	canal 1587	Canal 1587	HD	Infantil
+1011	canal 1588	Canal 1588	HD	Documentários
+1012	canal 1592	Canal 1592	HD	Filmes e Séries
+1013	canal 1593	Canal 1593	HD	Esportes
+1014	canal 1594	Canal 1594	HD	Notícias
+1015	canal 1595	Canal 1595	HD	Infantil
+1016	canal 1596	Canal 1596	HD	Documentários
+1017	canal 1600	Canal 1600	HD	Filmes e Séries
+1018	canal 1601	Canal 1601	HD	Esportes
+1019	canal 1602	Canal 1602	HD	Notícias
+1020	canal 1603	Canal 1603	HD	Infantil
+1021	canal 1604	Canal 1604	HD	Documentários
+1022	canal 1608	Canal 1608	HD	Filmes e Séries
+1023	canal 1609	Canal 1609	HD	Esportes
+1024	canal 1610	Canal 1610	HD	Notícias
+1025	canal 1611	Canal 1611	HD	Infantil
+1026	canal 1612	Canal 1612	HD	Documentários
+1027	canal 1616	Canal 1616	HD	Filmes e Séries
+1028	canal 1617	Canal 1617	HD	Esportes
+1029	canal 1618	Canal 1618	HD	Notícias
+1030	canal 1619	Canal 1619	HD	Infantil
+1031	canal 1620	Canal 1620	HD	Documentários
+1032	canal 1624	Canal 1624	HD	Filmes e Séries
+1033	canal 1625	Canal 1625	HD	Esportes
+1034	canal 1626	Canal 1626	HD	Notícias
+1035	canal 1627	Canal 1627	HD	Infantil
+1036	canal 1628	Canal 1628	HD	Documentários
+1037	canal 1632	Canal 1632	HD	Filmes e Séries
+1038	canal 1633	Canal 1633	HD	Esportes
+1039	canal 1634	Canal 1634	HD	Notícias
+1040	canal 1635	Canal 1635	HD	Infantil
+1041	canal 1636	Canal 1636	HD	Documentários
+1042	canal 1640	Canal 1640	HD	Filmes e Séries
+1043	canal 1641	Canal 1641	HD	Esportes
+1044	canal 1642	Canal 1642	HD	Notícias
+1045	canal 1643	Canal 1643	HD	Infantil
+1046	canal 1644	Canal 1644	HD	Documentários
+1047	canal 1648	Canal 1648	HD	Filmes e Séries
+1048	canal 1649	Canal 1649	HD	Esportes
+1049	canal 1650	Canal 1650	HD	Notícias
+1050	canal 1651	Canal 1651	HD	Infantil
+1051	canal 1652	Canal 1652	HD	Documentários
+1052	canal 1656	Canal 1656	HD	Filmes e Séries
+1053	canal 1657	Canal 1657	HD	Esportes
+1054	canal 1658	Canal 1658	HD	Notícias
+1055	canal 1659	Canal 1659	HD	Infantil
+1056	canal 1660	Canal 1660	HD	Documentários
+1057	canal 1664	Canal 1664	HD	Filmes e Séries
+1058	canal 1665	Canal 1665	HD	Esportes
+1059	canal 1666	Canal 1666	HD	Notícias
+1060	canal 1667	Canal 1667	HD	Infantil
+1061	canal 1668	Canal 1668	HD	Documentários
+1062	canal 1672	Canal 1672	HD	Filmes e Séries
+1063	canal 1673	Canal 1673	HD	Esportes
+1064	canal 1674	Canal 1674	HD	Notícias
+1065	canal 1675	Canal 1675	HD	Infantil
+1066	canal 1676	Canal 1676	HD	Documentários
+1067	canal 1680	Canal 1680	HD	Filmes e Séries
+1068	canal 1681	Canal 1681	HD	Esportes
+1069	canal 1682	Canal 1682	HD	Notícias
+1070	canal 1683	Canal 1683	HD	Infantil
+1071	canal 1684	Canal 1684	HD	Documentários
+1072	canal 1688	Canal 1688	HD	Filmes e Séries
+1073	canal 1689	Canal 1689	HD	Esportes
+1074	canal 1690	Canal 1690	HD	Notícias
+1075	canal 1691	Canal 1691	HD	Infantil
+1076	canal 1692	Canal 1692	HD	Documentários
+1077	canal 1696	Canal 1696	HD	Filmes e Séries
+1078	canal 1697	Canal 1697	HD	Esportes
+1079	canal 1698	Canal 1698	HD	Notícias
+1080	canal 1699	Canal 1699	HD	Infantil
+1081	canal 1700	Canal 1700	HD	Documentários
+1082	canal 1704	Canal 1704	HD	Filmes e Séries
+1083	canal 1705	Canal 1705	HD	Esportes
+1084	canal 1706	Canal 1706	HD	Notícias
+1085	canal 1707	Canal 1707	HD	Infantil
+1086	canal 1708	Canal 1708	HD	Documentários
+1087	canal 1712	Canal 1712	HD	Filmes e Séries
+1088	canal 1713	Canal 1713	HD	Esportes
+1089	canal 1714	Canal 1714	HD	Notícias
+1090	canal 1715	Canal 1715	HD	Infantil
+1091	canal 1716	Canal 1716	HD	Documentários
+1092	canal 1720	Canal 1720	HD	Filmes e Séries
+1093	canal 1721	Canal 1721	HD	Esportes
+1094	canal 1722	Canal 1722	HD	Notícias
+1095	canal 1723	Canal 1723	HD	Infantil
+1096	canal 1724	Canal 1724	HD	Documentários
+1097	canal 1728	Canal 1728	HD	Filmes e Séries
+1098	canal 1729	Canal 1729	HD	Esportes
+1099	canal 1730	Canal 1730	HD	Notícias
+1100	canal 1731	Canal 1731	HD	Infantil
+1101	canal 1732	Canal 1732	HD	Documentários
+1102	canal 1736	Canal 1736	HD	Filmes e Séries
+1103	canal 1737	Canal 1737	HD	Esportes
+1104	canal 1738	Canal 1738	HD	Notícias
+1105	canal 1739	Canal 1739	HD	Infantil
+1106	canal 1740	Canal 1740	HD	Documentários
+1107	canal 1744	Canal 1744	HD	Filmes e Séries
+1108	canal 1745	Canal 1745	HD	Esportes
+1109	canal 1746	Canal 1746	HD	Notícias
+1110	canal 1747	Canal 1747	HD	Infantil
+1111	canal 1748	Canal 1748	HD	Documentários
+1112	canal 1752	Canal 1752	HD	Filmes e Séries
+1113	canal 1753	Canal 1753	HD	Esportes
+1114	canal 1754	Canal 1754	HD	Notícias
+1115	canal 1755	Canal 1755	HD	Infantil
+1116	canal 1756	Canal 1756	HD	Documentários
+1117	canal 1760	Canal 1760	HD	Filmes e Séries
+1118	canal 1761	Canal 1761	HD	Esportes
+1119	canal 1762	Canal 1762	HD	Notícias
+1120	canal 1763	Canal 1763	HD	Infantil
+1121	canal 1764	Canal 1764	HD	Documentários
+1122	canal 1768	Canal 1768	HD	Filmes e Séries
+1123	canal 1769	Canal 1769	HD	Esportes
+1124	canal 1770	Canal 1770	HD	Notícias
+1125	canal 1771	Canal 1771	HD	Infantil
+1126	canal 1772	Canal 1772	HD	Documentários
+1127	canal 1776	Canal 1776	HD	Filmes e Séries
+1128	canal 1777	Canal 1777	HD	Esportes
+1129	canal 1778	Canal 1778	HD	Notícias
+1130	canal 1779	Canal 1779	HD	Infantil
+1131	canal 1780	Canal 1780	HD	Documentários
+1132	canal 1784	Canal 1784	HD	Filmes e Séries
+1133	canal 1785	Canal 1785	HD	Esportes
+1134	canal 1786	Canal 1786	HD	Notícias
+1135	canal 1787	Canal 1787	HD	Infantil
+1136	canal 1788	Canal 1788	HD	Documentários
+1137	canal 1792	Canal 1792	HD	Filmes e Séries
+1138	canal 1793	Canal 1793	HD	Esportes
+1139	canal 1794	Canal 1794	HD	Notícias
+1140	canal 1795	Canal 1795	HD	Infantil
+1141	canal 1796	Canal 1796	HD	Documentários
+1142	canal 1800	Canal 1800	HD	Filmes e Séries
+1143	canal 1801	Canal 1801	HD	Esportes
+1144	canal 1802	Canal 1802	HD	Notícias
+1145	canal 1803	Canal 1803	HD	Infantil
+1146	canal 1804	Canal 1804	HD	Documentários
+1147	canal 1808	Canal 1808	HD	Filmes e Séries
+1148	canal 1809	Canal 1809	HD	Esportes
+1149	canal 1810	Canal 1810	HD	Notícias
+1150	canal 1811	Canal 1811	HD	Infantil
+1151	canal 1812	Canal 1812	HD	Documentários
+1152	canal 1816	Canal 1816	HD	Filmes e Séries
+1153	canal 1817	Canal 1817	HD	Esportes
+1154	canal 1818	Canal 1818	HD	Notícias
+1155	canal 1819	Canal 1819	HD	Infantil
+1156	canal 1820	Canal 1820	HD	Documentários
+1157	canal 1824	Canal 1824	HD	Filmes e Séries
+1158	canal 1825	Canal 1825	HD	Esportes
+1159	canal 1826	Canal 1826	HD	Notícias
+1160	canal 1827	Canal 1827	HD	Infantil
+1161	canal 1828	Canal 1828	HD	Documentários
+1162	canal 1832	Canal 1832	HD	Filmes e Séries
+1163	canal 1833	Canal 1833	HD	Esportes
+1164	canal 1834	Canal 1834	HD	Notícias
+1165	canal 1835	Canal 1835	HD	Infantil
+1166	canal 1836	Canal 1836	HD	Documentários
+1167	canal 1840	Canal 1840	HD	Filmes e Séries
+1168	canal 1841	Canal 1841	HD	Esportes
+1169	canal 1842	Canal 1842	HD	Notícias
+1170	canal 1843	Canal 1843	HD	Infantil
+1171	canal 1844	Canal 1844	HD	Documentários
+1172	canal 1848	Canal 1848	HD	Filmes e Séries
+1173	canal 1849	Canal 1849	HD	Esportes
+1174	canal 1850	Canal 1850	HD	Notícias
+1175	canal 1851	Canal 1851	HD	Infantil
+1176	canal 1852	Canal 1852	HD	Documentários
+1177	canal 1856	Canal 1856	HD	Filmes e Séries
+1178	canal 1857	Canal 1857	HD	Esportes
+1179	canal 1858	Canal 1858	HD	Notícias
+1180	canal 1859	Canal 1859	HD	Infantil
+1181	canal 1860	Canal 1860	HD	Documentários
+1182	canal 1864	Canal 1864	HD	Filmes e Séries
+1183	canal 1865	Canal 1865	HD	Esportes
+1184	canal 1866	Canal 1866	HD	Notícias
+1185	canal 1867	Canal 1867	HD	Infantil
+1186	canal 1868	Canal 1868	HD	Documentários
+1187	canal 1872	Canal 1872	HD	Filmes e Séries
+1188	canal 1873	Canal 1873	HD	Esportes
+1189	canal 1874	Canal 1874	HD	Notícias
+1190	canal 1875	Canal 1875	HD	Infantil
+1191	canal 1876	Canal 1876	HD	Documentários
+1192	canal 1880	Canal 1880	HD	Filmes e Séries
+1193	canal 1881	Canal 1881	HD	Esportes
+1194	canal 1882	Canal 1882	HD	Notícias
+1195	canal 1883	Canal 1883	HD	Infantil
+1196	canal 1884	Canal 1884	HD	Documentários
+1197	canal 1888	Canal 1888	HD	Filmes e Séries
+1198	canal 1889	Canal 1889	HD	Esportes
+1199	canal 1890	Canal 1890	HD	Notícias
+1200	canal 1891	Canal 1891	HD	Infantil
+1201	canal 1892	Canal 1892	HD	Documentários
+1202	canal 1896	Canal 1896	HD	Filmes e Séries
+1203	canal 1897	Canal 1897	HD	Esportes
+1204	canal 1898	Canal 1898	HD	Notícias
+1205	canal 1899	Canal 1899	HD	Infantil
+1206	canal 1900	Canal 1900	HD	Documentários
+1207	canal 1904	Canal 1904	HD	Filmes e Séries
+1208	canal 1905	Canal 1905	HD	Esportes
+1209	canal 1906	Canal 1906	HD	Notícias
+1210	canal 1907	Canal 1907	HD	Infantil
+1211	canal 1908	Canal 1908	HD	Documentários
+1212	canal 1912	Canal 1912	HD	Filmes e Séries
+1213	canal 1913	Canal 1913	HD	Esportes
+1214	canal 1914	Canal 1914	HD	Notícias
+1215	canal 1915	Canal 1915	HD	Infantil
+1216	canal 1916	Canal 1916	HD	Documentários
+1217	canal 1920	Canal 1920	HD	Filmes e Séries
+1218	canal 1921	Canal 1921	HD	Esportes
+1219	canal 1922	Canal 1922	HD	Notícias
+1220	canal 1923	Canal 1923	HD	Infantil
+1221	canal 1924	Canal 1924	HD	Documentários
+1222	canal 1928	Canal 1928	HD	Filmes e Séries
+1223	canal 1929	Canal 1929	HD	Esportes
+1224	canal 1930	Canal 1930	HD	Notícias
+1225	canal 1931	Canal 1931	HD	Infantil
+1226	canal 1932	Canal 1932	HD	Documentários
+1227	canal 1936	Canal 1936	HD	Filmes e Séries
+1228	canal 1937	Canal 1937	HD	Esportes
+1229	canal 1938	Canal 1938	HD	Notícias
+1230	canal 1939	Canal 1939	HD	Infantil
+1231	canal 1940	Canal 1940	HD	Documentários
+1232	canal 1944	Canal 1944	HD	Filmes e Séries
+1233	canal 1945	Canal 1945	HD	Esportes
+1234	canal 1946	Canal 1946	HD	Notícias
+1235	canal 1947	Canal 1947	HD	Infantil
+1236	canal 1948	Canal 1948	HD	Documentários
+1237	canal 1952	Canal 1952	HD	Filmes e Séries
+1238	canal 1953	Canal 1953	HD	Esportes
+1239	canal 1954	Canal 1954	HD	Notícias
+1240	canal 1955	Canal 1955	HD	Infantil
+1241	canal 1956	Canal 1956	HD	Documentários
+1242	canal 1960	Canal 1960	HD	Filmes e Séries
+1243	canal 1961	Canal 1961	HD	Esportes
+1244	canal 1962	Canal 1962	HD	Notícias
+1245	canal 1963	Canal 1963	HD	Infantil
+1246	canal 1964	Canal 1964	HD	Documentários
+1247	canal 1968	Canal 1968	HD	Filmes e Séries
+1248	canal 1969	Canal 1969	HD	Esportes
+1249	canal 1970	Canal 1970	HD	Notícias
+1250	canal 1971	Canal 1971	HD	Infantil
+1251	canal 1972	Canal 1972	HD	Documentários
+1252	canal 1976	Canal 1976	HD	Filmes e Séries
+1253	canal 1977	Canal 1977	HD	Esportes
+1254	canal 1978	Canal 1978	HD	Notícias
+1255	canal 1979	Canal 1979	HD	Infantil
+1256	canal 1980	Canal 1980	HD	Documentários
+1257	canal 1984	Canal 1984	HD	Filmes e Séries
+1258	canal 1985	Canal 1985	HD	Esportes
+1259	canal 1986	Canal 1986	HD	Notícias
+1260	canal 1987	Canal 1987	HD	Infantil
+1261	canal 1988	Canal 1988	HD	Documentários
+1262	canal 1992	Canal 1992	HD	Filmes e Séries
+1263	canal 1993	Canal 1993	HD	Esportes
+1264	canal 1994	Canal 1994	HD	Notícias
+1265	canal 1995	Canal 1995	HD	Infantil
+1266	canal 1996	Canal 1996	HD	Documentários
+1267	canal 2000	Canal 2000	HD	Filmes e Séries
+1268	canal 2001	Canal 2001	HD	Esportes
+1269	canal 2002	Canal 2002	HD	Notícias
+1270	canal 2003	Canal 2003	HD	Infantil
+1271	canal 2004	Canal 2004	HD	Documentários
+1272	canal 2008	Canal 2008	HD	Filmes e Séries
+1273	canal 2009	Canal 2009	HD	Esportes
+1274	canal 2010	Canal 2010	HD	Notícias
+1275	canal 2011	Canal 2011	HD	Infantil
+1276	canal 2012	Canal 2012	HD	Documentários
+1277	canal 2016	Canal 2016	HD	Filmes e Séries
+1278	canal 2017	Canal 2017	HD	Esportes
+1279	canal 2018	Canal 2018	HD	Notícias
+1280	canal 2019	Canal 2019	HD	Infantil
+1281	canal 2020	Canal 2020	HD	Documentários
+1282	canal 2024	Canal 2024	HD	Filmes e Séries
+1283	canal 2025	Canal 2025	HD	Esportes
+1284	canal 2026	Canal 2026	HD	Notícias
+1285	canal 2027	Canal 2027	HD	Infantil
+1286	canal 2028	Canal 2028	HD	Documentários
+1287	canal 2032	Canal 2032	HD	Filmes e Séries
+1288	canal 2033	Canal 2033	HD	Esportes
+1289	canal 2034	Canal 2034	HD	Notícias
+1290	canal 2035	Canal 2035	HD	Infantil
+1291	canal 2036	Canal 2036	HD	Documentários
+1292	canal 2040	Canal 2040	HD	Filmes e Séries
+1293	canal 2041	Canal 2041	HD	Esportes
+1294	canal 2042	Canal 2042	HD	Notícias
+1295	canal 2043	Canal 2043	HD	Infantil
+1296	canal 2044	Canal 2044	HD	Documentários
+1297	canal 2048	Canal 2048	HD	Filmes e Séries
+1298	canal 2049	Canal 2049	HD	Esportes
+1299	canal 2050	Canal 2050	HD	Notícias
+1300	canal 2051	Canal 2051	HD	Infantil
+1301	canal 2052	Canal 2052	HD	Documentários
+1302	canal 2056	Canal 2056	HD	Filmes e Séries
+1303	canal 2057	Canal 2057	HD	Esportes
+1304	canal 2058	Canal 2058	HD	Notícias
+1305	canal 2059	Canal 2059	HD	Infantil
+1306	canal 2060	Canal 2060	HD	Documentários
+1307	canal 2064	Canal 2064	HD	Filmes e Séries
+1308	canal 2065	Canal 2065	HD	Esportes
+1309	canal 2066	Canal 2066	HD	Notícias
+1310	canal 2067	Canal 2067	HD	Infantil
+1311	canal 2068	Canal 2068	HD	Documentários
+1312	canal 2072	Canal 2072	HD	Filmes e Séries
+1313	canal 2073	Canal 2073	HD	Esportes
+1314	canal 2074	Canal 2074	HD	Notícias
+1315	canal 2075	Canal 2075	HD	Infantil
+1316	canal 2076	Canal 2076	HD	Documentários
+1317	canal 2080	Canal 2080	HD	Filmes e Séries
+1318	canal 2081	Canal 2081	HD	Esportes
+1319	canal 2082	Canal 2082	HD	Notícias
+1320	canal 2083	Canal 2083	HD	Infantil
+1321	canal 2084	Canal 2084	HD	Documentários
+1322	canal 2088	Canal 2088	HD	Filmes e Séries
+1323	canal 2089	Canal 2089	HD	Esportes
+1324	canal 2090	Canal 2090	HD	Notícias
+1325	canal 2091	Canal 2091	HD	Infantil
+1326	canal 2092	Canal 2092	HD	Documentários
+1327	canal 2096	Canal 2096	HD	Filmes e Séries
+1328	canal 2097	Canal 2097	HD	Esportes
+1329	canal 2098	Canal 2098	HD	Notícias
+1330	canal 2099	Canal 2099	HD	Infantil
+1331	canal 2100	Canal 2100	HD	Documentários
+1332	canal 2104	Canal 2104	HD	Filmes e Séries
+1333	canal 2105	Canal 2105	HD	Esportes
+1334	canal 2106	Canal 2106	HD	Notícias
+1335	canal 2107	Canal 2107	HD	Infantil
+1336	canal 2108	Canal 2108	HD	Documentários
+1337	canal 2112	Canal 2112	HD	Filmes e Séries
+1338	canal 2113	Canal 2113	HD	Esportes
+1339	canal 2114	Canal 2114	HD	Notícias
+1340	canal 2115	Canal 2115	HD	Infantil
+1341	canal 2116	Canal 2116	HD	Documentários
+1342	canal 2120	Canal 2120	HD	Filmes e Séries
+1343	canal 2121	Canal 2121	HD	Esportes
+1344	canal 2122	Canal 2122	HD	Notícias
+1345	canal 2123	Canal 2123	HD	Infantil
+1346	canal 2124	Canal 2124	HD	Documentários
+1347	canal 2128	Canal 2128	HD	Filmes e Séries
+1348	canal 2129	Canal 2129	HD	Esportes
+1349	canal 2130	Canal 2130	HD	Notícias
+1350	canal 2131	Canal 2131	HD	Infantil
+1351	canal 2132	Canal 2132	HD	Documentários
+1352	canal 2136	Canal 2136	HD	Filmes e Séries
+1353	canal 2137	Canal 2137	HD	Esportes
+1354	canal 2138	Canal 2138	HD	Notícias
+1355	canal 2139	Canal 2139	HD	Infantil
+1356	canal 2140	Canal 2140	HD	Documentários
+1357	canal 2144	Canal 2144	HD	Filmes e Séries
+1358	canal 2145	Canal 2145	HD	Esportes
+1359	canal 2146	Canal 2146	HD	Notícias
+1360	canal 2147	Canal 2147	HD	Infantil
+1361	canal 2148	Canal 2148	HD	Documentários
+1362	canal 2152	Canal 2152	HD	Filmes e Séries
+1363	canal 2153	Canal 2153	HD	Esportes
+1364	canal 2154	Canal 2154	HD	Notícias
+1365	canal 2155	Canal 2155	HD	Infantil
+1366	canal 2156	Canal 2156	HD	Documentários
+1367	canal 2160	Canal 2160	4K	Filmes e Séries
+1368	canal 2161	Canal 2161	HD	Esportes
+1369	canal 2162	Canal 2162	HD	Notícias
+1370	canal 2163	Canal 2163	HD	Infantil
+1371	canal 2164	Canal 2164	HD	Documentários
+1372	canal 2168	Canal 2168	HD	Filmes e Séries
+1373	canal 2169	Canal 2169	HD	Esportes
+1374	canal 2170	Canal 2170	HD	Notícias
+1375	canal 2171	Canal 2171	HD	Infantil
+1376	canal 2172	Canal 2172	HD	Documentários
+1377	canal 2176	Canal 2176	HD	Filmes e Séries
+1378	canal 2177	Canal 2177	HD	Esportes
+1379	canal 2178	Canal 2178	HD	Notícias
+1380	canal 2179	Canal 2179	HD	Infantil
+1381	canal 2180	Canal 2180	HD	Documentários
+1382	canal 2184	Canal 2184	HD	Filmes e Séries
+1383	canal 2185	Canal 2185	HD	Esportes
+1384	canal 2186	Canal 2186	HD	Notícias
+1385	canal 2187	Canal 2187	HD	Infantil
+1386	canal 2188	Canal 2188	HD	Documentários
+1387	canal 2192	Canal 2192	HD	Filmes e Séries
+1388	canal 2193	Canal 2193	HD	Esportes
+1389	canal 2194	Canal 2194	HD	Notícias
+1390	canal 2195	Canal 2195	HD	Infantil
+1391	canal 2196	Canal 2196	HD	Documentários
+1392	canal 2200	Canal 2200	HD	Filmes e Séries
+1393	canal 2201	Canal 2201	HD	Esportes
+1394	canal 2202	Canal 2202	HD	Notícias
+1395	canal 2203	Canal 2203	HD	Infantil
+1396	canal 2204	Canal 2204	HD	Documentários
+1397	canal 2208	Canal 2208	HD	Filmes e Séries
+1398	canal 2209	Canal 2209	HD	Esportes
+1399	canal 2210	Canal 2210	HD	Notícias
+1400	canal 2211	Canal 2211	HD	Infantil
+1401	canal 2212	Canal 2212	HD	Documentários
+1402	canal 2216	Canal 2216	HD	Filmes e Séries
+1403	canal 2217	Canal 2217	HD	Esportes
+1404	canal 2218	Canal 2218	HD	Notícias
+1405	canal 2219	Canal 2219	HD	Infantil
+1406	canal 2220	Canal 2220	HD	Documentários
+1407	canal 2224	Canal 2224	HD	Filmes e Séries
+1408	canal 2225	Canal 2225	HD	Esportes
+1409	canal 2226	Canal 2226	HD	Notícias
+1410	canal 2227	Canal 2227	HD	Infantil
+1411	canal 2228	Canal 2228	HD	Documentários
+1412	canal 2232	Canal 2232	HD	Filmes e Séries
+1413	canal 2233	Canal 2233	HD	Esportes
+1414	canal 2234	Canal 2234	HD	Notícias
+1415	canal 2235	Canal 2235	HD	Infantil
+1416	canal 2236	Canal 2236	HD	Documentários
+1417	canal 2240	Canal 2240	HD	Filmes e Séries
+1418	canal 2241	Canal 2241	HD	Esportes
+1419	canal 2242	Canal 2242	HD	Notícias
+1420	canal 2243	Canal 2243	HD	Infantil
+1421	canal 2244	Canal 2244	HD	Documentários
+1422	canal 2248	Canal 2248	HD	Filmes e Séries
+1423	canal 2249	Canal 2249	HD	Esportes
+1424	canal 2250	Canal 2250	HD	Notícias
+1425	canal 2251	Canal 2251	HD	Infantil
+1426	canal 2252	Canal 2252	HD	Documentários
+1427	canal 2256	Canal 2256	HD	Filmes e Séries
+1428	canal 2257	Canal 2257	HD	Esportes
+1429	canal 2258	Canal 2258	HD	Notícias
+1430	canal 2259	Canal 2259	HD	Infantil
+1431	canal 2260	Canal 2260	HD	Documentários
+1432	canal 2264	Canal 2264	HD	Filmes e Séries
+1433	canal 2265	Canal 2265	HD	Esportes
+1434	canal 2266	Canal 2266	HD	Notícias
+1435	canal 2267	Canal 2267	HD	Infantil
+1436	canal 2268	Canal 2268	HD	Documentários
+1437	canal 2272	Canal 2272	HD	Filmes e Séries
+1438	canal 2273	Canal 2273	HD	Esportes
+1439	canal 2274	Canal 2274	HD	Notícias
+1440	canal 2275	Canal 2275	HD	Infantil
+1441	canal 2276	Canal 2276	HD	Documentários
+1442	canal 2280	Canal 2280	HD	Filmes e Séries
+1443	canal 2281	Canal 2281	HD	Esportes
+1444	canal 2282	Canal 2282	HD	Notícias
+1445	canal 2283	Canal 2283	HD	Infantil
+1446	canal 2284	Canal 2284	HD	Documentários
+1447	canal 2288	Canal 2288	HD	Filmes e Séries
+1448	canal 2289	Canal 2289	HD	Esportes
+1449	canal 2290	Canal 2290	HD	Notícias
+1450	canal 2291	Canal 2291	HD	Infantil
+1451	canal 2292	Canal 2292	HD	Documentários
+1452	canal 2296	Canal 2296	HD	Filmes e Séries
+1453	canal 2297	Canal 2297	HD	Esportes
+1454	canal 2298	Canal 2298	HD	Notícias
+1455	canal 2299	Canal 2299	HD	Infantil
+1456	canal 2300	Canal 2300	HD	Documentários
+1457	canal 2304	Canal 2304	HD	Filmes e Séries
+1458	canal 2305	Canal 2305	HD	Esportes
+1459	canal 2306	Canal 2306	HD	Notícias
+1460	canal 2307	Canal 2307	HD	Infantil
+1461	canal 2308	Canal 2308	HD	Documentários
+1462	canal 2312	Canal 2312	HD	Filmes e Séries
+1463	canal 2313	Canal 2313	HD	Esportes
+1464	canal 2314	Canal 2314	HD	Notícias
+1465	canal 2315	Canal 2315	HD	Infantil
+1466	canal 2316	Canal 2316	HD	Documentários
+1467	canal 2320	Canal 2320	HD	Filmes e Séries
+1468	canal 2321	Canal 2321	HD	Esportes
+1469	canal 2322	Canal 2322	HD	Notícias
+1470	canal 2323	Canal 2323	HD	Infantil
+1471	canal 2324	Canal 2324	HD	Documentários
+1472	canal 2328	Canal 2328	HD	Filmes e Séries
+1473	canal 2329	Canal 2329	HD	Esportes
+1474	canal 2330	Canal 2330	HD	Notícias
+1475	canal 2331	Canal 2331	HD	Infantil
+1476	canal 2332	Canal 2332	HD	Documentários
+1477	canal 2336	Canal 2336	HD	Filmes e Séries
+1478	canal 2337	Canal 2337	HD	Esportes
+1479	canal 2338	Canal 2338	HD	Notícias
+1480	canal 2339	Canal 2339	HD	Infantil
+1481	canal 2340	Canal 2340	HD	Documentários
+1482	canal 2344	Canal 2344	HD	Filmes e Séries
+1483	canal 2345	Canal 2345	HD	Esportes
+1484	canal 2346	Canal 2346	HD	Notícias
+1485	canal 2347	Canal 2347	HD	Infantil
+1486	canal 2348	Canal 2348	HD	Documentários
+1487	canal 2352	Canal 2352	HD	Filmes e Séries
+1488	canal 2353	Canal 2353	HD	Esportes
+1489	canal 2354	Canal 2354	HD	Notícias
+1490	canal 2355	Canal 2355	HD	Infantil
+1491	canal 2356	Canal 2356	HD	Documentários
+1492	canal 2360	Canal 2360	HD	Filmes e Séries
+1493	canal 2361	Canal 2361	HD	Esportes
+1494	canal 2362	Canal 2362	HD	Notícias
+1495	canal 2363	Canal 2363	HD	Infantil
+1496	canal 2364	Canal 2364	HD	Documentários
+1497	canal 2368	Canal 2368	HD	Filmes e Séries
+1498	canal 2369	Canal 2369	HD	Esportes
+1499	canal 2370	Canal 2370	HD	Notícias
+1500	canal 2371	Canal 2371	HD	Infantil
+1501	canal 2372	Canal 2372	HD	Documentários
+1502	canal 2376	Canal 2376	HD	Filmes e Séries
+1503	canal 2377	Canal 2377	HD	Esportes
+1504	canal 2378	Canal 2378	HD	Notícias
+1505	canal 2379	Canal 2379	HD	Infantil
+1506	canal 2380	Canal 2380	HD	Documentários
+1507	canal 2384	Canal 2384	HD	Filmes e Séries
+1508	canal 2385	Canal 2385	HD	Esportes
+1509	canal 2386	Canal 2386	HD	Notícias
+1510	canal 2387	Canal 2387	HD	Infantil
+1511	canal 2388	Canal 2388	HD	Documentários
+1512	canal 2392	Canal 2392	HD	Filmes e Séries
+1513	canal 2393	Canal 2393	HD	Esportes
+1514	canal 2394	Canal 2394	HD	Notícias
+1515	canal 2395	Canal 2395	HD	Infantil
+1516	canal 2396	Canal 2396	HD	Documentários
+1517	canal 2400	Canal 2400	HD	Filmes e Séries
+1518	canal 2401	Canal 2401	HD	Esportes
+1519	canal 2402	Canal 2402	HD	Notícias
+1520	canal 2403	Canal 2403	HD	Infantil
+1521	canal 2404	Canal 2404	HD	Documentários
+1522	canal 2408	Canal 2408	HD	Filmes e Séries
+1523	canal 2409	Canal 2409	HD	Esportes
+1524	canal 2410	Canal 2410	HD	Notícias
+1525	canal 2411	Canal 2411	HD	Infantil
+1526	canal 2412	Canal 2412	HD	Documentários
+1527	canal 2416	Canal 2416	HD	Filmes e Séries
+1528	canal 2417	Canal 2417	HD	Esportes
+1529	canal 2418	Canal 2418	HD	Notícias
+1530	canal 2419	Canal 2419	HD	Infantil
+1531	canal 2420	Canal 2420	HD	Documentários
+1532	canal 2424	Canal 2424	HD	Filmes e Séries
+1533	canal 2425	Canal 2425	HD	Esportes
+1534	canal 2426	Canal 2426	HD	Notícias
+1535	canal 2427	Canal 2427	HD	Infantil
+1536	canal 2428	Canal 2428	HD	Documentários
+1537	canal 2432	Canal 2432	HD	Filmes e Séries
+1538	canal 2433	Canal 2433	HD	Esportes
+1539	canal 2434	Canal 2434	HD	Notícias
+1540	canal 2435	Canal 2435	HD	Infantil
+1541	canal 2436	Canal 2436	HD	Documentários
+1542	canal 2440	Canal 2440	HD	Filmes e Séries
+1543	canal 2441	Canal 2441	HD	Esportes
+1544	canal 2442	Canal 2442	HD	Notícias
+1545	canal 2443	Canal 2443	HD	Infantil
+1546	canal 2444	Canal 2444	HD	Documentários
+1547	canal 2448	Canal 2448	HD	Filmes e Séries
+1548	canal 2449	Canal 2449	HD	Esportes
+1549	canal 2450	Canal 2450	HD	Notícias
+1550	canal 2451	Canal 2451	HD	Infantil
+1551	canal 2452	Canal 2452	HD	Documentários
+1552	canal 2456	Canal 2456	HD	Filmes e Séries
+1553	canal 2457	Canal 2457	HD	Esportes
+1554	canal 2458	Canal 2458	HD	Notícias
+1555	canal 2459	Canal 2459	HD	Infantil
+1556	canal 2460	Canal 2460	HD	Documentários
+1557	canal 2464	Canal 2464	HD	Filmes e Séries
+1558	canal 2465	Canal 2465	HD	Esportes
+1559	canal 2466	Canal 2466	HD	Notícias
+1560	canal 2467	Canal 2467	HD	Infantil
+1561	canal 2468	Canal 2468	HD	Documentários
+1562	canal 2472	Canal 2472	HD	Filmes e Séries
+1563	canal 2473	Canal 2473	HD	Esportes
+1564	canal 2474	Canal 2474	HD	Notícias
+1565	canal 2475	Canal 2475	HD	Infantil
+1566	canal 2476	Canal 2476	HD	Documentários
+1567	canal 2480	Canal 2480	HD	Filmes e Séries
+1568	canal 2481	Canal 2481	HD	Esportes
+1569	canal 2482	Canal 2482	HD	Notícias
+1570	canal 2483	Canal 2483	HD	Infantil
+1571	canal 2484	Canal 2484	HD	Documentários
+1572	canal 2488	Canal 2488	HD	Filmes e Séries
+1573	canal 2489	Canal 2489	HD	Esportes
+1574	canal 2490	Canal 2490	HD	Notícias
+1575	canal 2491	Canal 2491	HD	Infantil
+1576	canal 2492	Canal 2492	HD	Documentários
+1577	canal 2496	Canal 2496	HD	Filmes e Séries
+1578	canal 2497	Canal 2497	HD	Esportes
+1579	canal 2498	Canal 2498	HD	Notícias
+1580	canal 2499	Canal 2499	HD	Infantil
+1581	canal 2500	Canal 2500	HD	Documentários
+1582	canal 2504	Canal 2504	HD	Filmes e Séries
+1583	canal 2505	Canal 2505	HD	Esportes
+1584	canal 2506	Canal 2506	HD	Notícias
+1585	canal 2507	Canal 2507	HD	Infantil
+1586	canal 2508	Canal 2508	HD	Documentários
+1587	canal 2512	Canal 2512	HD	Filmes e Séries
+1588	canal 2513	Canal 2513	HD	Esportes
+1589	canal 2514	Canal 2514	HD	Notícias
+1590	canal 2515	Canal 2515	HD	Infantil
+1591	canal 2516	Canal 2516	HD	Documentários
+1592	canal 2520	Canal 2520	HD	Filmes e Séries
+1593	canal 2521	Canal 2521	HD	Esportes
+1594	canal 2522	Canal 2522	HD	Notícias
+1595	canal 2523	Canal 2523	HD	Infantil
+1596	canal 2524	Canal 2524	HD	Documentários
+1597	canal 2528	Canal 2528	HD	Filmes e Séries
+1598	canal 2529	Canal 2529	HD	Esportes
+1599	canal 2530	Canal 2530	HD	Notícias
+1600	canal 2531	Canal 2531	HD	Infantil
+1601	canal 2532	Canal 2532	HD	Documentários
+1602	canal 2536	Canal 2536	HD	Filmes e Séries
+1603	canal 2537	Canal 2537	HD	Esportes
+1604	canal 2538	Canal 2538	HD	Notícias
+1605	canal 2539	Canal 2539	HD	Infantil
+1606	canal 2540	Canal 2540	HD	Documentários
+1607	canal 2544	Canal 2544	HD	Filmes e Séries
+1608	canal 2545	Canal 2545	HD	Esportes
+1609	canal 2546	Canal 2546	HD	Notícias
+1610	canal 2547	Canal 2547	HD	Infantil
+1611	canal 2548	Canal 2548	HD	Documentários
+1612	canal 2552	Canal 2552	HD	Filmes e Séries
+1613	canal 2553	Canal 2553	HD	Esportes
+1614	canal 2554	Canal 2554	HD	Notícias
+1615	canal 2555	Canal 2555	HD	Infantil
+1616	canal 2556	Canal 2556	HD	Documentários
+1617	canal 2560	Canal 2560	HD	Filmes e Séries
+1618	canal 2561	Canal 2561	HD	Esportes
+1619	canal 2562	Canal 2562	HD	Notícias
+1620	canal 2563	Canal 2563	HD	Infantil
+1621	canal 2564	Canal 2564	HD	Documentários
+1622	canal 2568	Canal 2568	HD	Filmes e Séries
+1623	canal 2569	Canal 2569	HD	Esportes
+1624	canal 2570	Canal 2570	HD	Notícias
+1625	canal 2571	Canal 2571	HD	Infantil
+1626	canal 2572	Canal 2572	HD	Documentários
+1627	canal 2576	Canal 2576	HD	Filmes e Séries
+1628	canal 2577	Canal 2577	HD	Esportes
+1629	canal 2578	Canal 2578	HD	Notícias
+1630	canal 2579	Canal 2579	HD	Infantil
+1631	canal 2580	Canal 2580	HD	Documentários
+1632	canal 2584	Canal 2584	HD	Filmes e Séries
+1633	canal 2585	Canal 2585	HD	Esportes
+1634	canal 2586	Canal 2586	HD	Notícias
+1635	canal 2587	Canal 2587	HD	Infantil
+1636	canal 2588	Canal 2588	HD	Documentários
+1637	canal 2592	Canal 2592	HD	Filmes e Séries
+1638	canal 2593	Canal 2593	HD	Esportes
+1639	canal 2594	Canal 2594	HD	Notícias
+1640	canal 2595	Canal 2595	HD	Infantil
+1641	canal 2596	Canal 2596	HD	Documentários
+1642	canal 2600	Canal 2600	HD	Filmes e Séries
+1643	canal 2601	Canal 2601	HD	Esportes
+1644	canal 2602	Canal 2602	HD	Notícias
+1645	canal 2603	Canal 2603	HD	Infantil
+1646	canal 2604	Canal 2604	HD	Documentários
+1647	canal 2608	Canal 2608	HD	Filmes e Séries
+1648	canal 2609	Canal 2609	HD	Esportes
+1649	canal 2610	Canal 2610	HD	Notícias
+1650	canal 2611	Canal 2611	HD	Infantil
+1651	canal 2612	Canal 2612	HD	Documentários
+1652	canal 2616	Canal 2616	HD	Filmes e Séries
+1653	canal 2617	Canal 2617	HD	Esportes
+1654	canal 2618	Canal 2618	HD	Notícias
+1655	canal 2619	Canal 2619	HD	Infantil
+1656	canal 2620	Canal 2620	HD	Documentários
+1657	canal 2624	Canal 2624	HD	Filmes e Séries
+1658	canal 2625	Canal 2625	HD	Esportes
+1659	canal 2626	Canal 2626	HD	Notícias
+1660	canal 2627	Canal 2627	HD	Infantil
+1661	canal 2628	Canal 2628	HD	Documentários
+1662	canal 2632	Canal 2632	HD	Filmes e Séries
+1663	canal 2633	Canal 2633	HD	Esportes
+1664	canal 2634	Canal 2634	HD	Notícias
+1665	canal 2635	Canal 2635	HD	Infantil
+1666	canal 2636	Canal 2636	HD	Documentários
+1667	canal 2640	Canal 2640	HD	Filmes e Séries
+1668	canal 2641	Canal 2641	HD	Esportes
+1669	canal 2642	Canal 2642	HD	Notícias
+1670	canal 2643	Canal 2643	HD	Infantil
+1671	canal 2644	Canal 2644	HD	Documentários
+1672	canal 2648	Canal 2648	HD	Filmes e Séries
+1673	canal 2649	Canal 2649	HD	Esportes
+1674	canal 2650	Canal 2650	HD	Notícias
+1675	canal 2651	Canal 2651	HD	Infantil
+1676	canal 2652	Canal 2652	HD	Documentários
+1677	canal 2656	Canal 2656	HD	Filmes e Séries
+1678	canal 2657	Canal 2657	HD	Esportes
+1679	canal 2658	Canal 2658	HD	Notícias
+1680	canal 2659	Canal 2659	HD	Infantil
+1681	canal 2660	Canal 2660	HD	Documentários
+1682	canal 2664	Canal 2664	HD	Filmes e Séries
+1683	canal 2665	Canal 2665	HD	Esportes
+1684	canal 2666	Canal 2666	HD	Notícias
+1685	canal 2667	Canal 2667	HD	Infantil
+1686	canal 2668	Canal 2668	HD	Documentários
+1687	canal 2672	Canal 2672	HD	Filmes e Séries
+1688	canal 2673	Canal 2673	HD	Esportes
+1689	canal 2674	Canal 2674	HD	Notícias
+1690	canal 2675	Canal 2675	HD	Infantil
+1691	canal 2676	Canal 2676	HD	Documentários
+1692	canal 2680	Canal 2680	HD	Filmes e Séries
+1693	canal 2681	Canal 2681	HD	Esportes
+1694	canal 2682	Canal 2682	HD	Notícias
+1695	canal 2683	Canal 2683	HD	Infantil
+1696	canal 2684	Canal 2684	HD	Documentários
+1697	canal 2688	Canal 2688	HD	Filmes e Séries
+1698	canal 2689	Canal 2689	HD	Esportes
+1699	canal 2690	Canal 2690	HD	Notícias
+1700	canal 2691	Canal 2691	HD	Infantil
+1701	canal 2692	Canal 2692	HD	Documentários
+1702	canal 2696	Canal 2696	HD	Filmes e Séries
+1703	canal 2697	Canal 2697	HD	Esportes
+1704	canal 2698	Canal 2698	HD	Notícias
+1705	canal 2699	Canal 2699	HD	Infantil
+1706	canal 2700	Canal 2700	HD	Documentários
+1707	canal 2704	Canal 2704	HD	Filmes e Séries
+1708	canal 2705	Canal 2705	HD	Esportes
+1709	canal 2706	Canal 2706	HD	Notícias
+1710	canal 2707	Canal 2707	HD	Infantil
+1711	canal 2708	Canal 2708	HD	Documentários
+1712	canal 2712	Canal 2712	HD	Filmes e Séries
+1713	canal 2713	Canal 2713	HD	Esportes
+1714	canal 2714	Canal 2714	HD	Notícias
+1715	canal 2715	Canal 2715	HD	Infantil
+1716	canal 2716	Canal 2716	HD	Documentários
+1717	canal 2720	Canal 2720	HD	Filmes e Séries
+1718	canal 2721	Canal 2721	HD	Esportes
+1719	canal 2722	Canal 2722	HD	Notícias
+1720	canal 2723	Canal 2723	HD	Infantil
+1721	canal 2724	Canal 2724	HD	Documentários
+1722	canal 2728	Canal 2728	HD	Filmes e Séries
+1723	canal 2729	Canal 2729	HD	Esportes
+1724	canal 2730	Canal 2730	HD	Notícias
+1725	canal 2731	Canal 2731	HD	Infantil
+1726	canal 2732	Canal 2732	HD	Documentários
+1727	canal 2736	Canal 2736	HD	Filmes e Séries
+1728	canal 2737	Canal 2737	HD	Esportes
+1729	canal 2738	Canal 2738	HD	Notícias
+1730	canal 2739	Canal 2739	HD	Infantil
+1731	canal 2740	Canal 2740	HD	Documentários
+1732	canal 2744	Canal 2744	HD	Filmes e Séries
+1733	canal 2745	Canal 2745	HD	Esportes
+1734	canal 2746	Canal 2746	HD	Notícias
+1735	canal 2747	Canal 2747	HD	Infantil
+1736	canal 2748	Canal 2748	HD	Documentários
+1737	canal 2752	Canal 2752	HD	Filmes e Séries
+1738	canal 2753	Canal 2753	HD	Esportes
+1739	canal 2754	Canal 2754	HD	Notícias
+1740	canal 2755	Canal 2755	HD	Infantil
+1741	canal 2756	Canal 2756	HD	Documentários
+1742	canal 2760	Canal 2760	HD	Filmes e Séries
+1743	canal 2761	Canal 2761	HD	Esportes
+1744	canal 2762	Canal 2762	HD	Notícias
+1745	canal 2763	Canal 2763	HD	Infantil
+1746	canal 2764	Canal 2764	HD	Documentários
+1747	canal 2768	Canal 2768	HD	Filmes e Séries
+1748	canal 2769	Canal 2769	HD	Esportes
+1749	canal 2770	Canal 2770	HD	Notícias
+1750	canal 2771	Canal 2771	HD	Infantil
+1751	canal 2772	Canal 2772	HD	Documentários
+1752	canal 2776	Canal 2776	HD	Filmes e Séries
+1753	canal 2777	Canal 2777	HD	Esportes
+1754	canal 2778	Canal 2778	HD	Notícias
+1755	canal 2779	Canal 2779	HD	Infantil
+1756	canal 2780	Canal 2780	HD	Documentários
+1757	canal 2784	Canal 2784	HD	Filmes e Séries
+1758	canal 2785	Canal 2785	HD	Esportes
+1759	canal 2786	Canal 2786	HD	Notícias
+1760	canal 2787	Canal 2787	HD	Infantil
+1761	canal 2788	Canal 2788	HD	Documentários
+1762	canal 2792	Canal 2792	HD	Filmes e Séries
+1763	canal 2793	Canal 2793	HD	Esportes
+1764	canal 2794	Canal 2794	HD	Notícias
+1765	canal 2795	Canal 2795	HD	Infantil
+1766	canal 2796	Canal 2796	HD	Documentários
+1767	canal 2800	Canal 2800	HD	Filmes e Séries
+1768	canal 2801	Canal 2801	HD	Esportes
+1769	canal 2802	Canal 2802	HD	Notícias
+1770	canal 2803	Canal 2803	HD	Infantil
+1771	canal 2804	Canal 2804	HD	Documentários
+1772	canal 2808	Canal 2808	HD	Filmes e Séries
+1773	canal 2809	Canal 2809	HD	Esportes
+1774	canal 2810	Canal 2810	HD	Notícias
+1775	canal 2811	Canal 2811	HD	Infantil
+1776	canal 2812	Canal 2812	HD	Documentários
+1777	canal 2816	Canal 2816	HD	Filmes e Séries
+1778	canal 2817	Canal 2817	HD	Esportes
+1779	canal 2818	Canal 2818	HD	Notícias
+1780	canal 2819	Canal 2819	HD	Infantil
+1781	canal 2820	Canal 2820	HD	Documentários
+1782	canal 2824	Canal 2824	HD	Filmes e Séries
+1783	canal 2825	Canal 2825	HD	Esportes
+1784	canal 2826	Canal 2826	HD	Notícias
+1785	canal 2827	Canal 2827	HD	Infantil
+1786	canal 2828	Canal 2828	HD	Documentários
+1787	canal 2832	Canal 2832	HD	Filmes e Séries
+1788	canal 2833	Canal 2833	HD	Esportes
+1789	canal 2834	Canal 2834	HD	Notícias
+1790	canal 2835	Canal 2835	HD	Infantil
+1791	canal 2836	Canal 2836	HD	Documentários
+1792	canal 2840	Canal 2840	HD	Filmes e Séries
+1793	canal 2841	Canal 2841	HD	Esportes
+1794	canal 2842	Canal 2842	HD	Notícias
+1795	canal 2843	Canal 2843	HD	Infantil
+1796	canal 2844	Canal 2844	HD	Documentários
+1797	canal 2848	Canal 2848	HD	Filmes e Séries
+1798	canal 2849	Canal 2849	HD	Esportes
+1799	canal 2850	Canal 2850	HD	Notícias
+1800	canal 2851	Canal 2851	HD	Infantil
+1801	canal 2852	Canal 2852	HD	Documentários
+1802	canal 2856	Canal 2856	HD	Filmes e Séries
+1803	canal 2857	Canal 2857	HD	Esportes
+1804	canal 2858	Canal 2858	HD	Notícias
+1805	canal 2859	Canal 2859	HD	Infantil
+1806	canal 2860	Canal 2860	HD	Documentários
+1807	canal 2864	Canal 2864	HD	Filmes e Séries
+1808	canal 2865	Canal 2865	HD	Esportes
+1809	canal 2866	Canal 2866	HD	Notícias
+1810	canal 2867	Canal 2867	HD	Infantil
+1811	canal 2868	Canal 2868	HD	Documentários
+1812	canal 2872	Canal 2872	HD	Filmes e Séries
+1813	canal 2873	Canal 2873	HD	Esportes
+1814	canal 2874	Canal 2874	HD	Notícias
+1815	canal 2875	Canal 2875	HD	Infantil
+1816	canal 2876	Canal 2876	HD	Documentários
+1817	canal 2880	Canal 2880	HD	Filmes e Séries
+1818	canal 2881	Canal 2881	HD	Esportes
+1819	canal 2882	Canal 2882	HD	Notícias
+1820	canal 2883	Canal 2883	HD	Infantil
+1821	canal 2884	Canal 2884	HD	Documentários
+1822	canal 2888	Canal 2888	HD	Filmes e Séries
+1823	canal 2889	Canal 2889	HD	Esportes
+1824	canal 2890	Canal 2890	HD	Notícias
+1825	canal 2891	Canal 2891	HD	Infantil
+1826	canal 2892	Canal 2892	HD	Documentários
+1827	canal 2896	Canal 2896	HD	Filmes e Séries
+1828	canal 2897	Canal 2897	HD	Esportes
+1829	canal 2898	Canal 2898	HD	Notícias
+1830	canal 2899	Canal 2899	HD	Infantil
+1831	canal 2900	Canal 2900	HD	Documentários
+1832	canal 2904	Canal 2904	HD	Filmes e Séries
+1833	canal 2905	Canal 2905	HD	Esportes
+1834	canal 2906	Canal 2906	HD	Notícias
+1835	canal 2907	Canal 2907	HD	Infantil
+1836	canal 2908	Canal 2908	HD	Documentários
+1837	canal 2912	Canal 2912	HD	Filmes e Séries
+1838	canal 2913	Canal 2913	HD	Esportes
+1839	canal 2914	Canal 2914	HD	Notícias
+1840	canal 2915	Canal 2915	HD	Infantil
+1841	canal 2916	Canal 2916	HD	Documentários
+1842	canal 2920	Canal 2920	HD	Filmes e Séries
+1843	canal 2921	Canal 2921	HD	Esportes
+1844	canal 2922	Canal 2922	HD	Notícias
+1845	canal 2923	Canal 2923	HD	Infantil
+1846	canal 2924	Canal 2924	HD	Documentários
+1847	canal 2928	Canal 2928	HD	Filmes e Séries
+1848	canal 2929	Canal 2929	HD	Esportes
+1849	canal 2930	Canal 2930	HD	Notícias
+1850	canal 2931	Canal 2931	HD	Infantil
+1851	canal 2932	Canal 2932	HD	Documentários
+1852	canal 2936	Canal 2936	HD	Filmes e Séries
+1853	canal 2937	Canal 2937	HD	Esportes
+1854	canal 2938	Canal 2938	HD	Notícias
+1855	canal 2939	Canal 2939	HD	Infantil
+1856	canal 2940	Canal 2940	HD	Documentários
+1857	canal 2944	Canal 2944	HD	Filmes e Séries
+1858	canal 2945	Canal 2945	HD	Esportes
+1859	canal 2946	Canal 2946	HD	Notícias
+1860	canal 2947	Canal 2947	HD	Infantil
+1861	canal 2948	Canal 2948	HD	Documentários
+1862	canal 2952	Canal 2952	HD	Filmes e Séries
+1863	canal 2953	Canal 2953	HD	Esportes
+1864	canal 2954	Canal 2954	HD	Notícias
+1865	canal 2955	Canal 2955	HD	Infantil
+1866	canal 2956	Canal 2956	HD	Documentários
+1867	canal 2960	Canal 2960	HD	Filmes e Séries
+1868	canal 2961	Canal 2961	HD	Esportes
+1869	canal 2962	Canal 2962	HD	Notícias
+1870	canal 2963	Canal 2963	HD	Infantil
+1871	canal 2964	Canal 2964	HD	Documentários
+1872	canal 2968	Canal 2968	HD	Filmes e Séries
+1873	canal 2969	Canal 2969	HD	Esportes
+1874	canal 2970	Canal 2970	HD	Notícias
+1875	canal 2971	Canal 2971	HD	Infantil
+1876	canal 2972	Canal 2972	HD	Documentários
+1877	canal 2976	Canal 2976	HD	Filmes e Séries
+1878	canal 2977	Canal 2977	HD	Esportes
+1879	canal 2978	Canal 2978	HD	Notícias
+1880	canal 2979	Canal 2979	HD	Infantil
+1881	canal 2980	Canal 2980	HD	Documentários
+1882	canal 2984	Canal 2984	HD	Filmes e Séries
+1883	canal 2985	Canal 2985	HD	Esportes
+1884	canal 2986	Canal 2986	HD	Notícias
+1885	canal 2987	Canal 2987	HD	Infantil
+1886	canal 2988	Canal 2988	HD	Documentários
+1887	canal 2992	Canal 2992	HD	Filmes e Séries
+1888	canal 2993	Canal 2993	HD	Esportes
+1889	canal 2994	Canal 2994	HD	Notícias
+1890	canal 2995	Canal 2995	HD	Infantil
+1891	canal 2996	Canal 2996	HD	Documentários
+1892	canal 3000	Canal 3000	HD	Filmes e Séries
+1893	canal 3001	Canal 3001	HD	Esportes
+1894	canal 3002	Canal 3002	HD	Notícias
+1895	canal 3003	Canal 3003	HD	Infantil
+1896	canal 3004	Canal 3004	HD	Documentários
+1897	canal 3008	Canal 3008	HD	Filmes e Séries
+1898	canal 3009	Canal 3009	HD	Esportes
+1899	canal 3010	Canal 3010	HD	Notícias
+1900	canal 3011	Canal 3011	HD	Infantil
+1901	canal 3012	Canal 3012	HD	Documentários
+1902	canal 3016	Canal 3016	HD	Filmes e Séries
+1903	canal 3017	Canal 3017	HD	Esportes
+1904	canal 3018	Canal 3018	HD	Notícias
+1905	canal 3019	Canal 3019	HD	Infantil
+1906	canal 3020	Canal 3020	HD	Documentários
+1907	canal 3024	Canal 3024	HD	Filmes e Séries
+1908	canal 3025	Canal 3025	HD	Esportes
+1909	canal 3026	Canal 3026	HD	Notícias
+1910	canal 3027	Canal 3027	HD	Infantil
+1911	canal 3028	Canal 3028	HD	Documentários
+1912	canal 3032	Canal 3032	HD	Filmes e Séries
+1913	canal 3033	Canal 3033	HD	Esportes
+1914	canal 3034	Canal 3034	HD	Notícias
+1915	canal 3035	Canal 3035	HD	Infantil
+1916	canal 3036	Canal 3036	HD	Documentários
+1917	canal 3040	Canal 3040	HD	Filmes e Séries
+1918	canal 3041	Canal 3041	HD	Esportes
+1919	canal 3042	Canal 3042	HD	Notícias
+1920	canal 3043	Canal 3043	HD	Infantil
+1921	canal 3044	Canal 3044	HD	Documentários
+1922	canal 3048	Canal 3048	HD	Filmes e Séries
+1923	canal 3049	Canal 3049	HD	Esportes
+1924	canal 3050	Canal 3050	HD	Notícias
+1925	canal 3051	Canal 3051	HD	Infantil
+1926	canal 3052	Canal 3052	HD	Documentários
+1927	canal 3056	Canal 3056	HD	Filmes e Séries
+1928	canal 3057	Canal 3057	HD	Esportes
+1929	canal 3058	Canal 3058	HD	Notícias
+1930	canal 3059	Canal 3059	HD	Infantil
+1931	canal 3060	Canal 3060	HD	Documentários
+1932	canal 3064	Canal 3064	HD	Filmes e Séries
+1933	canal 3065	Canal 3065	HD	Esportes
+1934	canal 3066	Canal 3066	HD	Notícias
+1935	canal 3067	Canal 3067	HD	Infantil
+1936	canal 3068	Canal 3068	HD	Documentários
+1937	canal 3072	Canal 3072	HD	Filmes e Séries
+1938	canal 3073	Canal 3073	HD	Esportes
+1939	canal 3074	Canal 3074	HD	Notícias
+1940	canal 3075	Canal 3075	HD	Infantil
+1941	canal 3076	Canal 3076	HD	Documentários
+1942	canal 3080	Canal 3080	HD	Filmes e Séries
+1943	canal 3081	Canal 3081	HD	Esportes
+1944	canal 3082	Canal 3082	HD	Notícias
+1945	canal 3083	Canal 3083	HD	Infantil
+1946	canal 3084	Canal 3084	HD	Documentários
+1947	canal 3088	Canal 3088	HD	Filmes e Séries
+1948	canal 3089	Canal 3089	HD	Esportes
+1949	canal 3090	Canal 3090	HD	Notícias
+1950	canal 3091	Canal 3091	HD	Infantil
+1951	canal 3092	Canal 3092	HD	Documentários
+1952	canal 3096	Canal 3096	HD	Filmes e Séries
+1953	canal 3097	Canal 3097	HD	Esportes
+1954	canal 3098	Canal 3098	HD	Notícias
+1955	canal 3099	Canal 3099	HD	Infantil
+1956	canal 3100	Canal 3100	HD	Documentários
+1957	canal 3104	Canal 3104	HD	Filmes e Séries
+1958	canal 3105	Canal 3105	HD	Esportes
+1959	canal 3106	Canal 3106	HD	Notícias
+1960	canal 3107	Canal 3107	HD	Infantil
+1961	canal 3108	Canal 3108	HD	Documentários
+1962	canal 3112	Canal 3112	HD	Filmes e Séries
+1963	canal 3113	Canal 3113	HD	Esportes
+1964	canal 3114	Canal 3114	HD	Notícias
+1965	canal 3115	Canal 3115	HD	Infantil
+1966	canal 3116	Canal 3116	HD	Documentários
+1967	canal 3120	Canal 3120	HD	Filmes e Séries
+1968	canal 3121	Canal 3121	HD	Esportes
+1969	canal 3122	Canal 3122	HD	Notícias
+1970	canal 3123	Canal 3123	HD	Infantil
+1971	canal 3124	Canal 3124	HD	Documentários
+1972	canal 3128	Canal 3128	HD	Filmes e Séries
+1973	canal 3129	Canal 3129	HD	Esportes
+1974	canal 3130	Canal 3130	HD	Notícias
+1975	canal 3131	Canal 3131	HD	Infantil
+1976	canal 3132	Canal 3132	HD	Documentários
+1977	canal 3136	Canal 3136	HD	Filmes e Séries
+1978	canal 3137	Canal 3137	HD	Esportes
+1979	canal 3138	Canal 3138	HD	Notícias
+1980	canal 3139	Canal 3139	HD	Infantil
+1981	canal 3140	Canal 3140	HD	Documentários
+1982	canal 3144	Canal 3144	HD	Filmes e Séries
+1983	canal 3145	Canal 3145	HD	Esportes
+1984	canal 3146	Canal 3146	HD	Notícias
+1985	canal 3147	Canal 3147	HD	Infantil
+1986	canal 3148	Canal 3148	HD	Documentários
+1987	canal 3152	Canal 3152	HD	Filmes e Séries
+1988	canal 3153	Canal 3153	HD	Esportes
+1989	canal 3154	Canal 3154	HD	Notícias
+1990	canal 3155	Canal 3155	HD	Infantil
+1991	canal 3156	Canal 3156	HD	Documentários
+1992	canal 3160	Canal 3160	HD	Filmes e Séries
+1993	canal 3161	Canal 3161	HD	Esportes
+1994	canal 3162	Canal 3162	HD	Notícias
+1995	canal 3163	Canal 3163	HD	Infantil
+1996	canal 3164	Canal 3164	HD	Documentários
+1997	canal 3168	Canal 3168	HD	Filmes e Séries
+1998	canal 3169	Canal 3169	HD	Esportes
+1999	canal 3170	Canal 3170	HD	Notícias
+2000	canal 3171	Canal 3171	HD	Infantil
+2001	canal 3172	Canal 3172	HD	Documentários
+2002	canal 3176	Canal 3176	HD	Filmes e Séries
+2003	canal 3177	Canal 3177	HD	Esportes
+2004	canal 3178	Canal 3178	HD	Notícias
+2005	canal 3179	Canal 3179	HD	Infantil
+2006	canal 3180	Canal 3180	HD	Documentários
+2007	canal 3184	Canal 3184	HD	Filmes e Séries
+2008	canal 3185	Canal 3185	HD	Esportes
+2009	canal 3186	Canal 3186	HD	Notícias
+2010	canal 3187	Canal 3187	HD	Infantil
+2011	canal 3188	Canal 3188	HD	Documentários
+2012	canal 3192	Canal 3192	HD	Filmes e Séries
+2013	canal 3193	Canal 3193	HD	Esportes
+2014	canal 3194	Canal 3194	HD	Notícias
+2015	canal 3195	Canal 3195	HD	Infantil
+2016	canal 3196	Canal 3196	HD	Documentários
+2017	canal 3200	Canal 3200	HD	Filmes e Séries
+2018	canal 3201	Canal 3201	HD	Esportes
+2019	canal 3202	Canal 3202	HD	Notícias
+2020	canal 3203	Canal 3203	HD	Infantil
+2021	canal 3204	Canal 3204	HD	Documentários
+2022	canal 3208	Canal 3208	HD	Filmes e Séries
+2023	canal 3209	Canal 3209	HD	Esportes
+2024	canal 3210	Canal 3210	HD	Notícias
+2025	canal 3211	Canal 3211	HD	Infantil
+2026	canal 3212	Canal 3212	HD	Documentários
+2027	canal 3216	Canal 3216	HD	Filmes e Séries
+2028	canal 3217	Canal 3217	HD	Esportes
+2029	canal 3218	Canal 3218	HD	Notícias
+2030	canal 3219	Canal 3219	HD	Infantil
+2031	canal 3220	Canal 3220	HD	Documentários
+2032	canal 3224	Canal 3224	HD	Filmes e Séries
+2033	canal 3225	Canal 3225	HD	Esportes
+2034	canal 3226	Canal 3226	HD	Notícias
+2035	canal 3227	Canal 3227	HD	Infantil
+2036	canal 3228	Canal 3228	HD	Documentários
+2037	canal 3232	Canal 3232	HD	Filmes e Séries
+2038	canal 3233	Canal 3233	HD	Esportes
+2039	canal 3234	Canal 3234	HD	Notícias
+2040	canal 3235	Canal 3235	HD	Infantil
+2041	canal 3236	Canal 3236	HD	Documentários
+2042	canal 3240	Canal 3240	HD	Filmes e Séries
+2043	canal 3241	Canal 3241	HD	Esportes
+2044	canal 3242	Canal 3242	HD	Notícias
+2045	canal 3243	Canal 3243	HD	Infantil
+2046	canal 3244	Canal 3244	HD	Documentários
+2047	canal 3248	Canal 3248	HD	Filmes e Séries
+2048	canal 3249	Canal 3249	HD	Esportes
+2049	canal 3250	Canal 3250	HD	Notícias
+2050	canal 3251	Canal 3251	HD	Infantil
+2051	canal 3252	Canal 3252	HD	Documentários
+2052	canal 3256	Canal 3256	HD	Filmes e Séries
+2053	canal 3257	Canal 3257	HD	Esportes
+2054	canal 3258	Canal 3258	HD	Notícias
+2055	canal 3259	Canal 3259	HD	Infantil
+2056	canal 3260	Canal 3260	HD	Documentários
+2057	canal 3264	Canal 3264	HD	Filmes e Séries
+2058	canal 3265	Canal 3265	HD	Esportes
+2059	canal 3266	Canal 3266	HD	Notícias
+2060	canal 3267	Canal 3267	HD	Infantil
+2061	canal 3268	Canal 3268	HD	Documentários
+2062	canal 3272	Canal 3272	HD	Filmes e Séries
+2063	canal 3273	Canal 3273	HD	Esportes
+2064	canal 3274	Canal 3274	HD	Notícias
+2065	canal 3275	Canal 3275	HD	Infantil
+2066	canal 3276	Canal 3276	HD	Documentários
+2067	canal 3280	Canal 3280	HD	Filmes e Séries
+2068	canal 3281	Canal 3281	HD	Esportes
+2069	canal 3282	Canal 3282	HD	Notícias
+2070	canal 3283	Canal 3283	HD	Infantil
+2071	canal 3284	Canal 3284	HD	Documentários
+2072	canal 3288	Canal 3288	HD	Filmes e Séries
+2073	canal 3289	Canal 3289	HD	Esportes
+2074	canal 3290	Canal 3290	HD	Notícias
+2075	canal 3291	Canal 3291	HD	Infantil
+2076	canal 3292	Canal 3292	HD	Documentários
+2077	canal 3296	Canal 3296	HD	Filmes e Séries
+2078	canal 3297	Canal 3297	HD	Esportes
+2079	canal 3298	Canal 3298	HD	Notícias
+2080	canal 3299	Canal 3299	HD	Infantil
+2081	canal 3300	Canal 3300	HD	Documentários
+2082	canal 3304	Canal 3304	HD	Filmes e Séries
+2083	canal 3305	Canal 3305	HD	Esportes
+2084	canal 3306	Canal 3306	HD	Notícias
+2085	canal 3307	Canal 3307	HD	Infantil
+2086	canal 3308	Canal 3308	HD	Documentários
+2087	canal 3312	Canal 3312	HD	Filmes e Séries
+2088	canal 3313	Canal 3313	HD	Esportes
+2089	canal 3314	Canal 3314	HD	Notícias
+2090	canal 3315	Canal 3315	HD	Infantil
+2091	canal 3316	Canal 3316	HD	Documentários
+2092	canal 3320	Canal 3320	HD	Filmes e Séries
+2093	canal 3321	Canal 3321	HD	Esportes
+2094	canal 3322	Canal 3322	HD	Notícias
+2095	canal 3323	Canal 3323	HD	Infantil
+2096	canal 3324	Canal 3324	HD	Documentários
+2097	canal 3328	Canal 3328	HD	Filmes e Séries
+2098	canal 3329	Canal 3329	HD	Esportes
+2099	canal 3330	Canal 3330	HD	Notícias
+2100	canal 3331	Canal 3331	HD	Infantil
+2101	canal 3332	Canal 3332	HD	Documentários
+2102	canal 3336	Canal 3336	HD	Filmes e Séries
+2103	canal 3337	Canal 3337	HD	Esportes
+2104	canal 3338	Canal 3338	HD	Notícias
+2105	canal 3339	Canal 3339	HD	Infantil
+2106	canal 3340	Canal 3340	HD	Documentários
+2107	canal 3344	Canal 3344	HD	Filmes e Séries
+2108	canal 3345	Canal 3345	HD	Esportes
+2109	canal 3346	Canal 3346	HD	Notícias
+2110	canal 3347	Canal 3347	HD	Infantil
+2111	canal 3348	Canal 3348	HD	Documentários
+2112	canal 3352	Canal 3352	HD	Filmes e Séries
+2113	canal 3353	Canal 3353	HD	Esportes
+2114	canal 3354	Canal 3354	HD	Notícias
+2115	canal 3355	Canal 3355	HD	Infantil
+2116	canal 3356	Canal 3356	HD	Documentários
+2117	canal 3360	Canal 3360	HD	Filmes e Séries
+2118	canal 3361	Canal 3361	HD	Esportes
+2119	canal 3362	Canal 3362	HD	Notícias
+2120	canal 3363	Canal 3363	HD	Infantil
+2121	canal 3364	Canal 3364	HD	Documentários
+2122	canal 3368	Canal 3368	HD	Filmes e Séries
+2123	canal 3369	Canal 3369	HD	Esportes
+2124	canal 3370	Canal 3370	HD	Notícias
+2125	canal 3371	Canal 3371	HD	Infantil
+2126	canal 3372	Canal 3372	HD	Documentários
+2127	canal 3376	Canal 3376	HD	Filmes e Séries
+2128	canal 3377	Canal 3377	HD	Esportes
+2129	canal 3378	Canal 3378	HD	Notícias
+2130	canal 3379	Canal 3379	HD	Infantil
+2131	canal 3380	Canal 3380	HD	Documentários
+2132	canal 3384	Canal 3384	HD	Filmes e Séries
+2133	canal 3385	Canal 3385	HD	Esportes
+2134	canal 3386	Canal 3386	HD	Notícias
+2135	canal 3387	Canal 3387	HD	Infantil
+2136	canal 3388	Canal 3388	HD	Documentários
+2137	canal 3392	Canal 3392	HD	Filmes e Séries
+2138	canal 3393	Canal 3393	HD	Esportes
+2139	canal 3394	Canal 3394	HD	Notícias
+2140	canal 3395	Canal 3395	HD	Infantil
+2141	canal 3396	Canal 3396	HD	Documentários
+2142	canal 3400	Canal 3400	HD	Filmes e Séries
+2143	canal 3401	Canal 3401	HD	Esportes
+2144	canal 3402	Canal 3402	HD	Notícias
+2145	canal 3403	Canal 3403	HD	Infantil
+2146	canal 3404	Canal 3404	HD	Documentários
+2147	canal 3408	Canal 3408	HD	Filmes e Séries
+2148	canal 3409	Canal 3409	HD	Esportes
+2149	canal 3410	Canal 3410	HD	Notícias
+2150	canal 3411	Canal 3411	HD	Infantil
+2151	canal 3412	Canal 3412	HD	Documentários
+2152	canal 3416	Canal 3416	HD	Filmes e Séries
+2153	canal 3417	Canal 3417	HD	Esportes
+2154	canal 3418	Canal 3418	HD	Notícias
+2155	canal 3419	Canal 3419	HD	Infantil
+2156	canal 3420	Canal 3420	HD	Documentários
+2157	canal 3424	Canal 3424	HD	Filmes e Séries
+2158	canal 3425	Canal 3425	HD	Esportes
+2159	canal 3426	Canal 3426	HD	Notícias
+2160	canal 3427	Canal 3427	HD	Infantil
+2161	canal 3428	Canal 3428	HD	Documentários
+2162	canal 3432	Canal 3432	HD	Filmes e Séries
+2163	canal 3433	Canal 3433	HD	Esportes
+2164	canal 3434	Canal 3434	HD	Notícias
+2165	canal 3435	Canal 3435	HD	Infantil
+2166	canal 3436	Canal 3436	HD	Documentários
+2167	canal 3440	Canal 3440	HD	Filmes e Séries
+2168	canal 3441	Canal 3441	HD	Esportes
+2169	canal 3442	Canal 3442	HD	Notícias
+2170	canal 3443	Canal 3443	HD	Infantil
+2171	canal 3444	Canal 3444	HD	Documentários
+2172	canal 3448	Canal 3448	HD	Filmes e Séries
+2173	canal 3449	Canal 3449	HD	Esportes
+2174	canal 3450	Canal 3450	HD	Notícias
+2175	canal 3451	Canal 3451	HD	Infantil
+2176	canal 3452	Canal 3452	HD	Documentários
+2177	canal 3456	Canal 3456	HD	Filmes e Séries
+2178	canal 3457	Canal 3457	HD	Esportes
+2179	canal 3458	Canal 3458	HD	Notícias
+2180	canal 3459	Canal 3459	HD	Infantil
+2181	canal 3460	Canal 3460	HD	Documentários
+2182	canal 3464	Canal 3464	HD	Filmes e Séries
+2183	canal 3465	Canal 3465	HD	Esportes
+2184	canal 3466	Canal 3466	HD	Notícias
+2185	canal 3467	Canal 3467	HD	Infantil
+2186	canal 3468	Canal 3468	HD	Documentários
+2187	canal 3472	Canal 3472	HD	Filmes e Séries
+2188	canal 3473	Canal 3473	HD	Esportes
+2189	canal 3474	Canal 3474	HD	Notícias
+2190	canal 3475	Canal 3475	HD	Infantil
+2191	canal 3476	Canal 3476	HD	Documentários
+2192	canal 3480	Canal 3480	HD	Filmes e Séries
+2193	canal 3481	Canal 3481	HD	Esportes
+2194	canal 3482	Canal 3482	HD	Notícias
+2195	canal 3483	Canal 3483	HD	Infantil
+2196	canal 3484	Canal 3484	HD	Documentários
+2197	canal 3488	Canal 3488	HD	Filmes e Séries
+2198	canal 3489	Canal 3489	HD	Esportes
+2199	canal 3490	Canal 3490	HD	Notícias
+2200	canal 3491	Canal 3491	HD	Infantil
+2201	canal 3492	Canal 3492	HD	Documentários
+2202	canal 3496	Canal 3496	HD	Filmes e Séries
+2203	canal 3497	Canal 3497	HD	Esportes
+2204	canal 3498	Canal 3498	HD	Notícias
+2205	canal 3499	Canal 3499	HD	Infantil
+-	globo sp	Globo SP	HD,FHD,SD,4K	Canais Abertos
+-	globo rj	Globo RJ	HD,FHD,SD,4K	Canais Abertos
+-	canal 5	Canal 5	HD	24 Horas
+-	canal 6	Canal 6	HD	Canais Portugal
+-	canal 13	Canal 13	HD	24 Horas
+-	canal 14	Canal 14	HD	Canais Portugal
+-	canal 21	Canal 21	HD	24 Horas
+-	canal 22	Canal 22	HD	Canais Portugal
+-	canal 29	Canal 29	HD	24 Horas
+-	canal 30	Canal 30	HD	Canais Portugal
+-	canal 37	Canal 37	HD	24 Horas
+-	canal 38	Canal 38	HD	Canais Portugal
+-	canal 45	Canal 45	HD	24 Horas
+-	canal 46	Canal 46	HD	Canais Portugal
+-	canal 53	Canal 53	HD	24 Horas
+-	canal 54	Canal 54	HD	Canais Portugal
+-	canal 61	Canal 61	HD	24 Horas
+-	canal 62	Canal 62	HD	Canais Portugal
+-	canal 69	Canal 69	HD	24 Horas
+-	canal 70	Canal 70	HD	Canais Portugal
+-	canal 77	Canal 77	HD	24 Horas
+-	canal 78	Canal 78	HD	Canais Portugal
+-	canal 85	Canal 85	HD	24 Horas
+-	canal 86	Canal 86	HD	Canais Portugal
+-	canal 93	Canal 93	HD	24 Horas
+-	canal 94	Canal 94	HD	Canais Portugal
+-	canal 101	Canal 101	HD	24 Horas
+-	canal 102	Canal 102	HD	Canais Portugal
+-	canal 109	Canal 109	HD	24 Horas
+-	canal 110	Canal 110	HD	Canais Portugal
+-	canal 117	Canal 117	HD	24 Horas
+-	canal 118	Canal 118	HD	Canais Portugal
+-	canal 125	Canal 125	HD	24 Horas
+-	canal 126	Canal 126	HD	Canais Portugal
+-	canal 133	Canal 133	HD	24 Horas
+-	canal 134	Canal 134	HD	Canais Portugal
+-	canal 141	Canal 141	HD	24 Horas
+-	canal 142	Canal 142	HD	Canais Portugal
+-	canal 149	Canal 149	HD	24 Horas
+-	canal 150	Canal 150	HD	Canais Portugal
+-	canal 157	Canal 157	HD	24 Horas
+-	canal 158	Canal 158	HD	Canais Portugal
+-	canal 165	Canal 165	HD	24 Horas
+-	canal 166	Canal 166	HD	Canais Portugal
+-	canal 173	Canal 173	HD	24 Horas
+-	canal 174	Canal 174	HD	Canais Portugal
+-	canal 181	Canal 181	HD	24 Horas
+-	canal 182	Canal 182	HD	Canais Portugal
+-	canal 189	Canal 189	HD	24 Horas
+-	canal 190	Canal 190	HD	Canais Portugal
+-	canal 197	Canal 197	HD	24 Horas
+-	canal 198	Canal 198	HD	Canais Portugal
+-	canal 205	Canal 205	HD	24 Horas
+-	canal 206	Canal 206	HD	Canais Portugal
+-	canal 213	Canal 213	HD	24 Horas
+-	canal 214	Canal 214	HD	Canais Portugal
+-	canal 221	Canal 221	HD	24 Horas
+-	canal 222	Canal 222	HD	Canais Portugal
+-	canal 229	Canal 229	HD	24 Horas
+-	canal 230	Canal 230	HD	Canais Portugal
+-	canal 237	Canal 237	HD	24 Horas
+-	canal 238	Canal 238	HD	Canais Portugal
+-	canal 245	Canal 245	HD	24 Horas
+-	canal 246	Canal 246	HD	Canais Portugal
+-	canal 253	Canal 253	HD	24 Horas
+-	canal 254	Canal 254	HD	Canais Portugal
+-	canal 261	Canal 261	HD	24 Horas
+-	canal 262	Canal 262	HD	Canais Portugal
+-	canal 269	Canal 269	HD	24 Horas
+-	canal 270	Canal 270	HD	Canais Portugal
+-	canal 277	Canal 277	HD	24 Horas
+-	canal 278	Canal 278	HD	Canais Portugal
+-	canal 285	Canal 285	HD	24 Horas
+-	canal 286	Canal 286	HD	Canais Portugal
+-	canal 293	Canal 293	HD	24 Horas
+-	canal 294	Canal 294	HD	Canais Portugal
+-	canal 301	Canal 301	HD	24 Horas
+-	canal 302	Canal 302	HD	Canais Portugal
+-	canal 309	Canal 309	HD	24 Horas
+-	canal 310	Canal 310	HD	Canais Portugal
+-	canal 317	Canal 317	HD	24 Horas
+-	canal 318	Canal 318	HD	Canais Portugal
+-	canal 325	Canal 325	HD	24 Horas
+-	canal 326	Canal 326	HD	Canais Portugal
+-	canal 333	Canal 333	HD	24 Horas
+-	canal 334	Canal 334	HD	Canais Portugal
+-	canal 341	Canal 341	HD	24 Horas
+-	canal 342	Canal 342	HD	Canais Portugal
+-	canal 349	Canal 349	HD	24 Horas
+-	canal 350	Canal 350	HD	Canais Portugal
+-	canal 357	Canal 357	HD	24 Horas
+-	canal 358	Canal 358	HD	Canais Portugal
+-	canal 365	Canal 365	HD	24 Horas
+-	canal 366	Canal 366	HD	Canais Portugal
+-	canal 373	Canal 373	HD	24 Horas
+-	canal 374	Canal 374	HD	Canais Portugal
+-	canal 381	Canal 381	HD	24 Horas
+-	canal 382	Canal 382	HD	Canais Portugal
+-	canal 389	Canal 389	HD	24 Horas
+-	canal 390	Canal 390	HD	Canais Portugal
+-	canal 397	Canal 397	HD	24 Horas
+-	canal 398	Canal 398	HD	Canais Portugal
+-	canal 405	Canal 405	HD	24 Horas
+-	canal 406	Canal 406	HD	Canais Portugal
+-	canal 413	Canal 413	HD	24 Horas
+-	canal 414	Canal 414	HD	Canais Portugal
+-	canal 421	Canal 421	HD	24 Horas
+-	canal 422	Canal 422	HD	Canais Portugal
+-	canal 429	Canal 429	HD	24 Horas
+-	canal 430	Canal 430	HD	Canais Portugal
+-	canal 437	Canal 437	HD	24 Horas
+-	canal 438	Canal 438	HD	Canais Portugal
+-	canal 445	Canal 445	HD	24 Horas
+-	canal 446	Canal 446	HD	Canais Portugal
+-	canal 453	Canal 453	HD	24 Horas
+-	canal 454	Canal 454	HD	Canais Portugal
+-	canal 461	Canal 461	HD	24 Horas
+-	canal 462	Canal 462	HD	Canais Portugal
+-	canal 469	Canal 469	HD	24 Horas
+-	canal 470	Canal 470	HD	Canais Portugal
+-	canal 477	Canal 477	HD	24 Horas
+-	canal 478	Canal 478	HD	Canais Portugal
+-	canal 485	Canal 485	HD	24 Horas
+-	canal 486	Canal 486	HD	Canais Portugal
+-	canal 493	Canal 493	HD	24 Horas
+-	canal 494	Canal 494	HD	Canais Portugal
+-	canal 501	Canal 501	HD	24 Horas
+-	canal 502	Canal 502	HD	Canais Portugal
+-	canal 509	Canal 509	HD	24 Horas
+-	canal 510	Canal 510	HD	Canais Portugal
+-	canal 517	Canal 517	HD	24 Horas
+-	canal 518	Canal 518	HD	Canais Portugal
+-	canal 525	Canal 525	HD	24 Horas
+-	canal 526	Canal 526	HD	Canais Portugal
+-	canal 533	Canal 533	HD	24 Horas
+-	canal 534	Canal 534	HD	Canais Portugal
+-	canal 541	Canal 541	HD	24 Horas
+-	canal 542	Canal 542	HD	Canais Portugal
+-	canal 549	Canal 549	HD	24 Horas
+-	canal 550	Canal 550	HD	Canais Portugal
+-	canal 557	Canal 557	HD	24 Horas
+-	canal 558	Canal 558	HD	Canais Portugal
+-	canal 565	Canal 565	HD	24 Horas
+-	canal 566	Canal 566	HD	Canais Portugal
+-	canal 573	Canal 573	HD	24 Horas
+-	canal 574	Canal 574	HD	Canais Portugal
+-	canal 581	Canal 581	HD	24 Horas
+-	canal 582	Canal 582	HD	Canais Portugal
+-	canal 589	Canal 589	HD	24 Horas
+-	canal 590	Canal 590	HD	Canais Portugal
+-	canal 597	Canal 597	HD	24 Horas
+-	canal 598	Canal 598	HD	Canais Portugal
+-	canal 605	Canal 605	HD	24 Horas
+-	canal 606	Canal 606	HD	Canais Portugal
+-	canal 613	Canal 613	HD	24 Horas
+-	canal 614	Canal 614	HD	Canais Portugal
+-	canal 621	Canal 621	HD	24 Horas
+-	canal 622	Canal 622	HD	Canais Portugal
+-	canal 629	Canal 629	HD	24 Horas
+-	canal 630	Canal 630	HD	Canais Portugal
+-	canal 637	Canal 637	HD	24 Horas
+-	canal 638	Canal 638	HD	Canais Portugal
+-	canal 645	Canal 645	HD	24 Horas
+-	canal 646	Canal 646	HD	Canais Portugal
+-	canal 653	Canal 653	HD	24 Horas
+-	canal 654	Canal 654	HD	Canais Portugal
+-	canal 661	Canal 661	HD	24 Horas
+-	canal 662	Canal 662	HD	Canais Portugal
+-	canal 669	Canal 669	HD	24 Horas
+-	canal 670	Canal 670	HD	Canais Portugal
+-	canal 677	Canal 677	HD	24 Horas
+-	canal 678	Canal 678	HD	Canais Portugal
+-	canal 685	Canal 685	HD	24 Horas
+-	canal 686	Canal 686	HD	Canais Portugal
+-	canal 693	Canal 693	HD	24 Horas
+-	canal 694	Canal 694	HD	Canais Portugal
+-	canal 701	Canal 701	HD	24 Horas
+-	canal 702	Canal 702	HD	Canais Portugal
+-	canal 709	Canal 709	HD	24 Horas
+-	canal 710	Canal 710	HD	Canais Portugal
+-	canal 717	Canal 717	HD	24 Horas
+-	canal 718	Canal 718	HD	Canais Portugal
+-	canal 725	Canal 725	HD	24 Horas
+-	canal 726	Canal 726	HD	Canais Portugal
+-	canal 733	Canal 733	HD	24 Horas
+-	canal 734	Canal 734	HD	Canais Portugal
+-	canal 741	Canal 741	HD	24 Horas
+-	canal 742	Canal 742	HD	Canais Portugal
+-	canal 749	Canal 749	HD	24 Horas
+-	canal 750	Canal 750	HD	Canais Portugal
+-	canal 757	Canal 757	HD	24 Horas
+-	canal 758	Canal 758	HD	Canais Portugal
+-	canal 765	Canal 765	HD	24 Horas
+-	canal 766	Canal 766	HD	Canais Portugal
+-	canal 773	Canal 773	HD	24 Horas
+-	canal 774	Canal 774	HD	Canais Portugal
+-	canal 781	Canal 781	HD	24 Horas
+-	canal 782	Canal 782	HD	Canais Portugal
+-	canal 789	Canal 789	HD	24 Horas
+-	canal 790	Canal 790	HD	Canais Portugal
+-	canal 797	Canal 797	HD	24 Horas
+-	canal 798	Canal 798	HD	Canais Portugal
+-	canal 805	Canal 805	HD	24 Horas
+-	canal 806	Canal 806	HD	Canais Portugal
+-	canal 813	Canal 813	HD	24 Horas
+-	canal 814	Canal 814	HD	Canais Portugal
+-	canal 821	Canal 821	HD	24 Horas
+-	canal 822	Canal 822	HD	Canais Portugal
+-	canal 829	Canal 829	HD	24 Horas
+-	canal 830	Canal 830	HD	Canais Portugal
+-	canal 837	Canal 837	HD	24 Horas
+-	canal 838	Canal 838	HD	Canais Portugal
+-	canal 845	Canal 845	HD	24 Horas
+-	canal 846	Canal 846	HD	Canais Portugal
+-	canal 853	Canal 853	HD	24 Horas
+-	canal 854	Canal 854	HD	Canais Portugal
+-	canal 861	Canal 861	HD	24 Horas
+-	canal 862	Canal 862	HD	Canais Portugal
+-	canal 869	Canal 869	HD	24 Horas
+-	canal 870	Canal 870	HD	Canais Portugal
+-	canal 877	Canal 877	HD	24 Horas
+-	canal 878	Canal 878	HD	Canais Portugal
+-	canal 885	Canal 885	HD	24 Horas
+-	canal 886	Canal 886	HD	Canais Portugal
+-	canal 893	Canal 893	HD	24 Horas
+-	canal 894	Canal 894	HD	Canais Portugal
+-	canal 901	Canal 901	HD	24 Horas
+-	canal 902	Canal 902	HD	Canais Portugal
+-	canal 909	Canal 909	HD	24 Horas
+-	canal 910	Canal 910	HD	Canais Portugal
+-	canal 917	Canal 917	HD	24 Horas
+-	canal 918	Canal 918	HD	Canais Portugal
+-	canal 925	Canal 925	HD	24 Horas
+-	canal 926	Canal 926	HD	Canais Portugal
+-	canal 933	Canal 933	HD	24 Horas
+-	canal 934	Canal 934	HD	Canais Portugal
+-	canal 941	Canal 941	HD	24 Horas
+-	canal 942	Canal 942	HD	Canais Portugal
+-	canal 949	Canal 949	HD	24 Horas
+-	canal 950	Canal 950	HD	Canais Portugal
+-	canal 957	Canal 957	HD	24 Horas
+-	canal 958	Canal 958	HD	Canais Portugal
+-	canal 965	Canal 965	HD	24 Horas
+-	canal 966	Canal 966	HD	Canais Portugal
+-	canal 973	Canal 973	HD	24 Horas
+-	canal 974	Canal 974	HD	Canais Portugal
+-	canal 981	Canal 981	HD	24 Horas
+-	canal 982	Canal 982	HD	Canais Portugal
+-	canal 989	Canal 989	HD	24 Horas
+-	canal 990	Canal 990	HD	Canais Portugal
+-	canal 997	Canal 997	HD	24 Horas
+-	canal 998	Canal 998	HD	Canais Portugal
+-	canal 1005	Canal 1005	HD	24 Horas
+-	canal 1006	Canal 1006	HD	Canais Portugal
+-	canal 1013	Canal 1013	HD	24 Horas
+-	canal 1014	Canal 1014	HD	Canais Portugal
+-	canal 1021	Canal 1021	HD	24 Horas
+-	canal 1022	Canal 1022	HD	Canais Portugal
+-	canal 1029	Canal 1029	HD	24 Horas
+-	canal 1030	Canal 1030	HD	Canais Portugal
+-	canal 1037	Canal 1037	HD	24 Horas
+-	canal 1038	Canal 1038	HD	Canais Portugal
+-	canal 1045	Canal 1045	HD	24 Horas
+-	canal 1046	Canal 1046	HD	Canais Portugal
+-	canal 1053	Canal 1053	HD	24 Horas
+-	canal 1054	Canal 1054	HD	Canais Portugal
+-	canal 1061	Canal 1061	HD	24 Horas
+-	canal 1062	Canal 1062	HD	Canais Portugal
+-	canal 1069	Canal 1069	HD	24 Horas
+-	canal 1070	Canal 1070	HD	Canais Portugal
+-	canal 1077	Canal 1077	HD	24 Horas
+-	canal 1078	Canal 1078	HD	Canais Portugal
+-	canal 1085	Canal 1085	HD	24 Horas
+-	canal 1086	Canal 1086	HD	Canais Portugal
+-	canal 1093	Canal 1093	HD	24 Horas
+-	canal 1094	Canal 1094	HD	Canais Portugal
+-	canal 1101	Canal 1101	HD	24 Horas
+-	canal 1102	Canal 1102	HD	Canais Portugal
+-	canal 1109	Canal 1109	HD	24 Horas
+-	canal 1110	Canal 1110	HD	Canais Portugal
+-	canal 1117	Canal 1117	HD	24 Horas
+-	canal 1118	Canal 1118	HD	Canais Portugal
+-	canal 1125	Canal 1125	HD	24 Horas
+-	canal 1126	Canal 1126	HD	Canais Portugal
+-	canal 1133	Canal 1133	HD	24 Horas
+-	canal 1134	Canal 1134	HD	Canais Portugal
+-	canal 1141	Canal 1141	HD	24 Horas
+-	canal 1142	Canal 1142	HD	Canais Portugal
+-	canal 1149	Canal 1149	HD	24 Horas
+-	canal 1150	Canal 1150	HD	Canais Portugal
+-	canal 1157	Canal 1157	HD	24 Horas
+-	canal 1158	Canal 1158	HD	Canais Portugal
+-	canal 1165	Canal 1165	HD	24 Horas
+-	canal 1166	Canal 1166	HD	Canais Portugal
+-	canal 1173	Canal 1173	HD	24 Horas
+-	canal 1174	Canal 1174	HD	Canais Portugal
+-	canal 1181	Canal 1181	HD	24 Horas
+-	canal 1182	Canal 1182	HD	Canais Portugal
+-	canal 1189	Canal 1189	HD	24 Horas
+-	canal 1190	Canal 1190	HD	Canais Portugal
+-	canal 1197	Canal 1197	HD	24 Horas
+-	canal 1198	Canal 1198	HD	Canais Portugal
+-	canal 1205	Canal 1205	HD	24 Horas
+-	canal 1206	Canal 1206	HD	Canais Portugal
+-	canal 1213	Canal 1213	HD	24 Horas
+-	canal 1214	Canal 1214	HD	Canais Portugal
+-	canal 1221	Canal 1221	HD	24 Horas
+-	canal 1222	Canal 1222	HD	Canais Portugal
+-	canal 1229	Canal 1229	HD	24 Horas
+-	canal 1230	Canal 1230	HD	Canais Portugal
+-	canal 1237	Canal 1237	HD	24 Horas
+-	canal 1238	Canal 1238	HD	Canais Portugal
+-	canal 1245	Canal 1245	HD	24 Horas
+-	canal 1246	Canal 1246	HD	Canais Portugal
+-	canal 1253	Canal 1253	HD	24 Horas
+-	canal 1254	Canal 1254	HD	Canais Portugal
+-	canal 1261	Canal 1261	HD	24 Horas
+-	canal 1262	Canal 1262	HD	Canais Portugal
+-	canal 1269	Canal 1269	HD	24 Horas
+-	canal 1270	Canal 1270	HD	Canais Portugal
+-	canal 1277	Canal 1277	HD	24 Horas
+-	canal 1278	Canal 1278	HD	Canais Portugal
+-	canal 1285	Canal 1285	HD	24 Horas
+-	canal 1286	Canal 1286	HD	Canais Portugal
+-	canal 1293	Canal 1293	HD	24 Horas
+-	canal 1294	Canal 1294	HD	Canais Portugal
+-	canal 1301	Canal 1301	HD	24 Horas
+-	canal 1302	Canal 1302	HD	Canais Portugal
+-	canal 1309	Canal 1309	HD	24 Horas
+-	canal 1310	Canal 1310	HD	Canais Portugal
+-	canal 1317	Canal 1317	HD	24 Horas
+-	canal 1318	Canal 1318	HD	Canais Portugal
+-	canal 1325	Canal 1325	HD	24 Horas
+-	canal 1326	Canal 1326	HD	Canais Portugal
+-	canal 1333	Canal 1333	HD	24 Horas
+-	canal 1334	Canal 1334	HD	Canais Portugal
+-	canal 1341	Canal 1341	HD	24 Horas
+-	canal 1342	Canal 1342	HD	Canais Portugal
+-	canal 1349	Canal 1349	HD	24 Horas
+-	canal 1350	Canal 1350	HD	Canais Portugal
+-	canal 1357	Canal 1357	HD	24 Horas
+-	canal 1358	Canal 1358	HD	Canais Portugal
+-	canal 1365	Canal 1365	HD	24 Horas
+-	canal 1366	Canal 1366	HD	Canais Portugal
+-	canal 1373	Canal 1373	HD	24 Horas
+-	canal 1374	Canal 1374	HD	Canais Portugal
+-	canal 1381	Canal 1381	HD	24 Horas
+-	canal 1382	Canal 1382	HD	Canais Portugal
+-	canal 1389	Canal 1389	HD	24 Horas
+-	canal 1390	Canal 1390	HD	Canais Portugal
+-	canal 1397	Canal 1397	HD	24 Horas
+-	canal 1398	Canal 1398	HD	Canais Portugal
+-	canal 1405	Canal 1405	HD	24 Horas
+-	canal 1406	Canal 1406	HD	Canais Portugal
+-	canal 1413	Canal 1413	HD	24 Horas
+-	canal 1414	Canal 1414	HD	Canais Portugal
+-	canal 1421	Canal 1421	HD	24 Horas
+-	canal 1422	Canal 1422	HD	Canais Portugal
+-	canal 1429	Canal 1429	HD	24 Horas
+-	canal 1430	Canal 1430	HD	Canais Portugal
+-	canal 1437	Canal 1437	HD	24 Horas
+-	canal 1438	Canal 1438	HD	Canais Portugal
+-	canal 1445	Canal 1445	HD	24 Horas
+-	canal 1446	Canal 1446	HD	Canais Portugal
+-	canal 1453	Canal 1453	HD	24 Horas
+-	canal 1454	Canal 1454	HD	Canais Portugal
+-	canal 1461	Canal 1461	HD	24 Horas
+-	canal 1462	Canal 1462	HD	Canais Portugal
+-	canal 1469	Canal 1469	HD	24 Horas
+-	canal 1470	Canal 1470	HD	Canais Portugal
+-	canal 1477	Canal 1477	HD	24 Horas
+-	canal 1478	Canal 1478	HD	Canais Portugal
+-	canal 1485	Canal 1485	HD	24 Horas
+-	canal 1486	Canal 1486	HD	Canais Portugal
+-	canal 1493	Canal 1493	HD	24 Horas
+-	canal 1494	Canal 1494	HD	Canais Portugal
+-	canal 1501	Canal 1501	HD	24 Horas
+-	canal 1502	Canal 1502	HD	Canais Portugal
+-	canal 1509	Canal 1509	HD	24 Horas
+-	canal 1510	Canal 1510	HD	Canais Portugal
+-	canal 1517	Canal 1517	HD	24 Horas
+-	canal 1518	Canal 1518	HD	Canais Portugal
+-	canal 1525	Canal 1525	HD	24 Horas
+-	canal 1526	Canal 1526	HD	Canais Portugal
+-	canal 1533	Canal 1533	HD	24 Horas
+-	canal 1534	Canal 1534	HD	Canais Portugal
+-	canal 1541	Canal 1541	HD	24 Horas
+-	canal 1542	Canal 1542	HD	Canais Portugal
+-	canal 1549	Canal 1549	HD	24 Horas
+-	canal 1550	Canal 1550	HD	Canais Portugal
+-	canal 1557	Canal 1557	HD	24 Horas
+-	canal 1558	Canal 1558	HD	Canais Portugal
+-	canal 1565	Canal 1565	HD	24 Horas
+-	canal 1566	Canal 1566	HD	Canais Portugal
+-	canal 1573	Canal 1573	HD	24 Horas
+-	canal 1574	Canal 1574	HD	Canais Portugal
+-	canal 1581	Canal 1581	HD	24 Horas
+-	canal 1582	Canal 1582	HD	Canais Portugal
+-	canal 1589	Canal 1589	HD	24 Horas
+-	canal 1590	Canal 1590	HD	Canais Portugal
+-	canal 1597	Canal 1597	HD	24 Horas
+-	canal 1598	Canal 1598	HD	Canais Portugal
+-	canal 1605	Canal 1605	HD	24 Horas
+-	canal 1606	Canal 1606	HD	Canais Portugal
+-	canal 1613	Canal 1613	HD	24 Horas
+-	canal 1614	Canal 1614	HD	Canais Portugal
+-	canal 1621	Canal 1621	HD	24 Horas
+-	canal 1622	Canal 1622	HD	Canais Portugal
+-	canal 1629	Canal 1629	HD	24 Horas
+-	canal 1630	Canal 1630	HD	Canais Portugal
+-	canal 1637	Canal 1637	HD	24 Horas
+-	canal 1638	Canal 1638	HD	Canais Portugal
+-	canal 1645	Canal 1645	HD	24 Horas
+-	canal 1646	Canal 1646	HD	Canais Portugal
+-	canal 1653	Canal 1653	HD	24 Horas
+-	canal 1654	Canal 1654	HD	Canais Portugal
+-	canal 1661	Canal 1661	HD	24 Horas
+-	canal 1662	Canal 1662	HD	Canais Portugal
+-	canal 1669	Canal 1669	HD	24 Horas
+-	canal 1670	Canal 1670	HD	Canais Portugal
+-	canal 1677	Canal 1677	HD	24 Horas
+-	canal 1678	Canal 1678	HD	Canais Portugal
+-	canal 1685	Canal 1685	HD	24 Horas
+-	canal 1686	Canal 1686	HD	Canais Portugal
+-	canal 1693	Canal 1693	HD	24 Horas
+-	canal 1694	Canal 1694	HD	Canais Portugal
+-	canal 1701	Canal 1701	HD	24 Horas
+-	canal 1702	Canal 1702	HD	Canais Portugal
+-	canal 1709	Canal 1709	HD	24 Horas
+-	canal 1710	Canal 1710	HD	Canais Portugal
+-	canal 1717	Canal 1717	HD	24 Horas
+-	canal 1718	Canal 1718	HD	Canais Portugal
+-	canal 1725	Canal 1725	HD	24 Horas
+-	canal 1726	Canal 1726	HD	Canais Portugal
+-	canal 1733	Canal 1733	HD	24 Horas
+-	canal 1734	Canal 1734	HD	Canais Portugal
+-	canal 1741	Canal 1741	HD	24 Horas
+-	canal 1742	Canal 1742	HD	Canais Portugal
+-	canal 1749	Canal 1749	HD	24 Horas
+-	canal 1750	Canal 1750	HD	Canais Portugal
+-	canal 1757	Canal 1757	HD	24 Horas
+-	canal 1758	Canal 1758	HD	Canais Portugal
+-	canal 1765	Canal 1765	HD	24 Horas
+-	canal 1766	Canal 1766	HD	Canais Portugal
+-	canal 1773	Canal 1773	HD	24 Horas
+-	canal 1774	Canal 1774	HD	Canais Portugal
+-	canal 1781	Canal 1781	HD	24 Horas
+-	canal 1782	Canal 1782	HD	Canais Portugal
+-	canal 1789	Canal 1789	HD	24 Horas
+-	canal 1790	Canal 1790	HD	Canais Portugal
+-	canal 1797	Canal 1797	HD	24 Horas
+-	canal 1798	Canal 1798	HD	Canais Portugal
+-	canal 1805	Canal 1805	HD	24 Horas
+-	canal 1806	Canal 1806	HD	Canais Portugal
+-	canal 1813	Canal 1813	HD	24 Horas
+-	canal 1814	Canal 1814	HD	Canais Portugal
+-	canal 1821	Canal 1821	HD	24 Horas
+-	canal 1822	Canal 1822	HD	Canais Portugal
+-	canal 1829	Canal 1829	HD	24 Horas
+-	canal 1830	Canal 1830	HD	Canais Portugal
+-	canal 1837	Canal 1837	HD	24 Horas
+-	canal 1838	Canal 1838	HD	Canais Portugal
+-	canal 1845	Canal 1845	HD	24 Horas
+-	canal 1846	Canal 1846	HD	Canais Portugal
+-	canal 1853	Canal 1853	HD	24 Horas
+-	canal 1854	Canal 1854	HD	Canais Portugal
+-	canal 1861	Canal 1861	HD	24 Horas
+-	canal 1862	Canal 1862	HD	Canais Portugal
+-	canal 1869	Canal 1869	HD	24 Horas
+-	canal 1870	Canal 1870	HD	Canais Portugal
+-	canal 1877	Canal 1877	HD	24 Horas
+-	canal 1878	Canal 1878	HD	Canais Portugal
+-	canal 1885	Canal 1885	HD	24 Horas
+-	canal 1886	Canal 1886	HD	Canais Portugal
+-	canal 1893	Canal 1893	HD	24 Horas
+-	canal 1894	Canal 1894	HD	Canais Portugal
+-	canal 1901	Canal 1901	HD	24 Horas
+-	canal 1902	Canal 1902	HD	Canais Portugal
+-	canal 1909	Canal 1909	HD	24 Horas
+-	canal 1910	Canal 1910	HD	Canais Portugal
+-	canal 1917	Canal 1917	HD	24 Horas
+-	canal 1918	Canal 1918	HD	Canais Portugal
+-	canal 1925	Canal 1925	HD	24 Horas
+-	canal 1926	Canal 1926	HD	Canais Portugal
+-	canal 1933	Canal 1933	HD	24 Horas
+-	canal 1934	Canal 1934	HD	Canais Portugal
+-	canal 1941	Canal 1941	HD	24 Horas
+-	canal 1942	Canal 1942	HD	Canais Portugal
+-	canal 1949	Canal 1949	HD	24 Horas
+-	canal 1950	Canal 1950	HD	Canais Portugal
+-	canal 1957	Canal 1957	HD	24 Horas
+-	canal 1958	Canal 1958	HD	Canais Portugal
+-	canal 1965	Canal 1965	HD	24 Horas
+-	canal 1966	Canal 1966	HD	Canais Portugal
+-	canal 1973	Canal 1973	HD	24 Horas
+-	canal 1974	Canal 1974	HD	Canais Portugal
+-	canal 1981	Canal 1981	HD	24 Horas
+-	canal 1982	Canal 1982	HD	Canais Portugal
+-	canal 1989	Canal 1989	HD	24 Horas
+-	canal 1990	Canal 1990	HD	Canais Portugal
+-	canal 1997	Canal 1997	HD	24 Horas
+-	canal 1998	Canal 1998	HD	Canais Portugal
+-	canal 2005	Canal 2005	HD	24 Horas
+-	canal 2006	Canal 2006	HD	Canais Portugal
+-	canal 2013	Canal 2013	HD	24 Horas
+-	canal 2014	Canal 2014	HD	Canais Portugal
+-	canal 2021	Canal 2021	HD	24 Horas
+-	canal 2022	Canal 2022	HD	Canais Portugal
+-	canal 2029	Canal 2029	HD	24 Horas
+-	canal 2030	Canal 2030	HD	Canais Portugal
+-	canal 2037	Canal 2037	HD	24 Horas
+-	canal 2038	Canal 2038	HD	Canais Portugal
+-	canal 2045	Canal 2045	HD	24 Horas
+-	canal 2046	Canal 2046	HD	Canais Portugal
+-	canal 2053	Canal 2053	HD	24 Horas
+-	canal 2054	Canal 2054	HD	Canais Portugal
+-	canal 2061	Canal 2061	HD	24 Horas
+-	canal 2062	Canal 2062	HD	Canais Portugal
+-	canal 2069	Canal 2069	HD	24 Horas
+-	canal 2070	Canal 2070	HD	Canais Portugal
+-	canal 2077	Canal 2077	HD	24 Horas
+-	canal 2078	Canal 2078	HD	Canais Portugal
+-	canal 2085	Canal 2085	HD	24 Horas
+-	canal 2086	Canal 2086	HD	Canais Portugal
+-	canal 2093	Canal 2093	HD	24 Horas
+-	canal 2094	Canal 2094	HD	Canais Portugal
+-	canal 2101	Canal 2101	HD	24 Horas
+-	canal 2102	Canal 2102	HD	Canais Portugal
+-	canal 2109	Canal 2109	HD	24 Horas
+-	canal 2110	Canal 2110	HD	Canais Portugal
+-	canal 2117	Canal 2117	HD	24 Horas
+-	canal 2118	Canal 2118	HD	Canais Portugal
+-	canal 2125	Canal 2125	HD	24 Horas
+-	canal 2126	Canal 2126	HD	Canais Portugal
+-	canal 2133	Canal 2133	HD	24 Horas
+-	canal 2134	Canal 2134	HD	Canais Portugal
+-	canal 2141	Canal 2141	HD	24 Horas
+-	canal 2142	Canal 2142	HD	Canais Portugal
+-	canal 2149	Canal 2149	HD	24 Horas
+-	canal 2150	Canal 2150	HD	Canais Portugal
+-	canal 2157	Canal 2157	HD	24 Horas
+-	canal 2158	Canal 2158	HD	Canais Portugal
+-	canal 2165	Canal 2165	HD	24 Horas
+-	canal 2166	Canal 2166	HD	Canais Portugal
+-	canal 2173	Canal 2173	HD	24 Horas
+-	canal 2174	Canal 2174	HD	Canais Portugal
+-	canal 2181	Canal 2181	HD	24 Horas
+-	canal 2182	Canal 2182	HD	Canais Portugal
+-	canal 2189	Canal 2189	HD	24 Horas
+-	canal 2190	Canal 2190	HD	Canais Portugal
+-	canal 2197	Canal 2197	HD	24 Horas
+-	canal 2198	Canal 2198	HD	Canais Portugal
+-	canal 2205	Canal 2205	HD	24 Horas
+-	canal 2206	Canal 2206	HD	Canais Portugal
+-	canal 2213	Canal 2213	HD	24 Horas
+-	canal 2214	Canal 2214	HD	Canais Portugal
+-	canal 2221	Canal 2221	HD	24 Horas
+-	canal 2222	Canal 2222	HD	Canais Portugal
+-	canal 2229	Canal 2229	HD	24 Horas
+-	canal 2230	Canal 2230	HD	Canais Portugal
+-	canal 2237	Canal 2237	HD	24 Horas
+-	canal 2238	Canal 2238	HD	Canais Portugal
+-	canal 2245	Canal 2245	HD	24 Horas
+-	canal 2246	Canal 2246	HD	Canais Portugal
+-	canal 2253	Canal 2253	HD	24 Horas
+-	canal 2254	Canal 2254	HD	Canais Portugal
+-	canal 2261	Canal 2261	HD	24 Horas
+-	canal 2262	Canal 2262	HD	Canais Portugal
+-	canal 2269	Canal 2269	HD	24 Horas
+-	canal 2270	Canal 2270	HD	Canais Portugal
+-	canal 2277	Canal 2277	HD	24 Horas
+-	canal 2278	Canal 2278	HD	Canais Portugal
+-	canal 2285	Canal 2285	HD	24 Horas
+-	canal 2286	Canal 2286	HD	Canais Portugal
+-	canal 2293	Canal 2293	HD	24 Horas
+-	canal 2294	Canal 2294	HD	Canais Portugal
+-	canal 2301	Canal 2301	HD	24 Horas
+-	canal 2302	Canal 2302	HD	Canais Portugal
+-	canal 2309	Canal 2309	HD	24 Horas
+-	canal 2310	Canal 2310	HD	Canais Portugal
+-	canal 2317	Canal 2317	HD	24 Horas
+-	canal 2318	Canal 2318	HD	Canais Portugal
+-	canal 2325	Canal 2325	HD	24 Horas
+-	canal 2326	Canal 2326	HD	Canais Portugal
+-	canal 2333	Canal 2333	HD	24 Horas
+-	canal 2334	Canal 2334	HD	Canais Portugal
+-	canal 2341	Canal 2341	HD	24 Horas
+-	canal 2342	Canal 2342	HD	Canais Portugal
+-	canal 2349	Canal 2349	HD	24 Horas
+-	canal 2350	Canal 2350	HD	Canais Portugal
+-	canal 2357	Canal 2357	HD	24 Horas
+-	canal 2358	Canal 2358	HD	Canais Portugal
+-	canal 2365	Canal 2365	HD	24 Horas
+-	canal 2366	Canal 2366	HD	Canais Portugal
+-	canal 2373	Canal 2373	HD	24 Horas
+-	canal 2374	Canal 2374	HD	Canais Portugal
+-	canal 2381	Canal 2381	HD	24 Horas
+-	canal 2382	Canal 2382	HD	Canais Portugal
+-	canal 2389	Canal 2389	HD	24 Horas
+-	canal 2390	Canal 2390	HD	Canais Portugal
+-	canal 2397	Canal 2397	HD	24 Horas
+-	canal 2398	Canal 2398	HD	Canais Portugal
+-	canal 2405	Canal 2405	HD	24 Horas
+-	canal 2406	Canal 2406	HD	Canais Portugal
+-	canal 2413	Canal 2413	HD	24 Horas
+-	canal 2414	Canal 2414	HD	Canais Portugal
+-	canal 2421	Canal 2421	HD	24 Horas
+-	canal 2422	Canal 2422	HD	Canais Portugal
+-	canal 2429	Canal 2429	HD	24 Horas
+-	canal 2430	Canal 2430	HD	Canais Portugal
+-	canal 2437	Canal 2437	HD	24 Horas
+-	canal 2438	Canal 2438	HD	Canais Portugal
+-	canal 2445	Canal 2445	HD	24 Horas
+-	canal 2446	Canal 2446	HD	Canais Portugal
+-	canal 2453	Canal 2453	HD	24 Horas
+-	canal 2454	Canal 2454	HD	Canais Portugal
+-	canal 2461	Canal 2461	HD	24 Horas
+-	canal 2462	Canal 2462	HD	Canais Portugal
+-	canal 2469	Canal 2469	HD	24 Horas
+-	canal 2470	Canal 2470	HD	Canais Portugal
+-	canal 2477	Canal 2477	HD	24 Horas
+-	canal 2478	Canal 2478	HD	Canais Portugal
+-	canal 2485	Canal 2485	HD	24 Horas
+-	canal 2486	Canal 2486	HD	Canais Portugal
+-	canal 2493	Canal 2493	HD	24 Horas
+-	canal 2494	Canal 2494	HD	Canais Portugal
+-	canal 2501	Canal 2501	HD	24 Horas
+-	canal 2502	Canal 2502	HD	Canais Portugal
+-	canal 2509	Canal 2509	HD	24 Horas
+-	canal 2510	Canal 2510	HD	Canais Portugal
+-	canal 2517	Canal 2517	HD	24 Horas
+-	canal 2518	Canal 2518	HD	Canais Portugal
+-	canal 2525	Canal 2525	HD	24 Horas
+-	canal 2526	Canal 2526	HD	Canais Portugal
+-	canal 2533	Canal 2533	HD	24 Horas
+-	canal 2534	Canal 2534	HD	Canais Portugal
+-	canal 2541	Canal 2541	HD	24 Horas
+-	canal 2542	Canal 2542	HD	Canais Portugal
+-	canal 2549	Canal 2549	HD	24 Horas
+-	canal 2550	Canal 2550	HD	Canais Portugal
+-	canal 2557	Canal 2557	HD	24 Horas
+-	canal 2558	Canal 2558	HD	Canais Portugal
+-	canal 2565	Canal 2565	HD	24 Horas
+-	canal 2566	Canal 2566	HD	Canais Portugal
+-	canal 2573	Canal 2573	HD	24 Horas
+-	canal 2574	Canal 2574	HD	Canais Portugal
+-	canal 2581	Canal 2581	HD	24 Horas
+-	canal 2582	Canal 2582	HD	Canais Portugal
+-	canal 2589	Canal 2589	HD	24 Horas
+-	canal 2590	Canal 2590	HD	Canais Portugal
+-	canal 2597	Canal 2597	HD	24 Horas
+-	canal 2598	Canal 2598	HD	Canais Portugal
+-	canal 2605	Canal 2605	HD	24 Horas
+-	canal 2606	Canal 2606	HD	Canais Portugal
+-	canal 2613	Canal 2613	HD	24 Horas
+-	canal 2614	Canal 2614	HD	Canais Portugal
+-	canal 2621	Canal 2621	HD	24 Horas
+-	canal 2622	Canal 2622	HD	Canais Portugal
+-	canal 2629	Canal 2629	HD	24 Horas
+-	canal 2630	Canal 2630	HD	Canais Portugal
+-	canal 2637	Canal 2637	HD	24 Horas
+-	canal 2638	Canal 2638	HD	Canais Portugal
+-	canal 2645	Canal 2645	HD	24 Horas
+-	canal 2646	Canal 2646	HD	Canais Portugal
+-	canal 2653	Canal 2653	HD	24 Horas
+-	canal 2654	Canal 2654	HD	Canais Portugal
+-	canal 2661	Canal 2661	HD	24 Horas
+-	canal 2662	Canal 2662	HD	Canais Portugal
+-	canal 2669	Canal 2669	HD	24 Horas
+-	canal 2670	Canal 2670	HD	Canais Portugal
+-	canal 2677	Canal 2677	HD	24 Horas
+-	canal 2678	Canal 2678	HD	Canais Portugal
+-	canal 2685	Canal 2685	HD	24 Horas
+-	canal 2686	Canal 2686	HD	Canais Portugal
+-	canal 2693	Canal 2693	HD	24 Horas
+-	canal 2694	Canal 2694	HD	Canais Portugal
+-	canal 2701	Canal 2701	HD	24 Horas
+-	canal 2702	Canal 2702	HD	Canais Portugal
+-	canal 2709	Canal 2709	HD	24 Horas
+-	canal 2710	Canal 2710	HD	Canais Portugal
+-	canal 2717	Canal 2717	HD	24 Horas
+-	canal 2718	Canal 2718	HD	Canais Portugal
+-	canal 2725	Canal 2725	HD	24 Horas
+-	canal 2726	Canal 2726	HD	Canais Portugal
+-	canal 2733	Canal 2733	HD	24 Horas
+-	canal 2734	Canal 2734	HD	Canais Portugal
+-	canal 2741	Canal 2741	HD	24 Horas
+-	canal 2742	Canal 2742	HD	Canais Portugal
+-	canal 2749	Canal 2749	HD	24 Horas
+-	canal 2750	Canal 2750	HD	Canais Portugal
+-	canal 2757	Canal 2757	HD	24 Horas
+-	canal 2758	Canal 2758	HD	Canais Portugal
+-	canal 2765	Canal 2765	HD	24 Horas
+-	canal 2766	Canal 2766	HD	Canais Portugal
+-	canal 2773	Canal 2773	HD	24 Horas
+-	canal 2774	Canal 2774	HD	Canais Portugal
+-	canal 2781	Canal 2781	HD	24 Horas
+-	canal 2782	Canal 2782	HD	Canais Portugal
+-	canal 2789	Canal 2789	HD	24 Horas
+-	canal 2790	Canal 2790	HD	Canais Portugal
+-	canal 2797	Canal 2797	HD	24 Horas
+-	canal 2798	Canal 2798	HD	Canais Portugal
+-	canal 2805	Canal 2805	HD	24 Horas
+-	canal 2806	Canal 2806	HD	Canais Portugal
+-	canal 2813	Canal 2813	HD	24 Horas
+-	canal 2814	Canal 2814	HD	Canais Portugal
+-	canal 2821	Canal 2821	HD	24 Horas
+-	canal 2822	Canal 2822	HD	Canais Portugal
+-	canal 2829	Canal 2829	HD	24 Horas
+-	canal 2830	Canal 2830	HD	Canais Portugal
+-	canal 2837	Canal 2837	HD	24 Horas
+-	canal 2838	Canal 2838	HD	Canais Portugal
+-	canal 2845	Canal 2845	HD	24 Horas
+-	canal 2846	Canal 2846	HD	Canais Portugal
+-	canal 2853	Canal 2853	HD	24 Horas
+-	canal 2854	Canal 2854	HD	Canais Portugal
+-	canal 2861	Canal 2861	HD	24 Horas
+-	canal 2862	Canal 2862	HD	Canais Portugal
+-	canal 2869	Canal 2869	HD	24 Horas
+-	canal 2870	Canal 2870	HD	Canais Portugal
+-	canal 2877	Canal 2877	HD	24 Horas
+-	canal 2878	Canal 2878	HD	Canais Portugal
+-	canal 2885	Canal 2885	HD	24 Horas
+-	canal 2886	Canal 2886	HD	Canais Portugal
+-	canal 2893	Canal 2893	HD	24 Horas
+-	canal 2894	Canal 2894	HD	Canais Portugal
+-	canal 2901	Canal 2901	HD	24 Horas
+-	canal 2902	Canal 2902	HD	Canais Portugal
+-	canal 2909	Canal 2909	HD	24 Horas
+-	canal 2910	Canal 2910	HD	Canais Portugal
+-	canal 2917	Canal 2917	HD	24 Horas
+-	canal 2918	Canal 2918	HD	Canais Portugal
+-	canal 2925	Canal 2925	HD	24 Horas
+-	canal 2926	Canal 2926	HD	Canais Portugal
+-	canal 2933	Canal 2933	HD	24 Horas
+-	canal 2934	Canal 2934	HD	Canais Portugal
+-	canal 2941	Canal 2941	HD	24 Horas
+-	canal 2942	Canal 2942	HD	Canais Portugal
+-	canal 2949	Canal 2949	HD	24 Horas
+-	canal 2950	Canal 2950	HD	Canais Portugal
+-	canal 2957	Canal 2957	HD	24 Horas
+-	canal 2958	Canal 2958	HD	Canais Portugal
+-	canal 2965	Canal 2965	HD	24 Horas
+-	canal 2966	Canal 2966	HD	Canais Portugal
+-	canal 2973	Canal 2973	HD	24 Horas
+-	canal 2974	Canal 2974	HD	Canais Portugal
+-	canal 2981	Canal 2981	HD	24 Horas
+-	canal 2982	Canal 2982	HD	Canais Portugal
+-	canal 2989	Canal 2989	HD	24 Horas
+-	canal 2990	Canal 2990	HD	Canais Portugal
+-	canal 2997	Canal 2997	HD	24 Horas
+-	canal 2998	Canal 2998	HD	Canais Portugal
+-	canal 3005	Canal 3005	HD	24 Horas
+-	canal 3006	Canal 3006	HD	Canais Portugal
+-	canal 3013	Canal 3013	HD	24 Horas
+-	canal 3014	Canal 3014	HD	Canais Portugal
+-	canal 3021	Canal 3021	HD	24 Horas
+-	canal 3022	Canal 3022	HD	Canais Portugal
+-	canal 3029	Canal 3029	HD	24 Horas
+-	canal 3030	Canal 3030	HD	Canais Portugal
+-	canal 3037	Canal 3037	HD	24 Horas
+-	canal 3038	Canal 3038	HD	Canais Portugal
+-	canal 3045	Canal 3045	HD	24 Horas
+-	canal 3046	Canal 3046	HD	Canais Portugal
+-	canal 3053	Canal 3053	HD	24 Horas
+-	canal 3054	Canal 3054	HD	Canais Portugal
+-	canal 3061	Canal 3061	HD	24 Horas
+-	canal 3062	Canal 3062	HD	Canais Portugal
+-	canal 3069	Canal 3069	HD	24 Horas
+-	canal 3070	Canal 3070	HD	Canais Portugal
+-	canal 3077	Canal 3077	HD	24 Horas
+-	canal 3078	Canal 3078	HD	Canais Portugal
+-	canal 3085	Canal 3085	HD	24 Horas
+-	canal 3086	Canal 3086	HD	Canais Portugal
+-	canal 3093	Canal 3093	HD	24 Horas
+-	canal 3094	Canal 3094	HD	Canais Portugal
+-	canal 3101	Canal 3101	HD	24 Horas
+-	canal 3102	Canal 3102	HD	Canais Portugal
+-	canal 3109	Canal 3109	HD	24 Horas
+-	canal 3110	Canal 3110	HD	Canais Portugal
+-	canal 3117	Canal 3117	HD	24 Horas
+-	canal 3118	Canal 3118	HD	Canais Portugal
+-	canal 3125	Canal 3125	HD	24 Horas
+-	canal 3126	Canal 3126	HD	Canais Portugal
+-	canal 3133	Canal 3133	HD	24 Horas
+-	canal 3134	Canal 3134	HD	Canais Portugal
+-	canal 3141	Canal 3141	HD	24 Horas
+-	canal 3142	Canal 3142	HD	Canais Portugal
+-	canal 3149	Canal 3149	HD	24 Horas
+-	canal 3150	Canal 3150	HD	Canais Portugal
+-	canal 3157	Canal 3157	HD	24 Horas
+-	canal 3158	Canal 3158	HD	Canais Portugal
+-	canal 3165	Canal 3165	HD	24 Horas
+-	canal 3166	Canal 3166	HD	Canais Portugal
+-	canal 3173	Canal 3173	HD	24 Horas
+-	canal 3174	Canal 3174	HD	Canais Portugal
+-	canal 3181	Canal 3181	HD	24 Horas
+-	canal 3182	Canal 3182	HD	Canais Portugal
+-	canal 3189	Canal 3189	HD	24 Horas
+-	canal 3190	Canal 3190	HD	Canais Portugal
+-	canal 3197	Canal 3197	HD	24 Horas
+-	canal 3198	Canal 3198	HD	Canais Portugal
+-	canal 3205	Canal 3205	HD	24 Horas
+-	canal 3206	Canal 3206	HD	Canais Portugal
+-	canal 3213	Canal 3213	HD	24 Horas
+-	canal 3214	Canal 3214	HD	Canais Portugal
+-	canal 3221	Canal 3221	HD	24 Horas
+-	canal 3222	Canal 3222	HD	Canais Portugal
+-	canal 3229	Canal 3229	HD	24 Horas
+-	canal 3230	Canal 3230	HD	Canais Portugal
+-	canal 3237	Canal 3237	HD	24 Horas
+-	canal 3238	Canal 3238	HD	Canais Portugal
+-	canal 3245	Canal 3245	HD	24 Horas
+-	canal 3246	Canal 3246	HD	Canais Portugal
+-	canal 3253	Canal 3253	HD	24 Horas
+-	canal 3254	Canal 3254	HD	Canais Portugal
+-	canal 3261	Canal 3261	HD	24 Horas
+-	canal 3262	Canal 3262	HD	Canais Portugal
+-	canal 3269	Canal 3269	HD	24 Horas
+-	canal 3270	Canal 3270	HD	Canais Portugal
+-	canal 3277	Canal 3277	HD	24 Horas
+-	canal 3278	Canal 3278	HD	Canais Portugal
+-	canal 3285	Canal 3285	HD	24 Horas
+-	canal 3286	Canal 3286	HD	Canais Portugal
+-	canal 3293	Canal 3293	HD	24 Horas
+-	canal 3294	Canal 3294	HD	Canais Portugal
+-	canal 3301	Canal 3301	HD	24 Horas
+-	canal 3302	Canal 3302	HD	Canais Portugal
+-	canal 3309	Canal 3309	HD	24 Horas
+-	canal 3310	Canal 3310	HD	Canais Portugal
+-	canal 3317	Canal 3317	HD	24 Horas
+-	canal 3318	Canal 3318	HD	Canais Portugal
+-	canal 3325	Canal 3325	HD	24 Horas
+-	canal 3326	Canal 3326	HD	Canais Portugal
+-	canal 3333	Canal 3333	HD	24 Horas
+-	canal 3334	Canal 3334	HD	Canais Portugal
+-	canal 3341	Canal 3341	HD	24 Horas
+-	canal 3342	Canal 3342	HD	Canais Portugal
+-	canal 3349	Canal 3349	HD	24 Horas
+-	canal 3350	Canal 3350	HD	Canais Portugal
+-	canal 3357	Canal 3357	HD	24 Horas
+-	canal 3358	Canal 3358	HD	Canais Portugal
+-	canal 3365	Canal 3365	HD	24 Horas
+-	canal 3366	Canal 3366	HD	Canais Portugal
+-	canal 3373	Canal 3373	HD	24 Horas
+-	canal 3374	Canal 3374	HD	Canais Portugal
+-	canal 3381	Canal 3381	HD	24 Horas
+-	canal 3382	Canal 3382	HD	Canais Portugal
+-	canal 3389	Canal 3389	HD	24 Horas
+-	canal 3390	Canal 3390	HD	Canais Portugal
+-	canal 3397	Canal 3397	HD	24 Horas
+-	canal 3398	Canal 3398	HD	Canais Portugal
+-	canal 3405	Canal 3405	HD	24 Horas
+-	canal 3406	Canal 3406	HD	Canais Portugal
+-	canal 3413	Canal 3413	HD	24 Horas
+-	canal 3414	Canal 3414	HD	Canais Portugal
+-	canal 3421	Canal 3421	HD	24 Horas
+-	canal 3422	Canal 3422	HD	Canais Portugal
+-	canal 3429	Canal 3429	HD	24 Horas
+-	canal 3430	Canal 3430	HD	Canais Portugal
+-	canal 3437	Canal 3437	HD	24 Horas
+-	canal 3438	Canal 3438	HD	Canais Portugal
+-	canal 3445	Canal 3445	HD	24 Horas
+-	canal 3446	Canal 3446	HD	Canais Portugal
+-	canal 3453	Canal 3453	HD	24 Horas
+-	canal 3454	Canal 3454	HD	Canais Portugal
+-	canal 3461	Canal 3461	HD	24 Horas
+-	canal 3462	Canal 3462	HD	Canais Portugal
+-	canal 3469	Canal 3469	HD	24 Horas
+-	canal 3470	Canal 3470	HD	Canais Portugal
+-	canal 3477	Canal 3477	HD	24 Horas
+-	canal 3478	Canal 3478	HD	Canais Portugal
+-	canal 3485	Canal 3485	HD	24 Horas
+-	canal 3486	Canal 3486	HD	Canais Portugal
+-	canal 3493	Canal 3493	HD	24 Horas
+-	canal 3494	Canal 3494	HD	Canais Portugal

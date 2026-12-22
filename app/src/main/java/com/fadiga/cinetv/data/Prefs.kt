@@ -93,6 +93,11 @@ class Prefs(ctx: Context) {
         get() = sp.getStringSet("hiddenChannels", emptySet())?.toSet() ?: emptySet()
         set(v) = sp.edit().putStringSet("hiddenChannels", v).apply()
 
+    /** trechos de nome de categoria ocultada (ex.: "jogos do dia", cujos canais mudam todo dia) */
+    var hiddenCatWords: Set<String>
+        get() = sp.getStringSet("hiddenCatWords", emptySet())?.toSet() ?: emptySet()
+        set(v) = sp.edit().putStringSet("hiddenCatWords", v).apply()
+
     var pinHash: String
         get() = str("pinHash")
         set(v) = putStr("pinHash", v)

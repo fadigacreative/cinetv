@@ -145,7 +145,7 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                         })
                     }
                     val nHidden = prefs.hiddenChannels.size
-                    if (nHidden > 0) TvButton("Mostrar de novo os $nHidden canais ocultos", small = true, onClick = { app.repo.setHidden(emptySet()); refresh++ })
+                    if (nHidden > 0 || prefs.hiddenCatWords.isNotEmpty()) TvButton("Mostrar de novo todos os canais ocultos", small = true, onClick = { app.repo.showAllChannels(); refresh++ })
                     Text("Se os canais travarem, experimente trocar o formato para HLS.", color = Muted, fontSize = 14.sp)
 
                     Section("Reprodução")

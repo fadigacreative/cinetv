@@ -114,15 +114,25 @@ class Repository(private val ctx: Context, val prefs: Prefs, private val scope: 
 
     private fun shown(l: List<Channel>): List<Channel> {
         val h = prefs.hiddenChannels
-        return if (h.isEmpty()) l else l.filter { it.key !in h }
+        val words = prefs.hiddenCatWords
+        if (h.isEmpty() && words.isEmpty()) return l
+        val cats = if (words.isEmpty()) emptySet() else db.cats("live").filter { c -> norm(c.name).let { n -> words.any { it in n } } }.map { it.id }.toSet()
+        return l.filter { c -> c.key !in h && (cats.isEmpty() || c.catIds.isEmpty() || c.catIds.any { it !in cats }) }
     }
 
-    fun setHidden(keys: Set<String>) {
+    fun hideChannel(key: String) = applyHidden(prefs.hiddenChannels + key, prefs.hiddenCatWords)
+    fun showAllChannels() = applyHidden(emptySet(), emptySet())
+
+    private fun applyHidden(keys: Set<String>, words: Set<String>) {
         prefs.hiddenChannels = keys
-        _state.update { it.copy(channels = shown(it.allChannels), liveStamp = System.currentTimeMillis()) }
+        prefs.hiddenCatWords = words
+        scope.launch(Dispatchers.IO) {
+            val l = shown(_state.value.allChannels)
+            _state.update { it.copy(channels = l, liveStamp = System.currentTimeMillis()) }
+        }
     }
 
-    /** lista de canais a ocultar enviada pelo computador (uma chave por linha) */
+    /** lista de canais a ocultar enviada pelo computador (uma chave por linha; "cat:" oculta categorias pelo nome) */
     private fun importHidden() {
         runCatching {
             val f = File(ctx.externalMediaDirs.firstOrNull() ?: return, "ocultos.txt")
@@ -130,7 +140,8 @@ class Repository(private val ctx: Context, val prefs: Prefs, private val scope: 
             val stamp = f.lastModified() + f.length()
             if (stamp == db.meta("ocultos")) return
             val keys = f.readLines().map { it.trim() }.filter { it.isNotEmpty() }
-            prefs.hiddenChannels = prefs.hiddenChannels + keys
+            prefs.hiddenChannels = prefs.hiddenChannels + keys.filter { !it.startsWith("cat:") }
+            prefs.hiddenCatWords = prefs.hiddenCatWords + keys.filter { it.startsWith("cat:") }.map { norm(it.removePrefix("cat:")) }
             db.setMeta("ocultos", stamp)
         }
     }

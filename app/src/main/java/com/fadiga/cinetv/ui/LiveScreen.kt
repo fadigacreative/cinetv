@@ -335,7 +335,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                         FocusMemory.pending = Tab.LIVE.name
                     }
                     chooser = null
-                    app.repo.setHidden(app.prefs.hiddenChannels + c.key)
+                    app.repo.hideChannel(c.key)
                 })
             }
         }

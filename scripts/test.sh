@@ -40,7 +40,7 @@ adb shell input keyevent --longpress $OK; shot 18b-opcoes-do-canal 2
 key $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $OK; shot 18c-canal-ocultado 2
 F=/sdcard/Android/media/$PKG
 adb pull $F/canais.txt $OUT/canais.txt; head -5 $OUT/canais.txt
-sed -n '1p;4p' $OUT/canais.txt | cut -f2 > /tmp/ocultos.txt; cat /tmp/ocultos.txt
+sed -n '1p;4p' $OUT/canais.txt | cut -f2 > /tmp/ocultos.txt; echo 'cat:infantil' >> /tmp/ocultos.txt; grep -c Infantil $OUT/canais.txt; cat /tmp/ocultos.txt
 adb shell am force-stop $PKG; adb push /tmp/ocultos.txt $F/ocultos.txt
 adb shell am start -W -n $ACT --es tab LIVE | grep TotalTime; shot 18d-ocultos-pelo-pc 5
 adb shell am force-stop $PKG

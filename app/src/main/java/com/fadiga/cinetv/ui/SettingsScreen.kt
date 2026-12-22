@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -72,6 +73,9 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
         onDispose { srv.stop() }
     }
 
+    val saveFr = remember { androidx.compose.ui.focus.FocusRequester() }
+    InitialFocus(saveFr, !firstRun)
+
     fun save(): Boolean {
         val changed = prefs.user != user.trim() || prefs.server1 != server1.trim()
         prefs.server1 = server1.trim(); prefs.server2 = server2.trim()
@@ -95,7 +99,7 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                     Field("Usuário", user) { user = it }
                     Field("Senha", pass, password = true) { pass = it }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        TvButton(if (firstRun) "Entrar" else "Salvar e recarregar", onClick = {
+                        TvButton(if (firstRun) "Entrar" else "Salvar e recarregar", modifier = Modifier.focusRequester(saveFr), onClick = {
                             val changed = save()
                             status = "Testando login…"
                             scope.launch {

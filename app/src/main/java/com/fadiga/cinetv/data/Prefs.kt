@@ -107,10 +107,6 @@ class Prefs(ctx: Context) {
         get() = str("pinHash")
         set(v) = putStr("pinHash", v)
 
-    var lastTab: String
-        get() = str("lastTab", "LIVE")
-        set(v) = putStr("lastTab", v)
-
     val configured: Boolean get() = server1.isNotBlank() && user.isNotBlank() && pass.isNotBlank()
 
     fun checkPin(pin: String) = pinHash.isNotBlank() && pinHash == hash(pin)

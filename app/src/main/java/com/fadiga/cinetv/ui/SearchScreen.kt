@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
@@ -59,6 +60,8 @@ fun SearchScreen(state: RepoState, onOpen: (Card) -> Unit) {
         }
         found = Found(n, ch, repo.search(Kind.MOVIE, n) + repo.search(Kind.SERIES, n)).also { lastFound = it }
     }
+    val fieldFr = remember { androidx.compose.ui.focus.FocusRequester() }
+    InitialFocus(fieldFr, true)
     Column(Modifier.fillMaxSize().padding(horizontal = 40.dp)) {
         OutlinedTextField(
             value = q, onValueChange = { q = it; lastQuery = it }, singleLine = true,
@@ -70,7 +73,7 @@ fun SearchScreen(state: RepoState, onOpen: (Card) -> Unit) {
                 focusedBorderColor = Accent, unfocusedBorderColor = Color(0xFF3A4255),
                 cursorColor = Accent, unfocusedPlaceholderColor = Muted, focusedPlaceholderColor = Muted,
             ),
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 8.dp).focusRequester(fieldFr),
         )
         val f = found
         if (f != null && f.cards.isEmpty() && f.channels.isEmpty()) {

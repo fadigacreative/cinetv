@@ -21,7 +21,8 @@ key $OK; shot 03-filme 4
 key $OK; sleep 32; mem "tocando filme"
 key $BACK $BACK; shot 04-filme-continuar 2
 key $BACK; shot 05-voltou-na-capa 2
-key $BACK $DOWN $OK; shot 06-outra-categoria 3
+key $LEFT $DOWN $OK; shot 06-outra-categoria 3
+key $BACK; shot 06b-lobby-de-filmes 1
 adb shell am force-stop $PKG
 adb shell am start -W -n $ACT --es tab SERIES | grep TotalTime; sleep 5
 key $DOWN $OK; sleep 3; key $RIGHT $OK; shot 07-serie 4
@@ -49,6 +50,12 @@ shot 19-busca 5
 adb shell am force-stop $PKG
 adb shell am start -W -n $ACT --es tab SETTINGS | grep TotalTime
 shot 20-ajustes 4
+adb shell am force-stop $PKG
+adb shell am start -W -n $ACT | grep TotalTime; shot 22-lobby 3
+key $RIGHT $OK; sleep 3; key $RIGHT $RIGHT; shot 23-lobby-abre-filmes 1
+key $BACK; shot 24-voltar-vai-pro-lobby 1
+key $LEFT $OK; shot 25-lobby-abre-tv 3; key $OK; sleep 5; key $BACK $BACK; shot 26-canal-e-voltar 1
+key $BACK; shot 27-confirma-saida 1
 adb shell am force-stop $PKG
 adb shell pm clear $PKG
 adb shell am start -W -n $ACT | grep TotalTime

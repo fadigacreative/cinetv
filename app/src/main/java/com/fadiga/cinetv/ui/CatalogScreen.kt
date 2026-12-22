@@ -1,6 +1,5 @@
 package com.fadiga.cinetv.ui
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -59,9 +57,7 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Card)
     var fetching by remember(kind) { mutableStateOf(false) }
     var askPin by remember { mutableStateOf(false) }
     var focusGrid by remember { mutableStateOf(false) }
-    var gridFocused by remember { mutableStateOf(false) }
     val gridState = rememberLazyGridState()
-    val sideState = rememberLazyListState()
     val catFr = remember { FocusRequester() }
     val firstFr = remember { FocusRequester() }
 
@@ -80,6 +76,7 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Card)
             }
         }
     }
+    val sideState = rememberLazyListState((items.indexOfFirst { it.first == cat } - 4).coerceAtLeast(0))
     LaunchedEffect(state.adultUnlocked) {
         if (!state.adultUnlocked && all.any { it.id == cat && it.adult }) { cat = RECENT; lastCat[kind] = RECENT }
     }
@@ -119,11 +116,6 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Card)
         runCatching { firstFr.requestFocus() }
         focusGrid = false
     }
-    BackHandler(enabled = gridFocused) {
-        focusGrid = false
-        runCatching { catFr.requestFocus() }
-    }
-
     Row(Modifier.fillMaxSize()) {
         LazyColumn(
             Modifier.width(236.dp).fillMaxHeight(), state = sideState,
@@ -142,7 +134,7 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Card)
                 )
             }
         }
-        Box(Modifier.weight(1f).fillMaxHeight().padding(start = 10.dp, end = 28.dp).onFocusChanged { gridFocused = it.hasFocus }) {
+        Box(Modifier.weight(1f).fillMaxHeight().padding(start = 10.dp, end = 28.dp)) {
             if (list.isEmpty()) {
                 val msg = when {
                     loaded == null || fetching -> "Carregando…"

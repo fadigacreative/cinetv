@@ -50,7 +50,7 @@ jobs:
         run: |
           sudo apt-get install -y -q ffmpeg >/dev/null
           python3 scripts/mock_server.py > /tmp/mock.log 2>&1 &
-          sleep 8; curl -s "http://localhost:8080/player_api.php?username=teste&password=teste"
+          curl -s --retry 40 --retry-delay 3 --retry-all-errors "http://localhost:8080/player_api.php?username=teste&password=teste"
       - name: Testar numa TV simulada
         uses: reactivecircus/android-emulator-runner@v2
         with:

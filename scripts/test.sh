@@ -38,7 +38,7 @@ key $OK; shot 16-tocando-canal 6; key $DOWN; shot 17-trocou-canal 4
 key $BACK; shot 18-voltou-canais 2
 adb shell input keyevent --longpress $OK; shot 18b-opcoes-do-canal 2
 key $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $OK; shot 18c-canal-ocultado 2
-F=/sdcard/Android/data/$PKG/files
+F=/sdcard/Android/media/$PKG
 adb pull $F/canais.txt $OUT/canais.txt; head -5 $OUT/canais.txt
 sed -n '1p;4p' $OUT/canais.txt | cut -f2 > /tmp/ocultos.txt; cat /tmp/ocultos.txt
 adb shell am force-stop $PKG; adb push /tmp/ocultos.txt $F/ocultos.txt

@@ -122,7 +122,7 @@ private fun exportChannels(app: CineApp, state: RepoState, region: String, onlyM
         val catName = state.liveCats.associate { it.id to it.name }
         val main = all.main.mapTo(HashSet()) { it.key }
         fun line(n: String, c: Channel) = listOf(n, c.key, c.name, c.variants.joinToString(",") { it.label }, c.catIds.mapNotNull { catName[it] }.joinToString(" + ")).joinToString("\t")
-        java.io.File(app.getExternalFilesDir(null) ?: return, "canais.txt").bufferedWriter().use { w ->
+        java.io.File(app.externalMediaDirs.firstOrNull() ?: return, "canais.txt").bufferedWriter().use { w ->
             all.main.forEachIndexed { i, c -> w.appendLine(line("${i + 1}", c)) }
             state.allChannels.forEach { c -> if (!c.adult && c.key !in main) w.appendLine(line("-", c)) }
         }

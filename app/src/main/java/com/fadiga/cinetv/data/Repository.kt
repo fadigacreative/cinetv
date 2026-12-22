@@ -125,7 +125,7 @@ class Repository(private val ctx: Context, val prefs: Prefs, private val scope: 
     /** lista de canais a ocultar enviada pelo computador (uma chave por linha) */
     private fun importHidden() {
         runCatching {
-            val f = File(ctx.getExternalFilesDir(null) ?: return, "ocultos.txt")
+            val f = File(ctx.externalMediaDirs.firstOrNull() ?: return, "ocultos.txt")
             if (!f.exists()) return
             val stamp = f.lastModified() + f.length()
             if (stamp == db.meta("ocultos")) return

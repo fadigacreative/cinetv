@@ -22,8 +22,11 @@ key $OK; sleep 32; mem "tocando filme"
 key $BACK $BACK; shot 04-filme-continuar 2
 key $BACK; shot 05-voltou-na-capa 2
 key $BACK $DOWN $OK; shot 06-outra-categoria 3
-key $BACK $BACK; shot 06b-menu 1; key $RIGHT $OK; sleep 3; key $DOWN $DOWN $OK; sleep 2; key $OK; shot 07-serie 4
-key $DOWN $OK; shot 08-tocando-episodio 8
+adb shell am force-stop $PKG
+adb shell am start -W -n $ACT --es tab SERIES | grep TotalTime; sleep 5
+key $DOWN $OK; sleep 3; key $RIGHT $OK; shot 07-serie 4
+key $DOWN $DOWN $OK; sleep 28; key $BACK $BACK; shot 08-serie-depois-do-episodio 2
+key $UP $UP $UP $RIGHT $OK; shot 08b-temporada-2 2
 adb shell am force-stop $PKG
 adb shell am start -W -n $ACT --es tab MOVIES | grep TotalTime; shot 09-reabriu-filmes 3
 for i in $(seq 1 20); do adb shell input keyevent $DOWN; done; shot 10-fim-das-categorias 2; key $OK; shot 11-pin-adulto 2

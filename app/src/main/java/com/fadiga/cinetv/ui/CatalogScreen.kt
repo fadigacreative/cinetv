@@ -72,7 +72,7 @@ fun CatalogScreen(kind: Kind, state: RepoState, watch: WatchData, onOpen: (Card)
         buildList {
             if (progress.isNotEmpty()) add(CONT to "Continuar assistindo")
             if (favs.isNotEmpty()) add(FAVS to "Minha lista")
-            add(RECENT to "Adicionados recentemente")
+            add(RECENT to "Recentes")
             all.filter { !it.adult }.forEach { add(it.id to it.name) }
             val adult = all.filter { it.adult }
             if (adult.isNotEmpty()) {

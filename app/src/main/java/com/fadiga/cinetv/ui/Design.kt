@@ -81,11 +81,13 @@ val LocalRailFocused = staticCompositionLocalOf<androidx.compose.runtime.State<B
 fun InitialFocus(fr: FocusRequester, ready: Boolean) {
     val rail = LocalRailFocused.current
     LaunchedEffect(ready) {
-        if (!ready || rail.value || FocusMemory.pending != null) return@LaunchedEffect
+        // ao abrir o app, o foco vai para o conteúdo mesmo que o sistema o tenha posto no menu
+        val opening = !FocusMemory.started
+        if (!ready || (rail.value && !opening) || FocusMemory.pending != null) return@LaunchedEffect
         repeat(12) {
             delay(60)
-            if (rail.value) return@LaunchedEffect
-            if (runCatching { fr.requestFocus() }.isSuccess) return@LaunchedEffect
+            if (rail.value && !opening) return@LaunchedEffect
+            if (runCatching { fr.requestFocus() }.isSuccess) { FocusMemory.started = true; return@LaunchedEffect }
         }
     }
 }

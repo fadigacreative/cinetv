@@ -58,7 +58,7 @@ jobs:
           target: android-tv
           arch: x86
           profile: tv_720p
-          ram-size: 1536M
+          ram-size: 1024M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: ./scripts/test.sh

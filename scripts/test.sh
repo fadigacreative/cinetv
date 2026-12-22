@@ -14,22 +14,23 @@ adb logcat -c
 {
 date
 adb shell am start -W -n $ACT --es server http://10.0.2.2:8080 --es tab MOVIES | grep -E "TotalTime|Status"
-shot 01-primeira-abertura 4
-key $DOWN $OK; shot 02-categoria-antes-da-lista 5
-sleep 60; shot 03-filmes 1; mem "filmes, lista completa"
-key $RIGHT $DOWN $DOWN; shot 04-filmes-rolagem 2
-key $OK; shot 05-filme 4
-key $OK; shot 06-tocando-filme 10; mem "tocando filme"
-key $BACK; shot 07-filme-continuar 2
-key $BACK; shot 08-voltou-na-capa 2
-key $BACK; shot 09-voltou-categorias 1
-key $BACK $RIGHT $OK; shot 10-series 4
-key $DOWN $DOWN $OK; sleep 2; key $OK; shot 11-serie 4
-key $DOWN $DOWN $OK; shot 12-tocando-episodio 8
+sleep 5; key $DOWN $DOWN $OK; shot 01-categoria-antes-da-lista 3
+sleep 60; mem "filmes, lista completa"
+key $DOWN; shot 02-categoria-acao 2
+key $OK; shot 03-filme 4
+key $OK; sleep 32; mem "tocando filme"
+key $BACK $BACK; shot 04-filme-continuar 2
+key $BACK; shot 05-voltou-na-capa 2
+key $BACK $DOWN $OK; shot 06-outra-categoria 3
+key $BACK $BACK; shot 06b-menu 1; key $RIGHT $OK; sleep 3; key $DOWN $DOWN $OK; sleep 2; key $OK; shot 07-serie 4
+key $DOWN $OK; shot 08-tocando-episodio 8
+adb shell am force-stop $PKG
+adb shell am start -W -n $ACT --es tab MOVIES | grep TotalTime; shot 09-reabriu-filmes 3
+for i in $(seq 1 20); do adb shell input keyevent $DOWN; done; shot 10-fim-das-categorias 2; key $OK; shot 11-pin-adulto 2
 adb shell am force-stop $PKG
 adb shell am start -W -n $ACT --es tab LIVE | grep TotalTime
-shot 13-canais-segunda-abertura 3; sleep 4; shot 14-canais 1; mem "canais"
-key $DOWN $DOWN; shot 15-canais-foco 1
+shot 14-canais 5; mem "canais"
+key $DOWN; shot 15-canais-foco 1
 key $OK; shot 16-tocando-canal 6; key $DOWN; shot 17-trocou-canal 4
 key $BACK; shot 18-voltou-canais 2
 adb shell am force-stop $PKG

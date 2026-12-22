@@ -124,6 +124,7 @@ class Db(ctx: Context) : SQLiteOpenHelper(ctx, "lite.db", null, 1) {
             val label = listOfNotNull(q, when (a) { "DUB" -> "Dublado"; "LEG" -> "Legendado"; else -> null }).joinToString(" · ")
             Variant(r.sid, r.ext, q, a, label)
         }
+        if (parsed.size == 1) return parsed
         val count = parsed.groupingBy { it.label }.eachCount()
         val n = HashMap<String, Int>()
         return parsed.map { v ->
@@ -131,7 +132,7 @@ class Db(ctx: Context) : SQLiteOpenHelper(ctx, "lite.db", null, 1) {
             else {
                 val i = (n[v.label] ?: 0) + 1
                 n[v.label] = i
-                v.copy(label = (v.label.ifBlank { "Opção" }) + if (parsed.size > 1) " $i" else "")
+                v.copy(label = "${v.label.ifBlank { "Opção" }} $i")
             }
         }
     }

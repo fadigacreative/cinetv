@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Abre o app numa TV simulada HD, com uma lista grande de mentira, navega pelo controle e tira prints.
+set -x
+PKG=com.fadiga.cinetv.lite
+ACT=$PKG/com.fadiga.cinetv.ui.MainActivity
+OUT=out; mkdir -p $OUT
+key() { for k in "$@"; do adb shell input keyevent "$k"; sleep 0.6; done; }
+shot() { sleep "${2:-2}"; adb exec-out screencap -p > "$OUT/$1.png"; }
+mem() { echo "== $1"; adb shell dumpsys -t 30 meminfo $PKG | grep -E "TOTAL|Java Heap|Native Heap|Graphics" | head -6; }
+UP=19; DOWN=20; LEFT=21; RIGHT=22; OK=23; BACK=4
+adb install -r /tmp/teste.apk || exit 1
+adb shell wm size; adb shell wm density
+adb logcat -c
+{
+date
+adb shell am start -W -n $ACT --es server http://10.0.2.2:8080 --es tab MOVIES | grep -E "TotalTime|Status"
+shot 01-primeira-abertura 4
+key $DOWN $OK; shot 02-categoria-antes-da-lista 5
+sleep 60; shot 03-filmes 1; mem "filmes, lista completa"
+key $RIGHT $DOWN $DOWN; shot 04-filmes-rolagem 2
+key $OK; shot 05-filme 4
+key $OK; shot 06-tocando-filme 10; mem "tocando filme"
+key $BACK; shot 07-filme-continuar 2
+key $BACK; shot 08-voltou-na-capa 2
+key $BACK; shot 09-voltou-categorias 1
+key $BACK $RIGHT $OK; shot 10-series 4
+key $DOWN $DOWN $OK; sleep 2; key $OK; shot 11-serie 4
+key $DOWN $DOWN $OK; shot 12-tocando-episodio 8
+adb shell am force-stop $PKG
+adb shell am start -W -n $ACT --es tab LIVE | grep TotalTime
+shot 13-canais-segunda-abertura 3; sleep 4; shot 14-canais 1; mem "canais"
+key $DOWN $DOWN; shot 15-canais-foco 1
+key $OK; shot 16-tocando-canal 6; key $DOWN; shot 17-trocou-canal 4
+key $BACK; shot 18-voltou-canais 2
+adb shell am force-stop $PKG
+adb shell am start -W -n $ACT --es tab SEARCH --es query "'cidade azul'" | grep TotalTime
+shot 19-busca 5
+adb shell am force-stop $PKG
+adb shell am start -W -n $ACT --es tab SETTINGS | grep TotalTime
+shot 20-ajustes 4
+adb shell am force-stop $PKG
+adb shell pm clear $PKG
+adb shell am start -W -n $ACT | grep TotalTime
+shot 21-primeiro-uso 4
+} 2>&1 | tee $OUT/teste.txt
+adb logcat -d | grep -A40 "FATAL EXCEPTION" > $OUT/erros.txt || true
+adb logcat -d | grep -iE "lowmemory|ANR in|Skipped [0-9]+ frames|OutOfMemory" | tail -40 > $OUT/avisos.txt || true
+true

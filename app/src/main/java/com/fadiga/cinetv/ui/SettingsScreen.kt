@@ -36,8 +36,6 @@ import androidx.tv.material3.Text
 import com.fadiga.cinetv.BuildConfig
 import com.fadiga.cinetv.CineApp
 import com.fadiga.cinetv.data.Region
-import com.fadiga.cinetv.data.TmdbApi
-import com.fadiga.cinetv.data.Updater
 import androidx.compose.ui.Alignment
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
@@ -74,16 +72,18 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
         onDispose { srv.stop() }
     }
 
-    fun save() {
+    fun save(): Boolean {
+        val changed = prefs.user != user.trim() || prefs.server1 != server1.trim()
         prefs.server1 = server1.trim(); prefs.server2 = server2.trim()
         prefs.user = user.trim(); prefs.pass = pass.trim()
         prefs.activeServer = ""
+        return changed
     }
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 48.dp, vertical = 28.dp)) {
         item {
             if (firstRun) {
-                Text("Bem-vindo ao CineTV", fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                Text("Bem-vindo ao CineTV Lite", fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Color.White)
                 Text("Entre com os dados da sua lista (Xtream Codes).", color = Muted)
                 Spacer(Modifier.height(16.dp))
             }
@@ -96,11 +96,11 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                     Field("Senha", pass, password = true) { pass = it }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         TvButton(if (firstRun) "Entrar" else "Salvar e recarregar", onClick = {
-                            save()
+                            val changed = save()
                             status = "Testando login…"
                             scope.launch {
                                 val err = app.repo.testLogin()
-                                if (err == null) { status = "Conectado."; onDone() } else status = err
+                                if (err == null) { if (changed) app.repo.reset(); status = "Conectado."; onDone() } else status = err
                             }
                         })
                     }
@@ -110,7 +110,7 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                     Section("Configurar pelo celular")
                     val url = phoneUrl
                     if (url != null) {
-                        Text("Aponte a câmera do celular (mesmo Wi-Fi) e cole login e chaves por lá.", color = Muted, fontSize = 13.sp)
+                        Text("Aponte a câmera do celular (mesmo Wi-Fi) e cole o login por lá.", color = Muted, fontSize = 13.sp)
                         Spacer(Modifier.height(10.dp))
                         QrCode(url)
                         Spacer(Modifier.height(6.dp))
@@ -132,24 +132,7 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                         Section("Último erro do app")
                         Text(crash.lines().take(4).joinToString("\n"), color = Muted, fontSize = 13.sp, maxLines = 4)
                     }
-                    Section("Serviços de informações")
-                    Text(
-                        "TMDB (capas, gêneros, temas): ${if (prefs.tmdbKey.isNotBlank()) "ativo" else "sem chave"}\n" +
-                            "OMDb (Rotten/Metacritic): ${if (prefs.omdbKey.isNotBlank()) "ativo" else "sem chave"}\n" +
-                            "IA Gemini: ${if (prefs.geminiKey.isNotBlank()) "ativa" else "sem chave"}",
-                        color = Color(0xFFD5DAE5), fontSize = 16.sp,
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        TvButton("Testar TMDB", small = true, onClick = {
-                            scope.launch {
-                                status = try {
-                                    withContext(Dispatchers.IO) { TmdbApi(prefs.tmdbKey).test() }; "TMDB ok."
-                                } catch (e: Exception) { "TMDB: ${e.message}" }
-                            }
-                        })
-                        TvButton("Reorganizar catálogo (limpa cache do TMDB)", small = true, onClick = { app.repo.clearTmdbCache() })
-                        TvButton("Atualizar lista agora", small = true, onClick = { app.repo.start(force = true); Toast.makeText(ctx, "Atualizando…", Toast.LENGTH_SHORT).show() })
-                    }
+                    TvButton("Atualizar lista agora", small = true, onClick = { app.repo.start(force = true); Toast.makeText(ctx, "Atualizando…", Toast.LENGTH_SHORT).show() })
 
                     Section("TV ao vivo")
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -161,18 +144,14 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                             prefs.liveFormat = if (prefs.liveFormat == "ts") "m3u8" else "ts"; refresh++
                         })
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        TvButton("Prévia do canal no guia: ${if (prefs.livePreview) "ligada" else "desligada"}", small = true, selected = prefs.livePreview, onClick = {
-                            prefs.livePreview = !prefs.livePreview; refresh++
-                        })
-                    }
-                    Text("Se os canais travarem, experimente trocar o formato para HLS. A prévia usa mais internet; em aparelhos simples, deixe desligada.", color = Muted, fontSize = 14.sp)
+                    Text("Se os canais travarem, experimente trocar o formato para HLS.", color = Muted, fontSize = 14.sp)
 
                     Section("Reprodução")
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         TvButton("Qualidade preferida: ${prefs.preferredQuality}", small = true, onClick = {
                             val qs = listOf("FHD", "4K", "HD")
                             prefs.preferredQuality = qs[(qs.indexOf(prefs.preferredQuality) + 1) % qs.size]; refresh++
+                            app.repo.reloadChannels()
                         })
                         TvButton("Áudio preferido: ${if (prefs.preferredAudio == "DUB") "dublado" else "legendado"}", small = true, onClick = {
                             prefs.preferredAudio = if (prefs.preferredAudio == "DUB") "LEG" else "DUB"; refresh++
@@ -181,13 +160,7 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                             prefs.externalPlayer = !prefs.externalPlayer; refresh++
                         })
                     }
-                    Text("4K costuma travar mais quando o servidor ou o Wi-Fi está lento: FHD é o padrão mais estável.", color = Muted, fontSize = 14.sp)
-
-                    Section("Início")
-                    TvButton("Esconder no Início títulos com nota abaixo de ${fmtRating(prefs.homeMinRating.toDouble())}", small = true, onClick = {
-                        val opts = listOf(0f, 5f, 5.5f, 6f, 6.5f, 7f)
-                        prefs.homeMinRating = opts[(opts.indexOf(prefs.homeMinRating).coerceAtLeast(0) + 1) % opts.size]; refresh++
-                    })
+                    Text("Vale para filmes, séries e canais. Em TV HD, use HD: a imagem é a mesma e trava menos.", color = Muted, fontSize = 14.sp)
 
                     Section("Conteúdo adulto")
                     TvButton(if (prefs.pinHash.isBlank()) "Criar PIN" else "Trocar PIN", small = true, onClick = {
@@ -195,32 +168,8 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                     })
                     Text("Canais, filmes e séries adultos ficam escondidos e só aparecem na seção Adultos, com PIN. O bloqueio volta ao sair do app.", color = Muted, fontSize = 14.sp)
 
-                    Section("Atualização")
-                    val upd by Updater.status.collectAsStateWithLifecycle()
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        val a = upd
-                        if (a is Updater.Status.Available) {
-                            TvButton("Instalar versão ${a.version}", small = true, selected = true, onClick = {
-                                scope.launch { Updater.downloadAndInstall(ctx, a.url) }
-                            })
-                        } else {
-                            TvButton("Verificar atualização", small = true, onClick = { scope.launch { Updater.check() } })
-                        }
-                        Text(
-                            when (a) {
-                                Updater.Status.Checking -> "Verificando…"
-                                Updater.Status.UpToDate -> "Você está na versão mais recente."
-                                is Updater.Status.Downloading -> "Baixando… ${a.percent}%"
-                                is Updater.Status.Error -> a.message
-                                is Updater.Status.Available -> "Nova versão disponível"
-                                else -> ""
-                            },
-                            color = Muted, fontSize = 13.sp,
-                        )
-                    }
-
                     Spacer(Modifier.height(16.dp))
-                    Text("CineTV ${BuildConfig.VERSION_NAME}", color = Muted, fontSize = 14.sp)
+                    Text("CineTV Lite ${BuildConfig.VERSION_NAME}", color = Muted, fontSize = 14.sp)
                 }
             }
         }

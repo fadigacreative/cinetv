@@ -81,6 +81,8 @@ class PlayerActivity : Activity() {
     private val hideBanner = Runnable { banner.visibility = android.view.View.GONE }
     private var items: List<PlayItem> = emptyList()
     private var live = false
+    /** canal atual (na TV ao vivo só um canal é carregado por vez) */
+    private var liveIdx = 0
     private var retries = 0
     private val handler = Handler(Looper.getMainLooper())
     private val saver = object : Runnable {
@@ -109,8 +111,10 @@ class PlayerActivity : Activity() {
             .setTsExtractorFlags(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES)
             .setConstantBitrateSeekingEnabled(true)
         val loadControl = DefaultLoadControl.Builder()
-            .setBufferDurationsMs(30_000, 120_000, 2_500, 5_000)
-            .setPrioritizeTimeOverSizeThresholds(true)
+            // começa com 1 s de vídeo e limita a memória: aparelhos com 1 GB não aguentam reservas grandes
+            .setBufferDurationsMs(15_000, 40_000, 1_000, 2_500)
+            .setTargetBufferBytes(28 * 1024 * 1024)
+            .setPrioritizeTimeOverSizeThresholds(false)
             .build()
         val renderers = DefaultRenderersFactory(this)
             .setEnableDecoderFallback(true)
@@ -175,8 +179,7 @@ class PlayerActivity : Activity() {
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                 retries = 0
                 mediaItem?.mediaMetadata?.title?.let {
-                    if (live) showBanner()
-                    else if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) toast(it.toString())
+                    if (!live && reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) toast(it.toString())
                 }
             }
 
@@ -185,20 +188,20 @@ class PlayerActivity : Activity() {
             }
         })
 
-        val media = items.map {
-            MediaItem.Builder().setUri(it.url).setMediaId(it.url)
-                .setMediaMetadata(MediaMetadata.Builder().setTitle(it.title).build()).build()
-        }
-        player.setMediaItems(media, index, if (live) C.TIME_UNSET else startMs)
+        if (live) {
+            liveIdx = index
+            player.setMediaItem(media(items[index]))
+        } else player.setMediaItems(items.map { media(it) }, index, startMs)
         player.repeatMode = Player.REPEAT_MODE_OFF
         player.playWhenReady = true
         player.prepare()
-        if (live) showBanner(index)
+        if (live) showBanner()
         handler.postDelayed(saver, 15_000)
     }
 
     /** Faixa discreta com número e nome do canal (some sozinha). */
-    private fun showBanner(idx: Int = player.currentMediaItemIndex) {
+    private fun showBanner() {
+        val idx = liveIdx
         val it = items.getOrNull(idx) ?: return
         banner.text = if (items.size > 1) "${idx + 1}   ${it.title}" else it.title
         banner.visibility = android.view.View.VISIBLE
@@ -222,8 +225,19 @@ class PlayerActivity : Activity() {
     private fun zap(dir: Int) {
         val n = items.size
         if (n <= 1) return
-        val next = ((player.currentMediaItemIndex + dir) % n + n) % n
-        player.seekTo(next, C.TIME_UNSET)
+        liveIdx = ((liveIdx + dir) % n + n) % n
+        retries = 0
+        showBanner()
+        // apertos seguidos: só abre o canal em que o usuário parar
+        handler.removeCallbacks(openChannel)
+        handler.postDelayed(openChannel, 250)
+    }
+
+    private fun media(it: PlayItem) = MediaItem.Builder().setUri(it.url).setMediaId(it.url)
+        .setMediaMetadata(MediaMetadata.Builder().setTitle(it.title).build()).build()
+
+    private val openChannel = Runnable {
+        player.setMediaItem(media(items[liveIdx]))
         player.prepare()
         player.play()
     }

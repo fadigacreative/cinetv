@@ -24,7 +24,7 @@ import java.net.URLDecoder
 import kotlin.concurrent.thread
 
 /**
- * Servidor HTTP mínimo na rede local: o celular abre a página e envia login e chaves,
+ * Servidor HTTP mínimo na rede local: o celular abre a página e envia o login,
  * evitando digitar com o controle remoto.
  */
 class PhoneSetupServer(private val prefs: Prefs, private val onSaved: () -> Unit) {
@@ -86,9 +86,6 @@ class PhoneSetupServer(private val prefs: Prefs, private val onSaved: () -> Unit
             form["server2"]?.let { prefs.server2 = it }
             form["user"]?.takeIf { it.isNotBlank() }?.let { prefs.user = it }
             form["pass"]?.takeIf { it.isNotBlank() }?.let { prefs.pass = it }
-            form["tmdb"]?.takeIf { it.isNotBlank() }?.let { prefs.tmdbKeyCustom = it }
-            form["omdb"]?.takeIf { it.isNotBlank() }?.let { prefs.omdbKeyCustom = it }
-            form["gemini"]?.takeIf { it.isNotBlank() }?.let { prefs.geminiKeyCustom = it }
             saved = true
             onSaved()
         }
@@ -105,12 +102,10 @@ class PhoneSetupServer(private val prefs: Prefs, private val onSaved: () -> Unit
 
     private fun esc(s: String) = s.replace("&", "&amp;").replace("\"", "&quot;").replace("<", "&lt;")
 
-    private fun mask(s: String) = if (s.isBlank()) "não configurada" else "configurada (…${s.takeLast(4)})"
-
     private fun page(saved: Boolean) = """
         <!doctype html><html lang="pt-br"><head><meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>CineTV – configurar</title>
+        <title>CineTV Lite – configurar</title>
         <style>
         body{font-family:system-ui,sans-serif;background:#0b0d12;color:#fff;margin:0;padding:20px;max-width:520px}
         h1{font-size:22px} label{display:block;margin:14px 0 4px;color:#9aa3b5;font-size:14px}
@@ -118,19 +113,15 @@ class PhoneSetupServer(private val prefs: Prefs, private val onSaved: () -> Unit
         button{margin-top:20px;width:100%;padding:14px;border:0;border-radius:10px;background:#7c5cff;color:#fff;font-size:17px;font-weight:600}
         .ok{background:#1e7a46;padding:12px;border-radius:10px} small{color:#9aa3b5}
         </style></head><body>
-        <h1>CineTV · configuração</h1>
+        <h1>CineTV Lite · configuração</h1>
         ${if (saved) "<p class=ok>Salvo! Pode voltar para a TV.</p>" else ""}
         <form method="post">
         <label>Servidor (URL)</label><input name="server1" value="${esc(prefs.server1)}">
         <label>Servidor reserva (URL 2)</label><input name="server2" value="${esc(prefs.server2)}">
         <label>Usuário</label><input name="user" value="${esc(prefs.user)}" autocomplete="off">
         <label>Senha <small>(${if (prefs.pass.isBlank()) "não definida" else "definida — deixe vazio para manter"})</small></label><input name="pass" type="password" autocomplete="off">
-        <label>Chave TMDB <small>${mask(prefs.tmdbKey)}</small></label><input name="tmdb" autocomplete="off">
-        <label>Chave OMDb <small>${mask(prefs.omdbKey)}</small></label><input name="omdb" autocomplete="off">
-        <label>Chave Gemini <small>${mask(prefs.geminiKey)}</small></label><input name="gemini" autocomplete="off">
         <button type="submit">Salvar na TV</button>
         </form>
-        <p><small>Campos de chave vazios mantêm o valor atual.</small></p>
         </body></html>
     """.trimIndent()
 

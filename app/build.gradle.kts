@@ -5,6 +5,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
+// sem a chave de assinatura (testes), usa a de desenvolvimento
+val hasKey = file(System.getenv("CINETV_KS_FILE") ?: "cinetv-v2.jks").exists()
 val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
 
 android {
@@ -12,11 +14,13 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.fadiga.cinetv"
+        applicationId = "com.fadiga.cinetv.lite"
         minSdk = 24
         targetSdk = 35
         versionCode = buildNumber
-        versionName = "1.0.$buildNumber"
+        versionName = "lite.$buildNumber"
+        // só o pacote do teste automático aceita um servidor vindo de fora
+        buildConfigField("boolean", "CI_TEST", "${project.hasProperty("ciTest")}")
         // Nenhuma chave de API é embutida no APK (ele é público): as chaves ficam só no aparelho,
         // criptografadas, e são enviadas pelo celular (QR em Ajustes).
     }
@@ -34,11 +38,11 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("release")
-        }
-        debug {
-            signingConfig = signingConfigs.getByName("release")
+            // R8: código menor e mais rápido em aparelhos fracos
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName(if (hasKey) "release" else "debug")
         }
     }
 
@@ -51,6 +55,7 @@ android {
         compose = true
         buildConfig = true
     }
+    lint { checkReleaseBuilds = false }
 }
 
 dependencies {

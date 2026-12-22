@@ -12,6 +12,8 @@ import javax.crypto.spec.GCMParameterSpec
 import java.security.MessageDigest
 
 class Prefs(ctx: Context) {
+    /** em telas HD (até 1366 de largura) a versão HD é a mais leve e não perde nitidez */
+    private val hdScreen = ctx.resources.displayMetrics.widthPixels <= 1400
     private val sp = ctx.getSharedPreferences("cinetv", Context.MODE_PRIVATE)
 
     private fun str(k: String, def: String = "") = sp.getString(k, def) ?: def
@@ -37,10 +39,10 @@ class Prefs(ctx: Context) {
     }
 
     var server1: String
-        get() = str("server1", "http://aurasixseven.top")
+        get() = str("server1", "")
         set(v) = putStr("server1", v)
     var server2: String
-        get() = str("server2", "http://aurasmt.com")
+        get() = str("server2", "")
         set(v) = putStr("server2", v)
     var activeServer: String
         get() = str("activeServer")
@@ -51,25 +53,6 @@ class Prefs(ctx: Context) {
     var pass: String
         get() = secret("pass")
         set(v) = putSecret("pass", v)
-
-    var tmdbKeyCustom: String
-        get() = secret("tmdbKey")
-        set(v) = putSecret("tmdbKey", v)
-    val tmdbKey: String get() = tmdbKeyCustom
-
-    var geminiKeyCustom: String
-        get() = secret("geminiKey")
-        set(v) = putSecret("geminiKey", v)
-    val geminiKey: String get() = geminiKeyCustom
-
-    var omdbKeyCustom: String
-        get() = secret("omdbKey")
-        set(v) = putSecret("omdbKey", v)
-    val omdbKey: String get() = omdbKeyCustom
-
-    var geminiModel: String
-        get() = str("geminiModel", "gemini-flash-latest")
-        set(v) = putStr("geminiModel", v)
 
     /** UF para filtrar canais regionais; vazio = todas */
     var region: String
@@ -83,7 +66,7 @@ class Prefs(ctx: Context) {
 
     /** FHD, 4K, HD */
     var preferredQuality: String
-        get() = str("prefQuality", "FHD")
+        get() = str("prefQuality", if (hdScreen) "HD" else "FHD")
         set(v) = putStr("prefQuality", v)
 
     /** DUB ou LEG */
@@ -95,10 +78,6 @@ class Prefs(ctx: Context) {
         get() = sp.getBoolean("externalPlayer", false)
         set(v) = sp.edit().putBoolean("externalPlayer", v).apply()
 
-    var homeMinRating: Float
-        get() = sp.getFloat("homeMinRating", 6.0f)
-        set(v) = sp.edit().putFloat("homeMinRating", v).apply()
-
     /** canal (key) escolhido como "minha Globo"; vazio = automático */
     var localGlobo: String
         get() = str("localGlobo")
@@ -109,18 +88,13 @@ class Prefs(ctx: Context) {
         get() = sp.getStringSet("hiddenLiveCats", emptySet())?.toSet() ?: emptySet()
         set(v) = sp.edit().putStringSet("hiddenLiveCats", v).apply()
 
-    /** prévia do canal focado na TV ao vivo (desligada por padrão para poupar a rede) */
-    var livePreview: Boolean
-        get() = sp.getBoolean("livePreview", false)
-        set(v) = sp.edit().putBoolean("livePreview", v).apply()
-
     var pinHash: String
         get() = str("pinHash")
         set(v) = putStr("pinHash", v)
 
-    var aiPicks: String
-        get() = str("aiPicks")
-        set(v) = putStr("aiPicks", v)
+    var lastTab: String
+        get() = str("lastTab", "LIVE")
+        set(v) = putStr("lastTab", v)
 
     val configured: Boolean get() = server1.isNotBlank() && user.isNotBlank() && pass.isNotBlank()
 

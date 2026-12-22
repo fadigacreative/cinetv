@@ -17,6 +17,11 @@ object TitleParser {
     )
     private val prefix = Regex("""^\s*(\|?[A-Z]{2}\|?\s*[:|\-]\s*|\[[^\]]*]\s*)+""")
 
+    private val brackets = Regex("""\[[^\]]*]""")
+    private val parens = Regex("""\((?:[^)]*)\)""")
+    private val bars = Regex("""[|_]+""")
+    private val spaces = Regex("""\s+""")
+
     fun parse(raw: String): Parsed {
         val upper = raw.uppercase()
         val quality = when {
@@ -36,13 +41,13 @@ object TitleParser {
         yearParen.find(s)?.let { year = it.groupValues[1].toInt(); s = s.removeRange(it.range) }
         if (year == null) yearDash.find(s)?.let { year = it.groupValues[1].toInt(); s = s.removeRange(it.range) }
         s = s.replace(prefix, "")
-        s = s.replace(Regex("""\[[^\]]*]"""), " ")
-        s = s.replace(Regex("""\((?:[^)]*)\)""")) { m ->
+        s = s.replace(brackets, " ")
+        s = s.replace(parens) { m ->
             if (junk.containsMatchIn(m.value) || m.value.length <= 4) " " else m.value
         }
         s = s.replace(junk, " ")
-        s = s.replace(Regex("""[|_]+"""), " ")
-        s = s.replace(Regex("""\s+"""), " ").trim().trim('-', '–', ':', '.', ' ')
+        s = s.replace(bars, " ")
+        s = s.replace(spaces, " ").trim().trim('-', '–', ':', '.', ' ')
         if (s.isBlank()) s = raw.trim()
         return Parsed(s, norm(s), year, quality, audio)
     }
@@ -132,46 +137,41 @@ object Region {
  */
 object OpenTv {
     val networks = listOf("Globo", "SBT", "Record", "Band", "RedeTV!", "Cultura", "Gazeta", "TV Brasil")
-    private val globoAff = Regex("""\b(eptv|tv tem|vanguarda|tv tribuna|tv fronteira|tv diario|rbs|nsc|rpc|tv bahia|anhanguera|verdes mares|tv mirante|tv liberal|inter tv|tv integracao|rio sul|tv clube|cabo branco|asa branca|rede amazonica|centro america|tv morena|tv sergipe|gazeta alagoas)\b""")
-    private val notOpen = Regex("""\b(news|sports?|esportes?|play|premium|internacional|mundo|music|kids|novelas|series|filmes)\b""")
+    private val globoAff = Regex("""\b(globo|eptv|tv tem|vanguarda|tv tribuna|tv fronteira|tv diario|rbs|nsc|rpc|tv bahia|anhanguera|verdes mares|tv mirante|tv liberal|inter tv|tv integracao|rio sul|tv clube|cabo branco|asa branca|rede amazonica|centro america|tv morena|tv sergipe|gazeta alagoas)\b""")
+    private val notOpen = Regex("""\b(globonews|news|sports?|esportes?|play|premium|internacional|mundo|music|kids|novelas|series|filmes)\b""")
+    private val others = listOf(
+        "SBT" to """\bsbt\b""", "Record" to """\brecord\b""", "Band" to """\b(band|bandeirantes)\b""",
+        "RedeTV!" to """\brede ?tv\b""", "Cultura" to """\bcultura\b""", "Gazeta" to """\bgazeta\b""", "TV Brasil" to """\btv brasil\b""",
+    ).map { it.first to Regex(it.second) }
+    private val sp = Regex("""\bsp\b""")
 
-    fun network(name: String): String? {
-        val n = norm(name)
-        if (notOpen.containsMatchIn(n) || n.contains("globonews")) return null
-        return when {
-            Regex("""\bglobo\b""").containsMatchIn(n) || globoAff.containsMatchIn(n) -> "Globo"
-            Regex("""\bsbt\b""").containsMatchIn(n) -> "SBT"
-            Regex("""\brecord\b""").containsMatchIn(n) -> "Record"
-            Regex("""\b(band|bandeirantes)\b""").containsMatchIn(n) -> "Band"
-            Regex("""\brede ?tv\b""").containsMatchIn(n) -> "RedeTV!"
-            Regex("""\bcultura\b""").containsMatchIn(n) -> "Cultura"
-            Regex("""\bgazeta\b""").containsMatchIn(n) -> "Gazeta"
-            Regex("""\btv brasil\b""").containsMatchIn(n) -> "TV Brasil"
-            else -> null
-        }
+    fun network(n: String): String? {
+        if (notOpen.containsMatchIn(n)) return null
+        if (globoAff.containsMatchIn(n)) return "Globo"
+        return others.firstOrNull { it.second.containsMatchIn(n) }?.first
     }
 
     private fun rank(net: String, c: Channel, region: String, localGlobo: String): Int {
         val n = norm(c.name)
         if (c.key == localGlobo) return -10
-        val other = region.isNotBlank() && c.region != null && c.region != region
-        if (other) return 50
+        if (region.isNotBlank() && c.region != null && c.region != region) return 50
         var r = if (c.region == region) 0 else 5
         if (net == "Globo" && region == "SP") r += when {
             "eptv campinas" in n -> -6
             "eptv ribeirao" in n -> -5
             "eptv" in n && "minas" !in n -> -4
-            "sao paulo" in n || Regex("""\bsp\b""").containsMatchIn(n) -> -3
+            "sao paulo" in n || sp.containsMatchIn(n) -> -3
             else -> 0
-        } else if (region == "SP" && ("sao paulo" in n || Regex("""\bsp\b""").containsMatchIn(n))) r -= 3
+        } else if (region == "SP" && ("sao paulo" in n || sp.containsMatchIn(n))) r -= 3
         return r
     }
 
     fun pick(channels: List<Channel>, region: String, localGlobo: String): List<Channel> {
-        val byNet = channels.filter { !it.adult }.groupBy { network(it.name) }
+        val byNet = channels.filter { !it.adult && it.net != null }.groupBy { it.net }
         return networks.mapNotNull { net ->
-            byNet[net]?.minWithOrNull(compareBy({ rank(net, it, region, localGlobo) }, { it.num }))
-                ?.takeIf { rank(net, it, region, localGlobo) < 50 }
+            byNet[net]?.map { it to rank(net, it, region, localGlobo) }
+                ?.minWithOrNull(compareBy({ it.second }, { it.first.num }))
+                ?.takeIf { it.second < 50 }?.first
         }
     }
 }
@@ -188,22 +188,8 @@ object LiveGroups {
         "discovery", "national geographic", "nat geo", "history", "multishow", "gnt", "viva", "cartoon", "disney",
     ).map { Regex("""\b${Regex.escape(it)}\b""") }
 
-    fun isForeignCat(name: String) = foreign.containsMatchIn(norm(name))
-    fun is24hCat(name: String) = h24.containsMatchIn(norm(name))
-    fun is24hName(name: String) = h24.containsMatchIn(norm(name))
-    fun isForeignName(name: String) = foreign.containsMatchIn(norm(name))
-
-    /** Canais pagos principais, na ordem de prioridade; a melhor qualidade já vem primeiro em cada canal. */
-    fun premium(channels: List<Channel>): List<Channel> {
-        val withRank = channels.mapNotNull { c ->
-            val n = norm(c.name)
-            val r = premium.indexOfFirst { it.containsMatchIn(n) }
-            if (r < 0) null else Triple(c, r, n)
-        }
-        return withRank.sortedWith(compareBy({ it.second }, { if (it.first.variants.any { v -> v.quality == "4K" }) 0 else 1 }, { it.third }))
-            .map { it.first }
-    }
-
-    /** Ordem de qualidade na TV ao vivo: 4K primeiro. */
-    fun rank(q: String?): Int = when (q) { "4K" -> 0; "FHD" -> 1; "HD" -> 2; "SD" -> 3; else -> 4 }
+    /** recebem o nome já normalizado */
+    fun isForeign(n: String) = foreign.containsMatchIn(n)
+    fun is24h(n: String) = h24.containsMatchIn(n)
+    fun premiumRank(n: String) = premium.indexOfFirst { it.containsMatchIn(n) }
 }

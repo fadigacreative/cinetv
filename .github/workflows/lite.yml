@@ -1,0 +1,73 @@
+name: CineTV Lite
+
+on:
+  push:
+    branches: [lite]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lite
+  cancel-in-progress: true
+
+jobs:
+  lite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compilar
+        env:
+          CINETV_SIGN_KEY: ${{ secrets.CINETV_SIGN_KEY }}
+        run: |
+          set -o pipefail
+          chmod +x gradlew scripts/*.sh
+          mkdir -p out
+          CINETV_SIGN_KEY=$(printf '%s' "$CINETV_SIGN_KEY" | tr -d '[:space:]')
+          if [ -z "$CINETV_SIGN_KEY" ]; then echo "Falta o segredo CINETV_SIGN_KEY"; exit 1; fi
+          printf '%s' "$CINETV_SIGN_KEY" > /tmp/k
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in app/cinetv-v2.jks.enc -out app/cinetv-v2.jks -pass file:/tmp/k
+          rm -f /tmp/k
+          export CINETV_KS_FILE=cinetv-v2.jks CINETV_KS_PASS="$CINETV_SIGN_KEY"
+          ./gradlew assembleRelease 2>&1 | tee out/build.txt
+          cp app/build/outputs/apk/release/app-release.apk out/cinetv-lite.apk
+          ./gradlew assembleRelease -PciTest
+          cp app/build/outputs/apk/release/app-release.apk /tmp/teste.apk
+          rm -f app/cinetv-v2.jks
+      - name: Habilitar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Servidor de mentira
+        run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null
+          python3 scripts/mock_server.py > /tmp/mock.log 2>&1 &
+          sleep 8; curl -s "http://localhost:8080/player_api.php?username=teste&password=teste"
+      - name: Testar numa TV simulada
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: android-tv
+          arch: x86
+          profile: tv_720p
+          ram-size: 1536M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: ./scripts/test.sh
+      - name: Publicar resultado no branch lite-build
+        if: always()
+        run: |
+          cp /tmp/mock.log out/ 2>/dev/null || true
+          cd out
+          git init -q -b lite-build
+          git config user.name "cinetv-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A && git commit -qm "CineTV Lite ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lite-build

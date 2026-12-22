@@ -6,23 +6,10 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.media3.common.MediaItem
-import androidx.media3.datasource.okhttp.OkHttpDataSource
-import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
-import androidx.media3.ui.PlayerView
 import androidx.tv.material3.Border
 import com.fadiga.cinetv.data.EpgEntry
-import com.fadiga.cinetv.data.Http
-import com.fadiga.cinetv.data.PLAYER_UA
-import com.fadiga.cinetv.data.Title
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import androidx.compose.foundation.layout.Arrangement
@@ -64,10 +51,14 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import coil.compose.AsyncImage
 import com.fadiga.cinetv.CineApp
+import com.fadiga.cinetv.data.Category
 import com.fadiga.cinetv.data.Channel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.fadiga.cinetv.data.OpenTv
 import com.fadiga.cinetv.data.LiveGroups
 import com.fadiga.cinetv.data.Region
+import com.fadiga.cinetv.data.norm
 import com.fadiga.cinetv.data.RepoState
 import com.fadiga.cinetv.data.WatchData
 import kotlinx.coroutines.delay
@@ -76,14 +67,47 @@ import java.util.Date
 import java.util.Locale
 
 private const val FAVS = "__favs"
-private const val ALL = "__all"
 private const val ADULT = "__adult"
 private const val OPEN = "__open"
 private const val OTHER = "__other"
 private const val MAIN = "__main"
 private const val H24 = "__24h"
-private const val INTL = "__intl"
 private var lastLiveCat: String = MAIN
+
+/** Canais já separados por tipo; montado uma vez por atualização da lista. */
+private class LiveLists(
+    val visible: List<Channel>, val main: List<Channel>, val open: List<Channel>, val h24: List<Channel>, val others: List<Channel>,
+    val cats: List<Pair<Category, Int>>, val catsMain: List<Pair<Category, Int>>, val catsIntl: List<Pair<Category, Int>>, val catsHidden: List<Pair<Category, Int>>,
+) {
+    companion object {
+        private val e = emptyList<Channel>()
+        private val c = emptyList<Pair<Category, Int>>()
+        val EMPTY = LiveLists(e, e, e, e, e, c, c, c, c)
+    }
+}
+
+private object LiveCache { var inputs: List<Any>? = null; var value: LiveLists? = null }
+
+private fun liveLists(state: RepoState, region: String, onlyMine: Boolean, hidden: Set<String>, localGlobo: String): LiveLists {
+    fun mine(c: Channel) = region.isBlank() || c.region == null || c.region == region
+    val safe = state.channels.filter { !it.adult }
+    val visible = if (onlyMine) safe.filter { mine(it) } else safe
+    val shown = visible.filter { c -> !c.intl && !c.h24 && (c.catIds.isEmpty() || c.catIds.any { it !in hidden }) }
+    val open = OpenTv.pick(safe, region, localGlobo)
+    // grade completa, como numa operadora: abertos, depois os pagos mais assistidos, depois o resto
+    val premium = shown.filter { it.premium >= 0 }.sortedWith(compareBy({ it.premium }, { it.name }))
+    val main = (open + premium + shown.filter { it.net == null }).distinctBy { it.key }
+    val count = HashMap<String, Int>()
+    visible.forEach { ch -> ch.catIds.forEach { count[it] = (count[it] ?: 0) + 1 } }
+    val cats = state.liveCats.filter { !it.adult && (count[it.id] ?: 0) > 0 }.map { it to (count[it.id] ?: 0) }
+    val intl = cats.filter { LiveGroups.isForeign(norm(it.first.name)) }
+    val h24 = cats.filter { LiveGroups.is24h(norm(it.first.name)) }.map { it.first.id }.toSet()
+    val intlIds = intl.map { it.first.id }.toSet()
+    return LiveLists(
+        visible, main, open, visible.filter { it.h24 }, safe.filter { !mine(it) }, cats,
+        cats.filter { it.first.id !in hidden && it.first.id !in intlIds && it.first.id !in h24 }, intl, cats.filter { it.first.id in hidden },
+    )
+}
 
 @Composable
 fun LiveScreen(state: RepoState, watch: WatchData) {
@@ -107,50 +131,32 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
     var localGlobo by remember { mutableStateOf(app.prefs.localGlobo) }
     LaunchedEffect(cat) { lastLiveCat = cat }
 
-    val mine = { c: Channel -> !(region.isNotBlank() && c.region != null && c.region != region) }
-    val visible = remember(state.stamp, onlyMyRegion, state.adultUnlocked) {
-        state.channels.filter { c -> !onlyMyRegion || mine(c) }
+    val inputs = listOf(state.liveStamp, onlyMyRegion, hidden, localGlobo, region)
+    var lists by remember { mutableStateOf(LiveCache.value.takeIf { LiveCache.inputs == inputs }) }
+    // a separação dos canais roda fora da linha de trabalho da tela
+    LaunchedEffect(inputs) {
+        if (LiveCache.inputs == inputs && lists != null) return@LaunchedEffect
+        val r = withContext(Dispatchers.Default) { liveLists(state, region, onlyMyRegion, hidden, localGlobo) }
+        LiveCache.value = r; LiveCache.inputs = inputs
+        lists = r
     }
-    // categorias de outros países e canais 24 horas ficam em seções próprias, fora das listas gerais
-    val intlCats = remember(state.liveCats) { state.liveCats.filter { LiveGroups.isForeignCat(it.name) }.map { it.id }.toSet() }
-    val h24Cats = remember(state.liveCats) { state.liveCats.filter { LiveGroups.is24hCat(it.name) }.map { it.id }.toSet() }
-    val isIntl = { c: Channel -> (c.catIds.isNotEmpty() && c.catIds.all { it in intlCats }) || LiveGroups.isForeignName(c.name) }
-    val is24h = { c: Channel -> c.catIds.any { it in h24Cats } || LiveGroups.is24hName(c.name) }
-    // canal fica fora das listas gerais se todas as suas categorias estão ocultas
-    val shown = remember(visible, hidden, intlCats, h24Cats) {
-        visible.filter { c -> !c.adult && !isIntl(c) && !is24h(c) && (c.catIds.isEmpty() || c.catIds.any { it !in hidden }) }
-    }
-    val h24Channels = remember(visible, h24Cats) { visible.filter { !it.adult && is24h(it) } }
-    val intlChannels = remember(visible, intlCats) { visible.filter { !it.adult && isIntl(it) && !is24h(it) } }
-    val openChannels = remember(state.stamp, localGlobo) { OpenTv.pick(state.channels, region, localGlobo) }
-    val otherRegions = remember(state.stamp) { state.channels.filter { !it.adult && !mine(it) } }
-    // grade completa, como numa operadora: abertos, depois os pagos mais assistidos, depois o resto
-    val mainChannels = remember(shown, openChannels) {
-        (openChannels + LiveGroups.premium(shown) + shown.filter { OpenTv.network(it.name) == null }).distinctBy { it.key }
-    }
-    val allCats = remember(visible, state.liveCats) {
-        val count = visible.filter { !it.adult }.flatMap { it.catIds }.groupingBy { it }.eachCount()
-        state.liveCats.filter { it.id !in state.adultLiveCats && (count[it.id] ?: 0) > 0 }.map { it to (count[it.id] ?: 0) }
-    }
-    val intlCatList = allCats.filter { it.first.id in intlCats && it.first.id !in h24Cats }
-    val cats = allCats.filter { it.first.id !in hidden && it.first.id !in intlCats && it.first.id !in h24Cats }
-    val hiddenCats = allCats.filter { it.first.id in hidden }
+    val ls = lists ?: LiveLists.EMPTY
+    val openChannels = ls.open; val mainChannels = ls.main; val h24Channels = ls.h24; val otherRegions = ls.others
+    val allCats = ls.cats; val cats = ls.catsMain; val intlCatList = ls.catsIntl; val hiddenCats = ls.catsHidden
     fun toggleHidden(id: String) {
         hidden = if (id in hidden) hidden - id else hidden + id
         app.prefs.hiddenLiveCats = hidden
         if (id in hidden && cat == id) cat = MAIN
     }
-    val list = remember(shown, visible, cat, watch.favs, state.adultUnlocked, openChannels, otherRegions, mainChannels) {
+    val list = remember(ls, cat, watch.favs, state.adultUnlocked) {
         when (cat) {
             MAIN -> mainChannels
             H24 -> h24Channels
-            INTL -> intlChannels
             OPEN -> openChannels
             OTHER -> otherRegions
             FAVS -> state.channels.filter { "live:${it.key}" in watch.favs && !it.adult }
-            ALL -> shown
-            ADULT -> if (state.adultUnlocked) visible.filter { it.adult } else emptyList()
-            else -> visible.filter { cat in it.catIds && !it.adult }
+            ADULT -> if (state.adultUnlocked) state.channels.filter { it.adult } else emptyList()
+            else -> ls.visible.filter { cat in it.catIds && !it.adult }
         }
     }
 
@@ -160,7 +166,6 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
     val slot = 30 * 60_000L
     val winStart = now - now % slot
     val winLen = 5 * slot
-    val previewOn = app.prefs.livePreview
 
     Row(Modifier.fillMaxSize()) {
         if (showCats) LazyColumn(
@@ -193,7 +198,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
             if (intlCatList.isNotEmpty()) {
                 item {
                     SideItem(
-                        if (showIntl) "Esconder internacionais" else "Internacionais (${intlCatList.size})", null, cat == INTL,
+                        if (showIntl) "Esconder internacionais" else "Internacionais (${intlCatList.size})", null, false,
                         onClick = { showIntl = !showIntl }, dimmed = true,
                     )
                 }
@@ -225,13 +230,13 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
 
         Column(Modifier.weight(1f).padding(start = if (showCats) 16.dp else 40.dp, end = 40.dp)) {
             // ---- canal focado: programa atual e prévia opcional ----
-            NowPanel(focusedCh ?: list.firstOrNull(), now, previewOn)
+            NowPanel(focusedCh ?: list.firstOrNull(), now)
 
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp, bottom = 4.dp)) {
                 Text(
                     when (cat) {
-                        MAIN -> "Grade de canais"; H24 -> "Canais 24 horas"; INTL -> "Internacionais"
-                        OPEN -> "Canais abertos"; OTHER -> "Outras regiões"; FAVS -> "Favoritos"; ALL -> "Todos os canais"
+                        MAIN -> "Grade de canais"; H24 -> "Canais 24 horas"
+                        OPEN -> "Canais abertos"; OTHER -> "Outras regiões"; FAVS -> "Favoritos"
                         ADULT -> "Adultos"; else -> allCats.firstOrNull { it.first.id == cat }?.first?.name ?: ""
                     },
                     color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
@@ -253,7 +258,8 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
             }
             if (list.isEmpty()) {
                 Text(
-                    if (cat == ADULT && !state.adultUnlocked) "Conteúdo restrito." else "Nenhum canal aqui.",
+                    if (lists == null || (state.channels.isEmpty() && state.error == null)) state.message.ifBlank { "Carregando canais…" }
+                    else if (cat == ADULT && !state.adultUnlocked) "Conteúdo restrito." else "Nenhum canal aqui.",
                     color = Muted, fontSize = 18.sp, modifier = Modifier.padding(top = 24.dp),
                 )
             } else {
@@ -276,7 +282,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
     }
 
     if (askPin) PinDialog(
-        onDismiss = { askPin = false; if (!state.adultUnlocked) cat = ALL },
+        onDismiss = { askPin = false; if (!state.adultUnlocked) cat = MAIN },
         onUnlocked = { askPin = false; app.repo.setAdultUnlocked(true) },
     )
 
@@ -288,7 +294,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                 c.variants.forEachIndexed { vi, v ->
                     TvButton("Assistir · ${v.label}", onClick = { chooser = null; Actions.playChannels(ctx, chs, idx, vi) })
                 }
-                if (OpenTv.network(c.name) == "Globo") {
+                if (c.net == "Globo") {
                     val isLocal = localGlobo == c.key
                     TvButton(if (isLocal) "Voltar à Globo automática" else "Usar como minha Globo nos canais abertos", onClick = {
                         localGlobo = if (isLocal) "" else c.key
@@ -328,7 +334,7 @@ private object EpgCache {
 private val hhmm = SimpleDateFormat("HH:mm", Locale.getDefault())
 
 @Composable
-private fun NowPanel(c: Channel?, now: Long, previewOn: Boolean) {
+private fun NowPanel(c: Channel?, now: Long) {
     val id = c?.variants?.first()?.streamId
     if (id != null) LaunchedEffect(id) { delay(250); EpgCache.load(id) }
     val entries = id?.let { EpgCache.data[it] }.orEmpty()
@@ -364,10 +370,6 @@ private fun NowPanel(c: Channel?, now: Long, previewOn: Boolean) {
                     Text(it, fontSize = 13.sp, color = Color(0xFFC9CFDB), maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 18.sp, modifier = Modifier.padding(top = 6.dp))
                 }
             }
-        }
-        if (previewOn && c != null) {
-            Spacer(Modifier.width(20.dp))
-            LivePreview(c, Modifier.height(124.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(10.dp)).background(Color.Black))
         }
     }
 }
@@ -437,7 +439,7 @@ private fun GuideRow(
                         Text(c.name, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                         if (c.variants.any { it.quality == "4K" }) Tag("4K", Modifier.padding(start = 6.dp))
                     }
-                    val sub = listOfNotNull(if (showNetwork) OpenTv.network(c.name) else null, if (isFav) "Favorito" else null).joinToString(" · ")
+                    val sub = listOfNotNull(if (showNetwork) c.net else null, if (isFav) "Favorito" else null).joinToString(" · ")
                     if (sub.isNotBlank()) Text(sub, fontSize = 12.sp, color = Muted, maxLines = 1)
                 }
             }
@@ -466,47 +468,5 @@ private fun GuideRow(
             }
             Spacer(Modifier.width(8.dp))
         }
-    }
-}
-
-/** Prévia do canal focado (opcional em Ajustes). Pausa quando o app sai da tela. */
-@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-@Composable
-private fun LivePreview(c: Channel, modifier: Modifier) {
-    val ctx = LocalContext.current
-    val app = CineApp.instance
-    val player = remember {
-        ExoPlayer.Builder(ctx)
-            .setMediaSourceFactory(DefaultMediaSourceFactory(OkHttpDataSource.Factory(Http.client).setUserAgent(PLAYER_UA)))
-            .build().apply { volume = 0.6f; playWhenReady = true }
-    }
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(player, lifecycle) {
-        val obs = LifecycleEventObserver { _, ev ->
-            when (ev) {
-                Lifecycle.Event.ON_PAUSE -> player.stop()
-                Lifecycle.Event.ON_RESUME -> if (player.mediaItemCount > 0) { player.prepare(); player.play() }
-                else -> {}
-            }
-        }
-        lifecycle.addObserver(obs)
-        onDispose { lifecycle.removeObserver(obs); player.release() }
-    }
-    // só toca se o foco ficar no canal por quase 1 s
-    LaunchedEffect(c.key) {
-        player.stop()
-        delay(900)
-        val api = app.repo.api ?: return@LaunchedEffect
-        val v = c.variants.minByOrNull { Title.qualityRank(it.quality).let { r -> if (it.quality == "4K") 9 else r } } ?: return@LaunchedEffect
-        player.setMediaItem(MediaItem.fromUri(api.liveUrl(v.streamId, app.prefs.liveFormat)))
-        player.prepare()
-        player.play()
-    }
-    Box(modifier) {
-        AndroidView(
-            factory = { PlayerView(it).apply { useController = false; this.player = player; setShutterBackgroundColor(android.graphics.Color.BLACK) } },
-            modifier = Modifier.fillMaxSize(),
-        )
-        if (app.repo.api == null) Text("Prévia", color = Muted, fontSize = 13.sp, modifier = Modifier.align(Alignment.Center))
     }
 }

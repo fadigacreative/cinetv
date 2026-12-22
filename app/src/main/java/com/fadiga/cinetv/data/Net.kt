@@ -9,10 +9,8 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
-import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
 import java.text.Normalizer
 import java.util.concurrent.TimeUnit
@@ -38,6 +36,12 @@ object Http {
         .retryOnConnectionFailure(true)
         .build()
 
+    /** capas: poucas ao mesmo tempo, para não disputar rede e processador com a tela */
+    val images: OkHttpClient = client.newBuilder()
+        .readTimeout(20, TimeUnit.SECONDS)
+        .dispatcher(okhttp3.Dispatcher().apply { maxRequests = 6; maxRequestsPerHost = 4 })
+        .build()
+
     suspend fun get(url: String, headers: Map<String, String> = emptyMap()): String =
         withContext(Dispatchers.IO) {
             val b = Request.Builder().url(url).header("User-Agent", PLAYER_UA)
@@ -49,27 +53,14 @@ object Http {
             }
         }
 
-    /** Baixa e entrega o corpo como fluxo, sem montar a resposta inteira na memória. */
-    suspend fun <T> stream(url: String, read: (java.io.InputStream) -> T): T =
-        withContext(Dispatchers.IO) {
-            val b = Request.Builder().url(url).header("User-Agent", PLAYER_UA)
-            client.newCall(b.build()).execute().use { r ->
-                if (!r.isSuccessful) throw HttpException(r.code, "HTTP ${r.code}")
-                read(r.body!!.byteStream().buffered(1 shl 16))
-            }
+    /** Baixa direto para um arquivo, sem montar a resposta na memória. */
+    suspend fun download(url: String, to: java.io.File) = withContext(Dispatchers.IO) {
+        val b = Request.Builder().url(url).header("User-Agent", PLAYER_UA)
+        client.newCall(b.build()).execute().use { r ->
+            if (!r.isSuccessful) throw HttpException(r.code, "HTTP ${r.code}")
+            to.outputStream().use { out -> r.body!!.byteStream().copyTo(out, 1 shl 16) }
         }
-
-    suspend fun postJson(url: String, json: String, headers: Map<String, String> = emptyMap()): String =
-        withContext(Dispatchers.IO) {
-            val b = Request.Builder().url(url)
-                .post(json.toRequestBody("application/json".toMediaType()))
-            headers.forEach { (k, v) -> b.header(k, v) }
-            client.newCall(b.build()).execute().use { r ->
-                val body = r.body?.string() ?: ""
-                if (!r.isSuccessful) throw HttpException(r.code, "HTTP ${r.code}: ${body.take(300)}")
-                body
-            }
-        }
+    }
 }
 
 fun JsonElement?.obj(): JsonObject? = this as? JsonObject

@@ -25,14 +25,16 @@ data class RepoState(
     val movieCats: List<Category> = emptyList(),
     val seriesCats: List<Category> = emptyList(),
     val liveCats: List<Category> = emptyList(),
+    /** canais à mostrar (sem os ocultos) e a lista inteira */
     val channels: List<Channel> = emptyList(),
+    val allChannels: List<Channel> = emptyList(),
     val adultUnlocked: Boolean = false,
     val connected: Boolean = false,
     /** mudam quando os dados de cada parte mudam */
     val liveStamp: Long = 0,
     val itemStamp: Long = 0,
 ) {
-    val hasData get() = channels.isNotEmpty() || movieCats.isNotEmpty() || seriesCats.isNotEmpty()
+    val hasData get() = allChannels.isNotEmpty() || movieCats.isNotEmpty() || seriesCats.isNotEmpty()
     fun cats(k: Kind) = if (k == Kind.MOVIE) movieCats else seriesCats
 }
 
@@ -72,7 +74,7 @@ class Repository(private val ctx: Context, val prefs: Prefs, private val scope: 
                 api = connect()
                 _state.update { it.copy(connected = true) }
                 val now = System.currentTimeMillis()
-                if (force || now - db.meta("live") > 6 * HOUR || _state.value.channels.isEmpty()) syncLive()
+                if (force || now - db.meta("live") > 6 * HOUR || _state.value.allChannels.isEmpty()) syncLive()
                 if (force || now - db.meta("cats") > 6 * HOUR || _state.value.movieCats.isEmpty()) syncCats()
                 _state.update { it.copy(loading = false) }
                 for (k in Kind.entries) if (force || now - db.meta(k.prefix) > 12 * HOUR) syncItems(k)
@@ -91,11 +93,12 @@ class Repository(private val ctx: Context, val prefs: Prefs, private val scope: 
     }
 
     private fun loadSaved() {
+        importHidden()
         val ch = db.channels(prefs.preferredQuality)
         val used = Kind.entries.associateWith { db.usedCats(it) }
         _state.update {
             it.copy(
-                channels = ch, liveCats = db.cats("live"),
+                channels = shown(ch), allChannels = ch, liveCats = db.cats("live"),
                 movieCats = visible(Kind.MOVIE, used), seriesCats = visible(Kind.SERIES, used),
                 liveStamp = System.currentTimeMillis(), itemStamp = System.currentTimeMillis(), loading = false,
             )
@@ -109,9 +112,32 @@ class Repository(private val ctx: Context, val prefs: Prefs, private val scope: 
         return if (db.meta(k.prefix) == 0L) all else all.filter { it.id in used.getValue(k) }
     }
 
+    private fun shown(l: List<Channel>): List<Channel> {
+        val h = prefs.hiddenChannels
+        return if (h.isEmpty()) l else l.filter { it.key !in h }
+    }
+
+    fun setHidden(keys: Set<String>) {
+        prefs.hiddenChannels = keys
+        _state.update { it.copy(channels = shown(it.allChannels), liveStamp = System.currentTimeMillis()) }
+    }
+
+    /** lista de canais a ocultar enviada pelo computador (uma chave por linha) */
+    private fun importHidden() {
+        runCatching {
+            val f = File(ctx.getExternalFilesDir(null) ?: return, "ocultos.txt")
+            if (!f.exists()) return
+            val stamp = f.lastModified() + f.length()
+            if (stamp == db.meta("ocultos")) return
+            val keys = f.readLines().map { it.trim() }.filter { it.isNotEmpty() }
+            prefs.hiddenChannels = prefs.hiddenChannels + keys
+            db.setMeta("ocultos", stamp)
+        }
+    }
+
     fun reloadChannels() = scope.launch(Dispatchers.IO) {
         val ch = db.channels(prefs.preferredQuality)
-        _state.update { it.copy(channels = ch, liveStamp = System.currentTimeMillis()) }
+        _state.update { it.copy(channels = shown(ch), allChannels = ch, liveStamp = System.currentTimeMillis()) }
     }
 
     private suspend fun syncLive() {
@@ -125,7 +151,7 @@ class Repository(private val ctx: Context, val prefs: Prefs, private val scope: 
             if (sync.live(f, cats) > 0) db.setMeta("live", System.currentTimeMillis())
         } finally { f.delete() }
         val ch = db.channels(prefs.preferredQuality)
-        _state.update { it.copy(channels = ch, liveCats = cats, liveStamp = System.currentTimeMillis()) }
+        _state.update { it.copy(channels = shown(ch), allChannels = ch, liveCats = cats, liveStamp = System.currentTimeMillis()) }
     }
 
     private suspend fun syncCats() {

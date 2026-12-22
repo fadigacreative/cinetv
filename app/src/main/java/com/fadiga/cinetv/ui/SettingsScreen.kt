@@ -144,6 +144,8 @@ fun SettingsScreen(firstRun: Boolean, onDone: () -> Unit) {
                             prefs.liveFormat = if (prefs.liveFormat == "ts") "m3u8" else "ts"; refresh++
                         })
                     }
+                    val nHidden = prefs.hiddenChannels.size
+                    if (nHidden > 0) TvButton("Mostrar de novo os $nHidden canais ocultos", small = true, onClick = { app.repo.setHidden(emptySet()); refresh++ })
                     Text("Se os canais travarem, experimente trocar o formato para HLS.", color = Muted, fontSize = 14.sp)
 
                     Section("Reprodução")

@@ -36,6 +36,13 @@ shot 14-canais 5; mem "canais"
 key $DOWN; shot 15-canais-foco 1
 key $OK; shot 16-tocando-canal 6; key $DOWN; shot 17-trocou-canal 4
 key $BACK; shot 18-voltou-canais 2
+adb shell input keyevent --longpress $OK; shot 18b-opcoes-do-canal 2
+key $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $DOWN $OK; shot 18c-canal-ocultado 2
+F=/sdcard/Android/data/$PKG/files
+adb pull $F/canais.txt $OUT/canais.txt; head -5 $OUT/canais.txt
+sed -n '1p;4p' $OUT/canais.txt | cut -f2 > /tmp/ocultos.txt; cat /tmp/ocultos.txt
+adb shell am force-stop $PKG; adb push /tmp/ocultos.txt $F/ocultos.txt
+adb shell am start -W -n $ACT --es tab LIVE | grep TotalTime; shot 18d-ocultos-pelo-pc 5
 adb shell am force-stop $PKG
 adb shell am start -W -n $ACT --es tab SEARCH --es query "'cidade azul'" | grep TotalTime
 shot 19-busca 5

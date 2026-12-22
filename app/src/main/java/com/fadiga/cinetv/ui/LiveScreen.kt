@@ -109,6 +109,27 @@ private fun liveLists(state: RepoState, region: String, onlyMine: Boolean, hidde
     )
 }
 
+private var exported: List<Channel>? = null
+
+/**
+ * Grava a grade numerada (com os ocultos) na pasta do app, para conferir no computador.
+ * Só nomes de canais: não leva login nem endereço.
+ */
+private fun exportChannels(app: CineApp, state: RepoState, region: String, onlyMine: Boolean, hidden: Set<String>, localGlobo: String) {
+    if (exported === state.allChannels || state.allChannels.isEmpty()) return
+    runCatching {
+        val all = liveLists(state.copy(channels = state.allChannels), region, onlyMine, hidden, localGlobo)
+        val catName = state.liveCats.associate { it.id to it.name }
+        val main = all.main.mapTo(HashSet()) { it.key }
+        fun line(n: String, c: Channel) = listOf(n, c.key, c.name, c.variants.joinToString(",") { it.label }, c.catIds.mapNotNull { catName[it] }.joinToString(" + ")).joinToString("\t")
+        java.io.File(app.getExternalFilesDir(null) ?: return, "canais.txt").bufferedWriter().use { w ->
+            all.main.forEachIndexed { i, c -> w.appendLine(line("${i + 1}", c)) }
+            state.allChannels.forEach { c -> if (!c.adult && c.key !in main) w.appendLine(line("-", c)) }
+        }
+        exported = state.allChannels
+    }
+}
+
 @Composable
 fun LiveScreen(state: RepoState, watch: WatchData) {
     val app = CineApp.instance
@@ -139,6 +160,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
         val r = withContext(Dispatchers.Default) { liveLists(state, region, onlyMyRegion, hidden, localGlobo) }
         LiveCache.value = r; LiveCache.inputs = inputs
         lists = r
+        withContext(Dispatchers.IO) { exportChannels(app, state, region, onlyMyRegion, hidden, localGlobo) }
     }
     val ls = lists ?: LiveLists.EMPTY
     val openChannels = ls.open; val mainChannels = ls.main; val h24Channels = ls.h24; val otherRegions = ls.others
@@ -251,7 +273,7 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                 Spacer(Modifier.weight(1f))
                 Text(
                     if (cat.startsWith("__"))
-                        "Segure OK num canal para qualidade e favoritos"
+                        "Segure OK num canal para qualidade, favoritos e ocultar"
                     else "Segure OK na categoria, à esquerda, para ocultá-la",
                     color = Muted, fontSize = 12.sp,
                 )
@@ -305,6 +327,15 @@ fun LiveScreen(state: RepoState, watch: WatchData) {
                 val favKey = "live:${c.key}"
                 TvButton(if (favKey in watch.favs) "Remover dos favoritos" else "★ Adicionar aos favoritos", onClick = {
                     app.watch.toggleFav(favKey); chooser = null
+                })
+                TvButton("Ocultar este canal", onClick = {
+                    // o foco vai para o canal vizinho
+                    (chs.getOrNull(idx + 1) ?: chs.getOrNull(idx - 1))?.let {
+                        FocusMemory.last[Tab.LIVE.name] = "live:${it.key}"
+                        FocusMemory.pending = Tab.LIVE.name
+                    }
+                    chooser = null
+                    app.repo.setHidden(app.prefs.hiddenChannels + c.key)
                 })
             }
         }

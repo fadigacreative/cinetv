@@ -88,6 +88,11 @@ class Prefs(ctx: Context) {
         get() = sp.getStringSet("hiddenLiveCats", emptySet())?.toSet() ?: emptySet()
         set(v) = sp.edit().putStringSet("hiddenLiveCats", v).apply()
 
+    /** canais que o usuário ocultou (chave do canal) */
+    var hiddenChannels: Set<String>
+        get() = sp.getStringSet("hiddenChannels", emptySet())?.toSet() ?: emptySet()
+        set(v) = sp.edit().putStringSet("hiddenChannels", v).apply()
+
     var pinHash: String
         get() = str("pinHash")
         set(v) = putStr("pinHash", v)
